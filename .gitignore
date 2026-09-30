@@ -4,8 +4,8 @@ uploads/
 *.env
 .DS_Store
 
-# Cấu hình riêng của công cụ Claude trên máy (có thể chứa token cá nhân), không đưa lên GitHub
-.claude/
-
 # Nhật ký khi chạy bộ test
 tests/*.log
+
+# Thư mục báo cáo, hình và minh chứng kiểm thử (nặng, không đưa lên GitHub)
+Bao_cao_va_minh_chung/
