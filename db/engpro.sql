@@ -561,7 +561,7 @@ CREATE TABLE IF NOT EXISTS ai_usage (
     input_tokens  INT           NULL,
     output_tokens INT           NULL,
     error_code    VARCHAR(30)   NULL,
-    guard         VARCHAR(20)   NULL,   -- lượt bị chặn vì xin đáp án hoặc nhờ làm hộ bài: 'answer' | 'do_work'
+    guard         VARCHAR(20)   NULL,   -- 'answer' | 'do_work': lượt bị chặn vì xin đáp án hoặc nhờ làm hộ bài; 'web_check': tra cứu web khi chấm bài viết (không trừ lượt)
     created_at    TIMESTAMPTZ   DEFAULT CURRENT_TIMESTAMP
 );
 CREATE INDEX IF NOT EXISTS idx_ai_usage_user ON ai_usage (user_id, feature, created_at DESC);

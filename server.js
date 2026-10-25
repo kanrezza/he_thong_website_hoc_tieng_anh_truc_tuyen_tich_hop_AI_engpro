@@ -3457,7 +3457,7 @@ app.put('/api/user/password', async (req, res) => {
     // Mật khẩu hiện tại đúng rồi mới xét mã, để lượt nhập sai mã chỉ tính khi đã biết mật khẩu
     const codeProblem = await checkEmailCode(user.id, 'change_password', code, true);
     if (codeProblem) return err(res, codeProblem);
-    const newHash = await bcrypt.hash(new_password, 10);
+    const newHash = await bcrypt.hash(new_password, 12);
     await pool.query('UPDATE users SET password=? WHERE id=?', [newHash, user.id]);
     await bumpSessionVersion(user.id, req); // đăng xuất các thiết bị khác, giữ thiết bị đang dùng
     ok(res, { updated: true });
@@ -5729,7 +5729,8 @@ const aiList = (value, maxItems, maxLen = 400) => (Array.isArray(value) ? value 
 async function aiUsedToday(userId, feature) {
   const [[row]] = await pool.query(
     `SELECT COUNT(*) AS n FROM ai_usage
-     WHERE user_id=? AND feature=? AND status='ok' AND created_at >= date_trunc('day', NOW())`,
+     WHERE user_id=? AND feature=? AND status='ok' AND created_at >= date_trunc('day', NOW())
+       AND guard IS DISTINCT FROM 'web_check'`,   // tra cứu web khi chấm bài viết không trừ vào lượt của học viên
     [userId, feature]
   );
   return row.n;
@@ -6691,7 +6692,7 @@ app.get('/api/admin/ai-usage', async (req, res) => {
               COUNT(*) FILTER (WHERE status='ok') AS calls,
               COUNT(*) FILTER (WHERE status='cached') AS cached,
               COUNT(*) FILTER (WHERE status='error') AS errors,
-              COUNT(*) FILTER (WHERE guard IS NOT NULL) AS guarded,
+              COUNT(*) FILTER (WHERE guard IN ('answer','do_work')) AS guarded,
               COUNT(DISTINCT user_id) FILTER (WHERE status='ok') AS users,
               COALESCE(SUM(input_tokens), 0) AS input_tokens,
               COALESCE(SUM(output_tokens), 0) AS output_tokens
@@ -6987,7 +6988,7 @@ async function checkWebPlagiarism(user, essay) {
       thinking: 'low',
       maxOutputTokens: 2000,
       mock: () => ({ found: [] }),
-    });
+    }, { guard: 'web_check' });   // ghi nhật ký riêng, không tính vào lượt chấm bài của học viên
     const found = (Array.isArray(result.data.found) ? result.data.found : [])
       .map(x => ({ quote: aiText(x?.quote, 300), source: aiText(x?.source, 200) }))
       .filter(x => x.quote && x.source && essay.includes(x.quote.slice(0, 40)))

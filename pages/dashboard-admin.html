@@ -341,7 +341,7 @@
           </table>
         </div>
         <div class="px-5 py-3 border-t border-outline-variant/20 flex items-center justify-between text-xs text-on-surface-variant">
-          <span>Hiển thị 0 / 0 giảng viên</span>
+          <span id="teachers-footer-count">Hiển thị 0 / 0 giảng viên</span>
           <div class="flex items-center gap-1">
             <button class="px-2.5 py-1 rounded-lg border border-outline-variant hover:bg-surface-low disabled:opacity-40" disabled>Trước</button>
             <button class="px-2.5 py-1 rounded-lg bg-primary text-white">1</button>
@@ -2131,6 +2131,7 @@
       const list  = json.data.rows;
       const tbody = document.getElementById('teacher-tbody');
       document.getElementById('teacher-count').textContent = list.length + ' giảng viên';
+      document.getElementById('teachers-footer-count').textContent = `Hiển thị ${list.length} / ${list.length} giảng viên`;
       if (!list.length) {
         tbody.innerHTML = '<tr><td colspan="6" class="px-5 py-12 text-center text-sm text-on-surface-variant">'
           + '<span class="material-symbols-outlined text-3xl text-outline-variant block mb-2">group</span>Chưa có giảng viên nào.</td></tr>';
@@ -2212,9 +2213,14 @@
   function filterTeachers() {
     const q = document.getElementById('teacher-search').value.toLowerCase().trim();
     const specialty = document.getElementById('teacher-specialty-filter').value;
-    document.querySelectorAll('#teacher-tbody .data-row').forEach(row => {
-      row.style.display = (!q || row.dataset.name.includes(q)) && (!specialty || row.dataset.specialty === specialty) ? '' : 'none';
+    let shown = 0;
+    const rows = document.querySelectorAll('#teacher-tbody .data-row');
+    rows.forEach(row => {
+      const visible = (!q || row.dataset.name.includes(q)) && (!specialty || row.dataset.specialty === specialty);
+      row.style.display = visible ? '' : 'none';
+      if (visible) shown++;
     });
+    document.getElementById('teachers-footer-count').textContent = `Hiển thị ${shown} / ${rows.length} giảng viên`;
   }
 
   function openAddTeacher() {

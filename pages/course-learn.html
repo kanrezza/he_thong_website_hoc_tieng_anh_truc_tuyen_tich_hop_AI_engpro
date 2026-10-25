@@ -56,11 +56,12 @@
   </a>
 </header>
 
-<div class="flex flex-grow overflow-hidden" style="height: calc(100vh - 3.5rem)">
+<!-- Điện thoại: xếp dọc, video lên trước, danh sách bài giảng xuống dưới. Từ 768 px: hai cột, mỗi cột tự cuộn -->
+<div class="flex flex-col md:flex-row flex-grow md:overflow-hidden md:h-[calc(100vh-3.5rem)]">
 
   <!-- SIDEBAR: Danh sách bài giảng -->
   <aside id="lecture-sidebar"
-    class="w-72 shrink-0 bg-white border-r border-outline-variant/30 flex flex-col overflow-hidden">
+    class="order-2 md:order-none w-full md:w-72 shrink-0 bg-white border-t md:border-t-0 md:border-r border-outline-variant/30 flex flex-col md:overflow-hidden">
     <div class="px-4 py-3 border-b border-outline-variant/20">
       <p class="text-xs font-bold text-on-surface-variant uppercase tracking-wider">Nội dung khóa học</p>
       <p class="text-xs text-on-surface-variant mt-0.5" id="lecture-count-label">0 bài giảng</p>
@@ -84,7 +85,7 @@
   </aside>
 
   <!-- MAIN: Video + thông tin bài giảng -->
-  <main class="flex-grow overflow-y-auto flex flex-col">
+  <main class="order-1 md:order-none min-w-0 flex-grow md:overflow-y-auto flex flex-col">
 
     <!-- Placeholder khi chưa chọn bài -->
     <div id="player-placeholder" class="flex-grow flex flex-col items-center justify-center text-center px-8 py-20">
@@ -418,7 +419,9 @@
     document.querySelectorAll('.lecture-item').forEach((el, i) => {
       el.classList.toggle('active', i === idx);
     });
-    document.getElementById('lec-item-' + idx)?.scrollIntoView({ block: 'nearest' });
+    // Điện thoại: danh sách nằm dưới video nên cuộn lên đầu trang để thấy video của bài vừa chọn
+    if (window.matchMedia('(max-width: 767px)').matches) window.scrollTo({ top: 0, behavior: 'smooth' });
+    else document.getElementById('lec-item-' + idx)?.scrollIntoView({ block: 'nearest' });
 
     // Ẩn placeholder, hiện player
     document.getElementById('player-placeholder').classList.add('hidden');
