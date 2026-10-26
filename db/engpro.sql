@@ -5,8 +5,8 @@
 --  Cách tạo CSDL (chạy một lần):
 --    createdb engpro
 --    psql -d engpro -f db/engpro.sql
---  Trên Railway: tạo dịch vụ PostgreSQL rồi chạy file này bằng psql
---  với chuỗi kết nối DATABASE_URL của dịch vụ đó.
+--  Chạy trên máy với PostgreSQL đã cài, hoặc dùng PostgreSQL trong Docker.
+--  Muốn khôi phục đầy đủ dữ liệu bàn giao, dùng db/engpro-demo.sql trên CSDL trống.
 --
 --  File chạy lại nhiều lần vẫn an toàn (IF NOT EXISTS, ON CONFLICT).
 --  Mật khẩu các tài khoản mẫu là: 123456

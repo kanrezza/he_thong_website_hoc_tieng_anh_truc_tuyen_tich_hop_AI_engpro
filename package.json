@@ -9,7 +9,7 @@
     "demo": "node --env-file-if-exists=.env scripts/seed-demo.js"
   },
   "engines": {
-    "node": ">=20.12"
+    "node": "^20.19.0 || >=22.9.0"
   },
   "dependencies": {
     "@google/genai": "^2.23.0",
