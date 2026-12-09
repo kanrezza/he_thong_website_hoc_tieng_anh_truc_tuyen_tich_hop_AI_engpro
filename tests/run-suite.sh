@@ -5,6 +5,15 @@
 # Bộ AI chạy với dữ liệu mẫu: AI_PROVIDER=mock AI_LIMIT_EXPLAIN=4 AI_LIMIT_INSIGHTS=2 AI_LIMIT_ASK=3 tests/run-suite.sh e2e-ai.js
 SP="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(cd "$SP/.." && pwd)"
+# Cấu hình riêng mà một số bộ cần, tự đặt nếu người chạy chưa truyền vào
+case "$1" in
+  e2e-security.js)
+    export VNP_TMN_CODE="${VNP_TMN_CODE:-ENGPROTEST}" VNP_HASH_SECRET="${VNP_HASH_SECRET:-khoathunghiemengpro2026}" ;;
+  e2e-regression.js)
+    export AI_PROVIDER="${AI_PROVIDER:-mock}" ;;
+  e2e-ai.js)
+    export AI_PROVIDER="${AI_PROVIDER:-mock}" AI_LIMIT_EXPLAIN="${AI_LIMIT_EXPLAIN:-4}" AI_LIMIT_INSIGHTS="${AI_LIMIT_INSIGHTS:-2}" AI_LIMIT_ASK="${AI_LIMIT_ASK:-3}" ;;
+esac
 pkill -f "PORT=8099" 2>/dev/null
 lsof -tiTCP:8099 -sTCP:LISTEN | xargs kill 2>/dev/null
 sleep 1
