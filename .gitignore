@@ -8,3 +8,9 @@ tests/*.log
 
 # Thư mục báo cáo, hình và minh chứng kiểm thử (nặng, không đưa lên GitHub)
 Bao_cao_va_minh_chung/
+
+# Bản Python (engpro_py)
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
