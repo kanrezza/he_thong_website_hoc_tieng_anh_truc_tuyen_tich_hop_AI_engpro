@@ -103,3 +103,14 @@ def test_learn_view_locks_after_unpassed_test():
         (True, False, True, True), (False, False, True, False), (False, True, False, True)]
     rows = views.learn_view(page_samples.learn(passed=[11]), [], True)["lectures"]
     assert [(x["unlocked"], x["done"]) for x in rows] == [(True, True), (True, False), (False, True)]
+
+
+@pytest.mark.parametrize("source, over, button, left", [
+    ("course", {}, "Bắt đầu làm bài", None), ("course", {"used": 1}, "Làm lại", None), ("admin", {"used": 2, "limit": 2}, "Đã hết lượt làm bài", None),
+    ("admin", {"open_left": 95}, "Làm tiếp", "01:35"), ("admin", {"open_left": 0}, "Nộp bài", "00:00"), ("admin", {"open_left": -1}, "Làm tiếp", None),
+])
+def test_take_view_button(source, over, button, left):
+    view = views.take_view(source, page_samples.test_info(source=source, **over))
+    assert (view["button"], view["left"]) == (button, left)
+    assert view["back"] == ("course-learn.html?id=1&lecture=2" if source == "course" else "practice.html")
+    assert view["shuffled"] == "thứ tự câu hỏi và thứ tự đáp án"

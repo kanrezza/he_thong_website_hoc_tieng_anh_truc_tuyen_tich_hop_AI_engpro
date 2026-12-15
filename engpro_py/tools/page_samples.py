@@ -143,6 +143,25 @@ def learn(text="Bài giảng", lectures=3, passed=(), weeks=True) -> dict:
             "lecture_progress": [{"lecture_id": 3, "completed": 1, "watched_seconds": 600, "last_position": 5}]}
 
 
+def test_info(text="Bài kiểm tra", source="course", used=0, limit=0, open_left=None, minutes=20, **test) -> dict:
+    """Thông tin trước khi làm bài. open_left: số giây còn lại của lượt đang dở (-1 là lượt không giới hạn giờ)."""
+    opened = None if open_left is None else {
+        "id": 1, "started_at": NOW, "deadline_at": None if open_left < 0 else NOW + timedelta(seconds=open_left), "saved_at": NOW}
+    where = {"course_id": 1, "lecture_id": 2, "course_title": text, "due_at": NOW - timedelta(days=1)} if source == "course" else {
+        "type": "luyen_de", "category_name": text}
+    return {
+        "test": {"id": 1, "title": text, "duration_minutes": minutes, "pass_percent": 60, "max_attempts": limit, "shuffle_questions": 1, "shuffle_options": 1,
+                 **where, **test},
+        "question_count": 10, "section_count": 2, "server_now": NOW,
+        "attempts": {"used": used, "max": limit, "left": limit - used if limit else None, "best_score": 66.5 if used else None, "open": opened,
+                     "can_start": bool(opened) or not limit or used < limit},
+        "last_result": {"id": 9, "score": 66.5, "passed": True, "submitted_at": NOW, "time_expired": True} if used else None,
+    }
+
+
+test_info.__test__ = False  # tên bắt đầu bằng test_ nhưng không phải test
+
+
 def variants(text="Mẫu") -> dict[str, list[dict]]:
     """{tên template: [ngữ cảnh...]}. Ngữ cảnh không có `user` thì dựng cho cả khách lẫn học viên."""
     payment = {"course_id": 1, "course_title": text, "amount": 1490000, "txn_ref": "T1", "transaction_no": "1", "message": None}
@@ -151,6 +170,10 @@ def variants(text="Mẫu") -> dict[str, list[dict]]:
     def detail(me=None, staff=False, stars=0, **over):
         return {**views.course_view(course_detail(text, me, **over)), "reviews": reviews(text, staff), "stars_filter": stars}
 
+    def take(source, **over):
+        info = test_info(text, source, **over)
+        return {"user": user, "page_title": text, "error": None, "intro": views.take_view(source, info),
+                "page_data": {"source": source, "ai_enabled": True, "info": info, "back": "courses.html"}}
     task = {"error": None, "submission": None, "history": [], "enabled": True}
     prompt = {**writing_prompts(text)["prompts"][0], "criteria": [text]}
 
@@ -185,4 +208,9 @@ def variants(text="Mẫu") -> dict[str, list[dict]]:
                          graded("graded"), graded("grading"), graded("failed")],
         "course-learn": [{"user": user, **views.learn_view(d, [{"id": 1, "lecture_id": 1, "content": text, "updated_at": NOW, "teacher_name": text}], True)}
                          for d in (learn(text), learn(text, passed=[11], weeks=False), learn(text, lectures=0))],
+        "test-take": [
+            take("course"), take("course", used=1, limit=2, open_left=95), take("course", used=1, open_left=0), take("admin", minutes=0, open_left=-1),
+            take("admin", used=2, limit=2), {"user": user, "page_title": text, "intro": None, "error": {"title": text, "message": text, "back": "courses.html"}},
+            {"user": user, "page_title": text, "intro": None, "error": None,
+             "page_data": {"source": "course", "ai_enabled": False, "result_id": 1, "result": {"test": {"title": text}}}}],
     }

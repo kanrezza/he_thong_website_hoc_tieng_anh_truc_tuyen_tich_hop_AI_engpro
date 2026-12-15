@@ -261,3 +261,49 @@ def learn_view(data: dict, feedback: list, ai_enabled: bool) -> dict:
             "lecture_progress": data["lecture_progress"], "video_complete_percent": data["video_complete_percent"], "ai_enabled": ai_enabled,
         },
     }
+
+
+# ── Làm bài ──────────────────────────────────────────────────
+def take_error(source: str, e) -> dict:
+    """Thông báo khi không mở được bài làm, kèm nơi quay lại. `e` là HTTPError của test_info()."""
+    if e.status == 403:
+        return {"title": "Chưa đăng ký khóa học", "message": e.message, "back": "courses.html"}
+    if e.status == 409 and (e.data or {}).get("course_id"):
+        return {"title": "Chưa xem đủ video bài giảng", "message": e.message, "back": f"course-learn.html?id={e.data['course_id']}"}
+    if e.status == 422:
+        return {"title": "Bài thi chưa sẵn sàng", "message": e.message, "back": "my-learning.html" if source == "course" else "mock-test.html"}
+    return {"title": "Không tìm thấy", "message": e.message, "back": "courses.html"}
+
+
+def take_view(source: str, info: dict) -> dict:
+    """Màn hình trước khi bắt đầu làm bài."""
+    test, attempts, last = info["test"], info["attempts"], info["last_result"]
+    minutes, limit = test["duration_minutes"] or 0, attempts["max"]
+    if source == "course":
+        kind, subtitle = "Bài kiểm tra khóa học", test["course_title"]
+        back = f"course-learn.html?id={test['course_id']}" + (f"&lecture={test['lecture_id']}" if test["lecture_id"] else "")
+    else:
+        practice = test["type"] == "luyen_de"
+        kind, subtitle, back = "Luyện đề" if practice else "Test thử", test["category_name"] or "", "practice.html" if practice else "mock-test.html"
+    stats = [
+        ("Số câu", info["question_count"], f"{info['section_count']} phần nghe/đọc" if info["section_count"] else "câu hỏi"),
+        ("Thời gian", f"{minutes} phút" if minutes > 0 else "Tự do", "tính từ lúc bắt đầu" if minutes > 0 else "không giới hạn"),
+        ("Lượt làm", f"{attempts['used']}/{limit}" if limit else attempts["used"], f"còn {attempts['left']} lượt" if limit else "không giới hạn lượt"),
+        ("Điểm cao nhất", "—" if attempts["best_score"] is None else f"{js_round(attempts['best_score'])}%", f"đạt từ {test['pass_percent'] or 60}%"),
+    ]
+    shuffled = " và ".join(text for on, text in ((test["shuffle_questions"], "thứ tự câu hỏi"), (test["shuffle_options"], "thứ tự đáp án")) if on)
+    open_ = attempts["open"]
+    left = None
+    if open_ and open_["deadline_at"]:
+        left = max(0, js_round((open_["deadline_at"] - info["server_now"]).total_seconds()))
+    if open_:
+        button = "Nộp bài" if left == 0 else "Làm tiếp"
+    elif not attempts["can_start"]:
+        button = "Đã hết lượt làm bài"
+    else:
+        button = "Làm lại" if attempts["used"] else "Bắt đầu làm bài"
+    return {
+        "source": source, "test": test, "kind": kind, "subtitle": subtitle, "back": back, "stats": stats, "minutes": minutes, "max_attempts": limit,
+        "shuffled": shuffled, "last": last, "open": open_, "left": None if left is None else f"{left // 60:02d}:{left % 60:02d}", "time_up": left == 0,
+        "button": button, "can_start": attempts["can_start"], "deadline": deadline(test.get("due_at")),
+    }

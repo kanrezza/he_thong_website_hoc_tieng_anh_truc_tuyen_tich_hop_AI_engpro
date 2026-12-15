@@ -189,6 +189,24 @@ def test_course_learn_route(client, monkeypatch):
         assert (res.status_code, res.headers["location"]) == (302, "/pages/courses.html")
 
 
+def test_test_take_route(client, monkeypatch):
+    async def test_info(source, id, request):
+        if id == "5":
+            raise HTTPError("Xem đủ video đã", 409, {"course_id": 8})
+        return page_samples.test_info(source=source)
+    monkeypatch.setattr(pages, "test_info", test_info)
+    assert client.get("/pages/test-take.html?source=khac&id=1").status_code == 400
+    res = client.get("/pages/test-take.html?source=course&id=1", follow_redirects=False)
+    assert res.status_code == 302 and "next=test-take.html%3Fsource%3Dcourse%26id%3D1" in res.headers["location"]
+    client.user = STUDENT
+    assert 'id="btn-start"' in client.get("/pages/test-take.html?source=course&id=1").text
+    gate = client.get("/pages/test-take.html?source=course&id=5")
+    assert gate.status_code == 409 and "course-learn.html?id=8" in gate.text and "take-data" not in gate.text
+    assert client.get("/pages/test-take.html?source=admin&id=abc").status_code == 404
+    review = client.get("/pages/test-take.html?source=admin&result=abc")
+    assert review.status_code == 404 and "/pages/results.html" in review.text
+
+
 def test_writing_task_route(client, monkeypatch):
     async def prompt_data(user, id):
         return {"prompt": {**page_samples.writing_prompts()["prompts"][0], "criteria": ["Task Response"]}, "history": [], "enabled": True} if id == "1" else None

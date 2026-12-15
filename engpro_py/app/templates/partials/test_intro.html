@@ -1,0 +1,62 @@
+{# Màn hình trước khi bắt đầu làm bài; `intro` do views.take_view() chuẩn bị. #}
+{% set i = intro %}
+<div id="view-intro" class="flex-grow flex flex-col">
+  <header class="bg-primary text-white shrink-0">
+    <div class="max-w-3xl mx-auto px-4 h-14 flex items-center gap-4">
+      <a id="intro-back" href="/pages/{{ i.back }}" class="text-blue-200 hover:text-white text-sm shrink-0">Quay lại</a>
+      <p class="flex-grow text-sm font-semibold truncate text-center" id="intro-hdr">{{ i.test.title }}</p>
+      <span class="w-14 shrink-0"></span>
+    </div>
+  </header>
+  <div class="max-w-2xl mx-auto w-full px-4 py-8">
+    <div class="bg-white rounded-2xl border border-outline-variant/40 p-6 sm:p-8">
+      <p class="text-xs font-bold text-secondary uppercase tracking-wider" id="intro-kind">{{ i.kind }}</p>
+      <h1 class="text-2xl font-bold text-primary mt-1" id="intro-title">{{ i.test.title }}</h1>
+      <p class="text-sm text-on-surface-variant mt-1" id="intro-sub">{{ i.subtitle }}</p>
+      {% if i.deadline %}
+      {% set c = i.deadline.colors %}
+      <div id="intro-due" class="rounded-xl border px-4 py-2.5 text-sm {{ c.bg }} {{ c.border }} {{ c.text }}"><span class="font-semibold">Hạn nộp: {{ i.deadline.text }}</span> · {{ i.deadline.relative }}{% if i.deadline.state == 'overdue' %}. Bạn vẫn nộp được, bài sẽ được ghi nhận là nộp muộn.{% endif %}</div>
+      {% endif %}
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6" id="intro-stats">
+        {% for label, value, hint in i.stats %}
+        <div class="rounded-xl bg-surface-low px-3 py-3">
+          <p class="text-[11px] font-semibold text-on-surface-variant uppercase tracking-wide">{{ label }}</p>
+          <p class="text-lg font-bold text-primary mt-0.5">{{ value }}</p>
+          <p class="text-[11px] text-on-surface-variant">{{ hint }}</p>
+        </div>
+        {% endfor %}
+      </div>
+      {% macro rule(icon) %}<li class="flex items-start gap-2.5"><span class="material-symbols-outlined text-lg text-secondary">{{ icon }}</span><span>{{ caller() }}</span></li>{% endmacro %}
+      <ul class="mt-6 space-y-2.5 text-sm text-on-surface-variant" id="intro-rules">
+        {% if i.minutes > 0 %}
+        {% call rule('timer') %}Có <b>{{ i.minutes }} phút</b> tính từ lúc bấm Bắt đầu. Đồng hồ vẫn chạy khi bạn rời trang; hết giờ, bài được nộp tự động.{% endcall %}
+        {% else %}
+        {% call rule('timer_off') %}Không giới hạn thời gian, bạn có thể làm dần và quay lại sau.{% endcall %}
+        {% endif %}
+        {% call rule('cloud_done') %}Đáp án được <b>lưu tự động</b>. Lỡ tải lại trang hoặc mất mạng, mở lại bài để làm tiếp.{% endcall %}
+        {% if i.max_attempts %}{% call rule('replay') %}Được làm tối đa <b>{{ i.max_attempts }} lần</b>; mỗi lần bấm Bắt đầu tính là một lượt.{% endcall %}{% endif %}
+        {% if i.shuffled %}{% call rule('shuffle') %}Mỗi lượt làm có {{ i.shuffled }} khác nhau.{% endcall %}{% endif %}
+      </ul>
+
+      {% if i.last %}
+      <div id="intro-last" class="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl bg-surface-low px-4 py-3 text-sm">
+        <span class="text-on-surface-variant">Lần gần nhất:</span>
+        <span class="font-bold {{ 'text-green-700' if i.last.passed else 'text-error' }}">{{ i.last.score|js_round }}% · {{ 'Đạt' if i.last.passed else 'Chưa đạt' }}</span>
+        <span class="text-xs text-on-surface-variant">{{ i.last.submitted_at|vn_time('short') }}{{ ' · tự nộp khi hết giờ' if i.last.time_expired else '' }}</span>
+        <a href="/pages/test-take.html?source={{ i.source }}&result={{ i.last.id }}" class="ml-auto text-xs font-semibold text-secondary hover:underline">Xem lại bài làm</a>
+      </div>
+      {% endif %}
+      {% if i.open %}
+      <div id="intro-open" class="mt-6 flex items-start gap-3 rounded-xl bg-amber-50 border border-amber-200 px-4 py-3 text-sm text-amber-800">
+        <span class="material-symbols-outlined">history</span>
+        <p id="intro-open-text">{% if i.time_up %}Lượt làm trước vừa hết giờ. Bấm Nộp bài để nộp theo các đáp án đã lưu.{% else %}Bạn đang làm dở bài này{% if i.left %}, còn {{ i.left }}{% endif %}. Bấm Làm tiếp để tiếp tục với các đáp án đã lưu.{% endif %}</p>
+      </div>
+      {% endif %}
+
+      <button id="btn-start" onclick="startAttempt()"{% if not i.can_start %} disabled{% endif %}
+        class="mt-6 w-full py-3 bg-primary text-white text-sm font-semibold rounded-xl hover:opacity-90 transition-opacity disabled:opacity-40 disabled:cursor-not-allowed">{{ i.button }}</button>
+      <p id="intro-error" class="hidden mt-3 text-sm text-error text-center"></p>
+    </div>
+  </div>
+</div>

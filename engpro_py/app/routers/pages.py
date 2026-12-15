@@ -8,16 +8,16 @@ from urllib.parse import quote
 from fastapi import APIRouter, Request
 from fastapi.responses import RedirectResponse
 
-from .. import ai, views, vnpay
+from .. import ai, security, views, vnpay
 from ..http import HTTPError
 from ..templating import current_user, render
 from .account import profile_data
 from .admin import admin_tests_data
 from .gv import feedback_data
-from .learning import enrollments_data, learn_data
+from .learning import enrollments_data, learn_data, test_info
 from .payments import find_payment
 from .public import course_data, courses_data, home_data, parse_stars, reviews_data
-from .results import learning_data, placement_data, results_data
+from .results import learning_data, placement_data, result_data, results_data
 from .writing import is_id, my_writing_data, prompt_data, prompts_data, writing_submission_view
 
 router = APIRouter(include_in_schema=False)
@@ -162,6 +162,38 @@ async def placement_test(request: Request):
     user = await current_user(request)
     done = await placement_data(user["id"]) if user and user["role"] == "user" else []
     return await render(request, "pages/placement-test.html", user=user, last=done[0] if done else None)
+
+
+@router.api_route("/pages/test-take.html", methods=GET)
+async def test_take(request: Request, source: str = "", id: str = "", result: str = ""):
+    """Làm bài (?source=course|admin&id=) hoặc xem lại một lần đã nộp (?source=&result=)."""
+    user = await current_user(request)
+    ctx = {"user": user, "error": None, "intro": None, "page_title": "Làm bài – EngPro"}
+    if source not in ("course", "admin") or not (id or result):
+        ctx["error"] = {"title": "Thiếu tham số", "message": "URL không hợp lệ.", "back": "courses.html"}
+        return await render(request, "pages/test-take.html", status_code=400, **ctx)
+    if not user:
+        return _to_login(request)
+    data = {"source": source, "ai_enabled": ai.is_configured()}
+    try:
+        if result:
+            if not is_id(result):
+                raise HTTPError("Không tìm thấy lần làm bài này", 404)
+            security.role_required(request, "user")
+            data |= {"result": await result_data(user["id"], source, result), "result_id": int(result)}
+            ctx["page_title"] = data["result"]["test"]["title"] + " – Xem lại bài làm"
+        else:
+            if not is_id(id):
+                raise HTTPError("Không tìm thấy bài thi", 404)
+            info = await test_info(source, id, request)
+            ctx["intro"] = views.take_view(source, info)
+            ctx["page_title"] = info["test"]["title"] + " – EngPro"
+            data |= {"info": info, "back": ctx["intro"]["back"]}
+    except HTTPError as e:
+        ctx["error"] = ({"title": "Không xem lại được bài làm", "message": e.message, "back": "results.html"} if result
+                        else views.take_error(source, e))
+        return await render(request, "pages/test-take.html", status_code=e.status, **ctx)
+    return await render(request, "pages/test-take.html", page_data=data, **ctx)
 
 
 # ── Luyện viết ───────────────────────────────────────────────

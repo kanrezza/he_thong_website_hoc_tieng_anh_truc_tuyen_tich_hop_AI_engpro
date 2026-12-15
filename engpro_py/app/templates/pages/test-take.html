@@ -1,0 +1,235 @@
+{% extends "layouts/base.html" %}
+{% block title %}{{ page_title }}{% endblock %}
+{% block head %}
+  <style>
+    .opt-label {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 14px 16px; border-radius: 12px; cursor: pointer;
+      border: 1.5px solid #c4c6cf; background: white;
+      transition: border-color .15s, background .15s;
+    }
+    .opt-label:hover { border-color: #0061a5; background: #f0f7ff; }
+    .opt-label.selected { border-color: #0061a5; background: #e8f1fb; }
+    .opt-label.correct  { border-color: #16a34a; background: #f0fdf4; }
+    .opt-label.wrong    { border-color: #ba1a1a; background: #fff0f0; }
+    .opt-label.show-correct { border-color: #16a34a; background: #f0fdf4; }
+    .opt-label { user-select: none; }
+    .opt-key {
+      flex-shrink: 0; min-width: 28px; height: 28px; padding: 0 6px; border-radius: 999px;
+      border: 1.5px solid #c4c6cf; display: flex; align-items: center;
+      justify-content: center; font-size: 13px; font-weight: 700;
+      color: #43474e; background: white; transition: all .15s;
+    }
+    .opt-label.selected  .opt-key { background: #0061a5; border-color: #0061a5; color: white; }
+    .opt-label.correct   .opt-key { background: #16a34a; border-color: #16a34a; color: white; }
+    .opt-label.wrong     .opt-key { background: #ba1a1a; border-color: #ba1a1a; color: white; }
+    .opt-label.show-correct .opt-key { background: #16a34a; border-color: #16a34a; color: white; }
+    .qnav-btn {
+      width: 32px; height: 32px; border-radius: 6px; font-size: 12px; font-weight: 600;
+      border: 1.5px solid #c4c6cf; color: #43474e; background: white;
+      cursor: pointer; transition: all .15s; flex-shrink: 0;
+    }
+    .qnav-btn.answered   { background: #0061a5; border-color: #0061a5; color: white; }
+    .qnav-btn.current    { background: #002045; border-color: #002045; color: white; }
+    .qnav-btn:hover:not(.current) { border-color: #0061a5; color: #0061a5; }
+  </style>
+{% endblock %}
+{% block body_class %}bg-surface-low min-h-screen flex flex-col{% endblock %}
+{% block body %}
+{# LOADING #}
+<div id="view-loading" class="hidden flex-grow flex items-center justify-center">
+  <p class="text-on-surface-variant text-sm">Đang nộp bài...</p>
+</div>
+
+{% if error %}
+<div id="view-error" class="flex-grow flex flex-col items-center justify-center gap-4 px-4 text-center">
+  <p class="text-5xl">📋</p>
+  <p class="font-bold text-primary text-xl" id="err-title">{{ error.title }}</p>
+  <p class="text-on-surface-variant text-sm" id="err-msg">{{ error.message }}</p>
+  <a id="err-back" href="/pages/{{ error.back }}"
+    class="mt-2 px-6 py-2.5 bg-secondary text-white font-semibold rounded-xl text-sm hover:opacity-90">
+    Quay lại
+  </a>
+</div>
+{% else %}
+{% if intro %}{% include "partials/test_intro.html" %}{% endif %}
+
+{# TEST VIEW #}
+<div id="view-test" class="hidden flex flex-col min-h-screen">
+
+  {# Header #}
+  <header class="bg-primary text-white sticky top-0 z-40 shrink-0">
+    <div class="max-w-3xl mx-auto px-4 h-14 flex items-center gap-4">
+      <button onclick="confirmExit()"
+        class="text-blue-200 hover:text-white text-sm transition-colors shrink-0">Thoát</button>
+      <p class="flex-grow text-sm font-semibold truncate text-center" id="hdr-title"></p>
+      <div class="shrink-0 text-right leading-tight">
+        <span id="hdr-timer" class="block text-base font-bold tabular-nums"></span>
+        <span id="hdr-notimer" class="block text-blue-200 text-xs hidden">Không giới hạn</span>
+        <span id="hdr-save" class="block text-[11px] text-blue-200" aria-live="polite"></span>
+      </div>
+    </div>
+  </header>
+
+  <div id="test-body" class="flex-grow max-w-3xl mx-auto w-full px-4 py-6 flex flex-col gap-5">
+
+    {# Hạn nộp (bài kiểm tra khóa học có đặt hạn theo tuần) #}
+    <div id="due-banner" class="hidden rounded-xl border px-4 py-2.5 text-sm"></div>
+    <div id="resume-note" class="hidden rounded-xl border border-blue-200 bg-blue-50 px-4 py-2.5 text-sm text-secondary">
+      Bạn đang làm tiếp lượt trước: các đáp án đã chọn vẫn được giữ nguyên.
+    </div>
+
+    {# Progress + answered count #}
+    <div class="flex items-center justify-between text-sm">
+      <span class="text-on-surface-variant">
+        Câu <span id="q-idx" class="font-bold text-primary">1</span>
+        / <span id="q-total" class="font-semibold">0</span>
+      </span>
+      <span class="text-on-surface-variant text-xs">
+        Đã trả lời: <span id="ans-count" class="font-bold text-secondary">0</span>
+      </span>
+    </div>
+
+    {# Progress bar #}
+    <div class="h-1.5 bg-outline-variant/40 rounded-full overflow-hidden -mt-2">
+      <div id="progress-bar" class="h-full bg-secondary rounded-full transition-all duration-300" style="width:0%"></div>
+    </div>
+
+    {# Question nav grid #}
+    <div id="qnav-grid" class="flex flex-wrap gap-1.5"></div>
+
+    {# Phần nghe/đọc (nếu câu hỏi thuộc một phần) + câu hỏi #}
+    <div id="q-area" class="flex-grow flex flex-col gap-5 lg:gap-6">
+      <div id="section-panel" class="hidden" data-section=""></div>
+      <div class="bg-white rounded-2xl border border-outline-variant/40 p-6 flex-grow">
+        <p class="text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-3"
+           id="q-label">Câu 1</p>
+        <p class="text-base font-semibold text-on-surface mb-5 leading-relaxed whitespace-pre-line" id="q-text"></p>
+        <div id="q-options" class="space-y-2.5"></div>
+      </div>
+    </div>
+
+    {# Navigation buttons #}
+    <div class="flex items-center gap-3">
+      <button onclick="goQuestion(_cur - 1)"
+        class="px-4 py-2.5 border border-outline-variant text-sm font-semibold rounded-xl
+               hover:bg-white transition-colors disabled:opacity-40" id="btn-prev">
+        Câu trước
+      </button>
+      <div class="flex-grow"></div>
+      <button onclick="goQuestion(_cur + 1)"
+        class="px-4 py-2.5 border border-outline-variant text-sm font-semibold rounded-xl
+               hover:bg-white transition-colors disabled:opacity-40" id="btn-next">
+        Câu sau
+      </button>
+      <button onclick="handleSubmit()"
+        class="px-5 py-2.5 bg-primary text-white text-sm font-semibold rounded-xl
+               hover:opacity-90 transition-opacity">
+        Nộp bài
+      </button>
+    </div>
+
+  </div>
+</div>
+
+{# RESULT VIEW #}
+<div id="view-result" class="hidden flex-grow flex flex-col">
+
+  {# Header #}
+  <header class="bg-primary text-white shrink-0">
+    <div class="max-w-3xl mx-auto px-4 h-14 flex items-center">
+      <p class="text-sm font-semibold truncate" id="res-hdr-title"></p>
+    </div>
+  </header>
+
+  <div class="max-w-3xl mx-auto w-full px-4 py-8 space-y-6">
+
+    {# Score card #}
+    <div class="bg-white rounded-2xl border border-outline-variant/40 p-8 text-center">
+      {# Big score circle #}
+      <div class="mx-auto w-28 h-28 rounded-full border-4 flex flex-col items-center justify-center mb-4"
+           id="score-circle">
+        <span class="text-3xl font-bold" id="res-score-pct"></span>
+        <span class="text-xs font-semibold opacity-70">điểm</span>
+      </div>
+      <p class="font-bold text-xl mb-1" id="res-status-text"></p>
+      <p class="text-sm text-on-surface-variant" id="res-detail"></p>
+      {# Test thử, luyện đề: điểm quy đổi ước tính theo thang của kỳ thi #}
+      <div id="res-estimate" class="hidden mt-3 mx-auto w-fit bg-blue-50 text-primary rounded-xl px-4 py-2 text-sm">
+        <span id="res-estimate-label" class="text-on-surface-variant"></span>
+        <strong id="res-estimate-value" class="text-lg ml-1"></strong>
+        <span id="res-estimate-scale" class="text-xs text-on-surface-variant ml-1"></span>
+      </div>
+      <p id="res-late" class="hidden mt-3 inline-block text-xs font-semibold px-3 py-1 rounded-full"></p>
+      <p id="res-expired" class="hidden mt-3 text-sm bg-amber-50 text-amber-800 rounded-xl px-4 py-2.5">
+        Hết giờ làm bài: bài được nộp tự động theo các đáp án đã lưu trước khi hết giờ.
+      </p>
+      <p id="res-attempts" class="hidden mt-3 text-xs text-on-surface-variant"></p>
+    </div>
+
+    {# Stats row #}
+    <div class="grid grid-cols-3 gap-4">
+      <div class="bg-white rounded-xl border border-outline-variant/40 p-4 text-center">
+        <p class="text-2xl font-bold text-green-600" id="res-correct"></p>
+        <p class="text-xs text-on-surface-variant mt-1">Câu đúng</p>
+      </div>
+      <div class="bg-white rounded-xl border border-outline-variant/40 p-4 text-center">
+        <p class="text-2xl font-bold text-error" id="res-wrong"></p>
+        <p class="text-xs text-on-surface-variant mt-1">Câu sai</p>
+      </div>
+      <div class="bg-white rounded-xl border border-outline-variant/40 p-4 text-center">
+        <p class="text-2xl font-bold text-on-surface-variant" id="res-pass-pct"></p>
+        <p class="text-xs text-on-surface-variant mt-1">Điểm đạt</p>
+      </div>
+    </div>
+
+    {# Actions #}
+    <div class="flex gap-3">
+      <button onclick="toggleReview()"
+        class="flex-1 py-2.5 border border-secondary text-secondary font-semibold text-sm rounded-xl hover:bg-blue-50 transition-colors"
+        id="btn-review">Xem đáp án</button>
+      <a id="btn-retake" href="#"
+        class="hidden flex-1 py-2.5 border border-outline-variant text-on-surface font-semibold text-sm rounded-xl hover:bg-white transition-colors text-center">Làm lại</a>
+      <a id="btn-back" href="#"
+        class="flex-1 py-2.5 bg-primary text-white font-semibold text-sm rounded-xl
+               hover:opacity-90 transition-opacity text-center">Học tiếp</a>
+    </div>
+
+    {# Review section #}
+    <div id="review-section" class="hidden space-y-4 pb-8">
+      <p class="text-xs font-bold text-on-surface-variant uppercase tracking-wider">Xem lại đáp án</p>
+      <div id="review-list" class="space-y-5"></div>
+    </div>
+
+  </div>
+</div>
+
+{# CONFIRM SUBMIT MODAL #}
+<div id="modal-submit" class="hidden fixed inset-0 bg-black/40 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+  <div class="bg-white rounded-2xl shadow-2xl max-w-sm w-full p-6 text-center">
+    <p class="font-bold text-primary text-lg mb-2">Nộp bài?</p>
+    <p class="text-sm text-on-surface-variant mb-2" id="submit-msg"></p>
+    <p class="text-xs text-on-surface-variant mb-6" id="submit-unanswered"></p>
+    <div class="flex gap-3">
+      <button onclick="closeSubmitModal()"
+        class="flex-1 py-2.5 border border-outline-variant text-sm font-semibold rounded-xl hover:bg-surface-low">
+        Làm tiếp
+      </button>
+      <button onclick="doSubmit()" id="btn-confirm-submit"
+        class="flex-1 py-2.5 bg-primary text-white text-sm font-semibold rounded-xl hover:opacity-90">
+        Nộp bài
+      </button>
+    </div>
+  </div>
+</div>
+{% endif %}
+{% endblock %}
+{% block scripts %}
+{% if not error %}
+{# Dữ liệu cho test-take.js: đề sắp làm (info) hoặc lần làm bài đang xem lại (result), cùng dạng với API #}
+<script type="application/json" id="take-data">{{ page_data|tojson }}</script>
+{% for src in ['/js/deadline.js', '/js/sounds.js', '/static/js/pages/test-take.js'] %}
+<script src="{{ asset(src) }}"></script>
+{% endfor %}
+{% endif %}
+{% endblock %}
