@@ -1,0 +1,314 @@
+{% extends "layouts/site.html" %}
+{% import "partials/ui.html" as ui %}
+{% block title %}{{ p.name }} – EngPro{% endblock %}
+{% block body_class %}bg-surface-low text-on-surface antialiased min-h-screen flex flex-col{% endblock %}
+{% block content %}
+<div class="max-w-4xl mx-auto px-4 py-8 space-y-6 w-full">
+  <h1 class="text-3xl font-bold text-primary">Cài đặt tài khoản</h1>
+
+  <!-- Avatar + tên -->
+  <div class="bg-white rounded-2xl border border-outline-variant/40 p-6 flex flex-wrap items-center gap-5">
+    <!-- Ảnh đại diện: bấm vào ảnh hoặc nút máy ảnh để đổi -->
+    <div class="relative shrink-0">
+      <button type="button" onclick="pickAvatar()" title="Đổi ảnh đại diện"
+        class="group w-16 h-16 rounded-full bg-primary flex items-center justify-center overflow-hidden relative">
+        <img id="p-avatar"{% if p.avatar %} src="/{{ p.avatar }}"{% endif %} class="{{ '' if p.avatar else 'hidden ' }}w-full h-full object-cover" alt="Ảnh đại diện" />
+        <span class="{{ 'hidden ' if p.avatar else '' }}text-white text-2xl font-bold" id="p-initial">{{ (p.name or '?')[0]|upper }}</span>
+        <span class="absolute inset-0 bg-black/40 text-white text-[11px] font-semibold flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">Đổi ảnh</span>
+      </button>
+      <button type="button" onclick="pickAvatar()" title="Đổi ảnh đại diện"
+        class="absolute -bottom-1 -right-1 w-7 h-7 rounded-full bg-white border border-outline-variant shadow-sm flex items-center justify-center hover:bg-surface-low">
+        <span class="material-symbols-outlined text-base text-secondary">photo_camera</span>
+      </button>
+      <input id="avatar-file" type="file" accept="image/jpeg,image/png,image/webp" class="hidden" onchange="onAvatarPicked(this)" />
+    </div>
+    <div class="min-w-0">
+      <h2 class="text-xl font-bold text-primary" id="p-name">{{ p.name }}</h2>
+      <p class="text-sm text-on-surface-variant" id="p-email">{{ p.email }}</p>
+      <div class="flex flex-wrap items-center gap-2 mt-1">
+        <span class="inline-block text-xs font-semibold bg-blue-50 text-secondary px-2.5 py-0.5 rounded-full">Học viên</span>
+        <button type="button" id="avatar-remove" onclick="removeAvatar()" class="{{ '' if p.avatar else 'hidden ' }}text-xs text-on-surface-variant hover:text-error hover:underline">Gỡ ảnh</button>
+      </div>
+      <p id="avatar-msg" class="hidden text-xs mt-1"></p>
+    </div>
+    <a href="/pages/my-learning.html" title="Xem Học tập của tôi" class="ml-auto grid grid-cols-3 gap-4 text-center rounded-xl px-3 py-2 hover:bg-surface-low transition-colors">
+      <div>
+        <p class="text-2xl font-bold text-primary" id="stat-total">{{ p.stats.total }}</p>
+        <p class="text-xs text-on-surface-variant mt-0.5">Đã đăng ký</p>
+      </div>
+      <div>
+        <p class="text-2xl font-bold text-secondary" id="stat-active">{{ p.stats.active_count }}</p>
+        <p class="text-xs text-on-surface-variant mt-0.5">Đang học</p>
+      </div>
+      <div>
+        <p class="text-2xl font-bold text-green-600" id="stat-done">{{ p.stats.completed_count }}</p>
+        <p class="text-xs text-on-surface-variant mt-0.5">Hoàn thành</p>
+      </div>
+    </a>
+  </div>
+
+  <div id="settings" class="space-y-6">
+
+    <!-- Thông tin cá nhân -->
+    <section class="bg-white rounded-2xl border border-outline-variant/40 p-6">
+      <h2 class="font-bold text-primary">Thông tin cá nhân</h2>
+      <p class="text-sm text-on-surface-variant mt-0.5 mb-4">Tên hiển thị trên trang học và trong nhận xét của giảng viên.</p>
+      <div id="info-msg" class="hidden mb-3 text-sm px-3 py-2 rounded-xl"></div>
+      <div class="grid md:grid-cols-3 gap-4">
+        <div>
+          <label for="f-name" class="block text-xs font-semibold text-on-surface-variant uppercase tracking-wider mb-1.5">Họ và tên</label>
+          <input id="f-name" type="text" value="{{ p.name }}" class="w-full px-4 py-2.5 text-sm border border-outline-variant rounded-xl focus:outline-none focus:border-secondary" />
+        </div>
+        <div>
+          <label for="f-email" class="block text-xs font-semibold text-on-surface-variant uppercase tracking-wider mb-1.5">Email</label>
+          <input id="f-email" type="text" value="{{ p.email }}" disabled
+            class="w-full px-4 py-2.5 text-sm border border-outline-variant/40 bg-surface-low rounded-xl text-on-surface-variant cursor-not-allowed" />
+          <!-- Trạng thái xác nhận email -->
+          <p id="email-verified" class="{{ '' if p.email_verified else 'hidden ' }}mt-1.5 flex items-center gap-1 text-xs font-semibold text-green-700">
+            <span class="material-symbols-outlined text-sm">verified</span>Đã xác nhận
+          </p>
+          <div id="email-unverified" class="{{ 'hidden ' if p.email_verified else '' }}mt-1.5 text-xs">
+            <p class="flex flex-wrap items-center gap-x-2 gap-y-1">
+              <span class="flex items-center gap-1 font-semibold text-amber-700"><span class="material-symbols-outlined text-sm">error</span>Chưa xác nhận</span>
+              <button type="button" id="btn-email-code" onclick="sendEmailCode()" class="font-semibold text-secondary hover:underline disabled:text-on-surface-variant disabled:no-underline">Gửi mã xác nhận</button>
+            </p>
+            <div id="email-code-box" class="hidden mt-2 flex gap-2">
+              <input id="email-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="Mã 6 số"
+                class="w-28 px-3 py-2 text-sm font-mono tracking-widest border border-outline-variant rounded-lg focus:outline-none focus:border-secondary" />
+              <button type="button" onclick="verifyEmailCode()" class="px-3 py-2 bg-secondary text-white text-xs font-semibold rounded-lg hover:opacity-90">Xác nhận</button>
+            </div>
+            <p id="email-code-msg" class="hidden mt-1.5"></p>
+          </div>
+        </div>
+        <div>
+          <label for="f-phone" class="block text-xs font-semibold text-on-surface-variant uppercase tracking-wider mb-1.5">Số điện thoại</label>
+          <input id="f-phone" type="tel" value="{{ p.phone or '' }}" placeholder="Chưa cập nhật" class="w-full px-4 py-2.5 text-sm border border-outline-variant rounded-xl focus:outline-none focus:border-secondary" />
+        </div>
+      </div>
+      <button onclick="saveInfo()"
+        class="mt-4 px-6 py-2.5 bg-secondary text-white text-sm font-semibold rounded-xl hover:opacity-90 transition-opacity">
+        Lưu thay đổi
+      </button>
+    </section>
+
+    <!-- Âm thanh chúc mừng -->
+    <section class="bg-white rounded-2xl border border-outline-variant/40 p-6 flex items-center gap-4">
+      <div class="flex-grow">
+        <h2 class="font-bold text-primary">Âm thanh chúc mừng</h2>
+        <p class="text-sm text-on-surface-variant mt-0.5">Phát âm thanh khi bạn xem xong bài giảng hoặc đạt bài kiểm tra.</p>
+      </div>
+      {{ ui.toggle('sound-toggle', p.sound_effects != 0, 'toggleSound()') }}
+    </section>
+
+    <!-- Email nhắc hạn nộp -->
+    <section class="bg-white rounded-2xl border border-outline-variant/40 p-6 flex items-center gap-4">
+      <div class="flex-grow">
+        <h2 class="font-bold text-primary">Email nhắc hạn nộp bài</h2>
+        <p class="text-sm text-on-surface-variant mt-0.5">Gửi email khi bài kiểm tra của khóa đang học còn dưới 24 giờ là đến hạn mà bạn chưa đạt.</p>
+      </div>
+      {{ ui.toggle('reminder-toggle', p.email_reminders != 0, 'toggleReminders()') }}
+    </section>
+
+    <!-- Ngôn ngữ: giao diện và trợ lý AI là hai cài đặt riêng -->
+    <section id="language-section" class="bg-white rounded-2xl border border-outline-variant/40 p-6">
+      <h2 class="font-bold text-primary">Ngôn ngữ</h2>
+      <div class="mt-4 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6">
+        <div class="flex-grow">
+          <label for="ui-language" class="text-sm font-semibold text-on-surface">Ngôn ngữ giao diện</label>
+          <p class="text-sm text-on-surface-variant mt-0.5">Ngôn ngữ hiển thị trên toàn bộ các trang của website.</p>
+        </div>
+        <div class="shrink-0 flex items-center gap-2">
+          <select id="ui-language" onchange="saveUiLanguage()" translate="no"
+            class="px-3 py-2 text-sm border border-outline-variant rounded-xl bg-white focus:outline-none focus:border-secondary">
+            <option value="vi">Tiếng Việt</option>
+            <option value="en">English</option>
+          </select>
+        </div>
+      </div>
+      <div class="mt-5 pt-5 border-t border-outline-variant/30 flex items-center gap-4">
+        <div class="flex-grow">
+          <p id="ai-english-label" class="text-sm font-semibold text-on-surface">Trợ lý AI trả lời bằng tiếng Anh</p>
+          <p class="text-sm text-on-surface-variant mt-0.5">Trợ lý AI giải thích câu sai, chấm bài viết, nhận xét quá trình học và trả lời trong bài giảng bằng tiếng Anh để bạn luyện đọc hiểu. Tắt để nhận câu trả lời bằng tiếng Việt.</p>
+          <span id="ai-language-msg" class="text-xs text-error hidden" role="status"></span>
+        </div>
+      {{ ui.toggle('ai-english-toggle', (p.ai_language or 'en') == 'en', 'toggleAiEnglish()', 'ai-english-label') }}
+      </div>
+    </section>
+
+    <!-- Đổi mật khẩu -->
+    <section class="bg-white rounded-2xl border border-outline-variant/40 p-6">
+      <h2 class="font-bold text-primary">Đổi mật khẩu</h2>
+      <p class="text-sm text-on-surface-variant mt-0.5 mb-4">Đổi mật khẩu định kỳ để giữ tài khoản an toàn.</p>
+      <div class="grid md:grid-cols-[minmax(0,1fr)_17rem] gap-6">
+        <div class="space-y-4">
+        <div>
+          <label for="pwd-cur" class="block text-xs font-semibold text-on-surface-variant uppercase tracking-wider mb-1.5">Mật khẩu hiện tại <span class="text-error">*</span></label>
+          <div class="relative">
+            <input id="pwd-cur" type="password" autocomplete="current-password" oninput="validatePasswordForm()"
+              class="w-full px-4 py-2.5 text-sm border border-outline-variant rounded-xl focus:outline-none focus:border-secondary pr-11" />
+            <button type="button" onclick="togglePasswordVisible('pwd-cur', this)" aria-label="Hiện mật khẩu"
+              class="absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-on-surface">
+              <span class="material-symbols-outlined text-lg">visibility</span>
+            </button>
+          </div>
+        </div>
+        <div>
+          <label for="pwd-new" class="block text-xs font-semibold text-on-surface-variant uppercase tracking-wider mb-1.5">Mật khẩu mới <span class="text-error">*</span></label>
+          <div class="relative">
+            <input id="pwd-new" type="password" autocomplete="new-password" oninput="validatePasswordForm()"
+              class="w-full px-4 py-2.5 text-sm border border-outline-variant rounded-xl focus:outline-none focus:border-secondary pr-11" />
+            <button type="button" onclick="togglePasswordVisible('pwd-new', this)" aria-label="Hiện mật khẩu"
+              class="absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-on-surface">
+              <span class="material-symbols-outlined text-lg">visibility</span>
+            </button>
+          </div>
+        </div>
+        <div>
+          <label for="pwd-cfm" class="block text-xs font-semibold text-on-surface-variant uppercase tracking-wider mb-1.5">Xác nhận mật khẩu mới <span class="text-error">*</span></label>
+          <div class="relative">
+            <input id="pwd-cfm" type="password" autocomplete="new-password" oninput="validatePasswordForm()"
+              class="w-full px-4 py-2.5 text-sm border border-outline-variant rounded-xl focus:outline-none focus:border-secondary pr-11" />
+            <button type="button" onclick="togglePasswordVisible('pwd-cfm', this)" aria-label="Hiện mật khẩu"
+              class="absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-on-surface">
+              <span class="material-symbols-outlined text-lg">visibility</span>
+            </button>
+          </div>
+        </div>
+        <div>
+          <label for="pwd-code" class="block text-xs font-semibold text-on-surface-variant uppercase tracking-wider mb-1.5">Mã xác nhận <span class="text-error">*</span></label>
+          <div class="flex gap-2">
+            <input id="pwd-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="Mã 6 số" oninput="validatePasswordForm()"
+              class="w-36 px-4 py-2.5 text-sm font-mono tracking-widest border border-outline-variant rounded-xl focus:outline-none focus:border-secondary" />
+            <button type="button" id="btn-pwd-code" onclick="sendPasswordCode()"
+              class="px-4 py-2.5 border border-secondary text-secondary text-sm font-semibold rounded-xl hover:bg-surface-low disabled:opacity-50 disabled:cursor-not-allowed">Gửi mã</button>
+          </div>
+          <p id="pwd-code-msg" class="mt-1.5 text-xs text-on-surface-variant">Mã 6 số sẽ được gửi tới email bạn dùng để đăng ký tài khoản.</p>
+        </div>
+          <div id="pwd-msg" class="hidden text-sm px-3 py-2 rounded-xl"></div>
+          <button id="btn-change-pwd" onclick="changePassword()" disabled
+            class="px-6 py-2.5 bg-primary text-white text-sm font-semibold rounded-xl hover:opacity-90 transition-opacity disabled:opacity-40 disabled:cursor-not-allowed">
+            Đổi mật khẩu
+          </button>
+        </div>
+        <div class="bg-surface-low rounded-xl p-4 h-fit">
+          <p class="text-sm font-semibold text-on-surface mb-2">Mật khẩu mới cần</p>
+          <ul class="space-y-1.5 text-sm" id="pwd-rules">
+            <li data-rule="length" class="flex items-center gap-2"><span class="material-symbols-outlined text-base">close</span>Từ 8 đến 72 ký tự</li>
+            <li data-rule="different" class="flex items-center gap-2"><span class="material-symbols-outlined text-base">close</span>Khác mật khẩu hiện tại</li>
+            <li data-rule="match" class="flex items-center gap-2"><span class="material-symbols-outlined text-base">close</span>Trùng với ô xác nhận</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Xác thực 2 lớp -->
+    <section class="bg-white rounded-2xl border border-outline-variant/40 p-6">
+      <div class="flex items-start gap-4">
+        <div class="flex-grow">
+          <h2 class="font-bold text-primary">Xác thực 2 lớp</h2>
+          <p class="text-sm text-on-surface-variant mt-0.5 leading-relaxed">
+            Thêm một lớp bảo vệ cho tài khoản. Mỗi lần đăng nhập, sau khi nhập mật khẩu bạn cần nhập mã 6 số
+            từ ứng dụng Google Authenticator hoặc Microsoft Authenticator trên điện thoại.
+          </p>
+          <p id="twofa-status" class="{{ '' if p.totp_enabled else 'hidden ' }}text-sm font-semibold text-green-700 mt-2">{% if p.totp_enabled %}Đang bật · còn {{ p.recovery_codes_left }} mã dự phòng{% endif %}</p>
+        </div>
+      {{ ui.toggle('twofa-toggle', p.totp_enabled, 'onTwofaToggle()') }}
+      </div>
+
+      <!-- Bật: quét mã QR rồi nhập mã đầu tiên -->
+      <div id="twofa-setup" class="hidden mt-5 border-t border-outline-variant/40 pt-5">
+        <div class="grid sm:grid-cols-[13rem_minmax(0,1fr)] gap-6 items-start">
+          <img id="twofa-qr" alt="Mã QR xác thực 2 lớp" class="w-52 h-52 rounded-xl border border-outline-variant bg-white" />
+          <div class="space-y-3 text-sm">
+            <p><span class="font-semibold">1.</span> Cài ứng dụng Google Authenticator hoặc Microsoft Authenticator.</p>
+            <p><span class="font-semibold">2.</span> Trong ứng dụng, chọn thêm tài khoản rồi quét mã QR bên cạnh. Không quét được thì nhập khóa:</p>
+            <div class="flex items-center gap-2">
+              <code id="twofa-secret" class="px-3 py-1.5 bg-surface-low rounded-lg text-xs font-mono break-all"></code>
+              <button type="button" onclick="copyText(document.getElementById('twofa-secret').textContent, this)" class="text-xs font-semibold text-secondary hover:underline shrink-0">Sao chép</button>
+            </div>
+            <p><span class="font-semibold">3.</span> Nhập mã 6 số đang hiện trong ứng dụng:</p>
+            <div class="flex flex-wrap gap-2">
+              <input id="twofa-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456"
+                class="w-36 px-4 py-2.5 text-lg tracking-[0.3em] font-mono border border-outline-variant rounded-xl focus:outline-none focus:border-secondary" />
+              <button type="button" id="btn-twofa-enable" onclick="enableTwofa()" class="px-5 py-2.5 bg-secondary text-white text-sm font-semibold rounded-xl hover:opacity-90">Xác nhận và bật</button>
+              <button type="button" onclick="cancelTwofaSetup()" class="px-4 py-2.5 border border-outline-variant text-sm font-semibold rounded-xl hover:bg-surface-low">Hủy</button>
+            </div>
+            <p id="twofa-setup-err" class="hidden text-sm text-error"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mã dự phòng: chỉ hiện một lần sau khi bật -->
+      <div id="twofa-codes" class="hidden mt-5 border-t border-outline-variant/40 pt-5">
+        <p class="font-semibold text-on-surface">Lưu lại mã dự phòng</p>
+        <p class="text-sm text-on-surface-variant mt-0.5">Mất điện thoại thì dùng một trong các mã này thay cho mã 6 số. Mỗi mã chỉ dùng được một lần và sẽ không hiện lại.</p>
+        <div id="twofa-code-list" class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-3 font-mono text-sm"></div>
+        <div class="flex gap-2 mt-4">
+          <button type="button" id="btn-copy-codes" onclick="copyText(_recoveryCodes.join('\n'), this)" class="px-4 py-2.5 border border-outline-variant text-sm font-semibold rounded-xl hover:bg-surface-low">Sao chép tất cả</button>
+          <button type="button" onclick="document.getElementById('twofa-codes').classList.add('hidden')" class="px-5 py-2.5 bg-primary text-white text-sm font-semibold rounded-xl hover:opacity-90">Tôi đã lưu các mã</button>
+        </div>
+      </div>
+
+      <!-- Tắt: cần mật khẩu -->
+      <div id="twofa-disable" class="hidden mt-5 border-t border-outline-variant/40 pt-5">
+        <p class="text-sm text-on-surface mb-2">Nhập mật khẩu để tắt xác thực 2 lớp.</p>
+        <div class="flex flex-wrap gap-2">
+          <input id="twofa-disable-pwd" type="password" autocomplete="current-password" placeholder="Mật khẩu" class="w-full px-4 py-2.5 text-sm border border-outline-variant rounded-xl focus:outline-none focus:border-secondary max-w-xs" />
+          <button type="button" onclick="disableTwofa()" class="px-5 py-2.5 border border-red-300 text-red-700 text-sm font-semibold rounded-xl hover:bg-red-50">Tắt xác thực 2 lớp</button>
+          <button type="button" onclick="document.getElementById('twofa-disable').classList.add('hidden')" class="px-4 py-2.5 border border-outline-variant text-sm font-semibold rounded-xl hover:bg-surface-low">Hủy</button>
+        </div>
+        <p id="twofa-disable-err" class="hidden text-sm text-error mt-2"></p>
+      </div>
+    </section>
+
+    <!-- Phiên đăng nhập -->
+    <section class="bg-white rounded-2xl border border-outline-variant/40 p-6 flex flex-wrap items-center gap-4">
+      <div class="flex-1 min-w-[16rem]">
+        <h2 class="font-bold text-primary">Thiết bị đang đăng nhập</h2>
+        <p class="text-sm text-on-surface-variant mt-0.5">Lỡ đăng nhập trên máy lạ hoặc nghi bị lộ mật khẩu? Đăng xuất tài khoản khỏi mọi thiết bị khác, thiết bị này vẫn giữ đăng nhập. Đổi mật khẩu cũng tự đăng xuất các thiết bị khác.</p>
+        <p id="sessions-msg" class="hidden mt-2 text-sm text-green-700"></p>
+      </div>
+      <button type="button" id="btn-logout-others" onclick="logoutOtherDevices()"
+        class="px-5 py-2.5 border border-outline-variant text-sm font-semibold rounded-xl hover:bg-surface-low disabled:opacity-50">
+        Đăng xuất các thiết bị khác
+      </button>
+    </section>
+
+    <!-- Xóa tài khoản -->
+    <section class="bg-white rounded-2xl border border-outline-variant/40 p-6">
+      <div class="flex flex-wrap items-start gap-4">
+        <div class="flex-1 min-w-[16rem]">
+          <h2 class="font-bold text-red-700">Xóa tài khoản</h2>
+          <p class="text-sm text-on-surface-variant mt-0.5 leading-relaxed">
+            Thông tin cá nhân của bạn sẽ bị xóa khỏi EngPro, lịch sử học tập và thanh toán được giữ ở dạng ẩn danh.
+            <span class="text-red-700 font-semibold">Thao tác này không thể hoàn tác!</span>
+          </p>
+        </div>
+        <button type="button" onclick="document.getElementById('delete-confirm').classList.toggle('hidden')"
+          class="px-5 py-2.5 border border-secondary text-secondary text-sm font-semibold rounded-xl hover:bg-blue-50">Xóa tài khoản</button>
+      </div>
+      <p class="mt-4 flex items-start gap-2 text-sm bg-amber-50 text-amber-800 rounded-xl px-4 py-3">
+        <span class="material-symbols-outlined text-lg leading-5 shrink-0">warning</span>
+        Bạn sẽ mất quyền truy cập mọi khóa học đã đăng ký và học phí đã thanh toán không được hoàn lại.
+      </p>
+      <div id="delete-confirm" class="hidden mt-4 border-t border-outline-variant/40 pt-4 space-y-3">
+        <input id="delete-pwd" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu để xác nhận"
+          oninput="updateDeleteButton()" class="w-full px-4 py-2.5 text-sm border border-outline-variant rounded-xl focus:outline-none focus:border-secondary max-w-sm" />
+        <label class="flex items-center gap-2 text-sm cursor-pointer">
+          <input id="delete-ack" type="checkbox" onchange="updateDeleteButton()" class="rounded accent-red-600" />
+          Tôi hiểu tài khoản sẽ bị xóa vĩnh viễn và không thể khôi phục
+        </label>
+        <button type="button" id="btn-delete-account" onclick="deleteAccount()" disabled
+          class="px-5 py-2.5 bg-red-600 text-white text-sm font-semibold rounded-xl hover:bg-red-700 disabled:opacity-40 disabled:cursor-not-allowed">
+          Xóa tài khoản vĩnh viễn
+        </button>
+        <p id="delete-err" class="hidden text-sm text-error"></p>
+      </div>
+    </section>
+  </div>
+</div>
+{% endblock %}
+{% block page_scripts %}
+<script src="{{ asset('/js/sounds.js') }}"></script>
+<script src="{{ asset('/static/js/pages/profile.js') }}"></script>
+{% endblock %}

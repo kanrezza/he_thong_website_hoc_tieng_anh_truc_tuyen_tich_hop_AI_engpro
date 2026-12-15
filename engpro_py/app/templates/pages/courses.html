@@ -1,0 +1,92 @@
+{% extends "layouts/site.html" %}
+{% import "partials/ui.html" as ui %}
+{% block title %}Khóa học – EngPro{% endblock %}
+{% set tones = {
+  'IELTS': ('bg-blue-100 text-blue-700', 'bg-blue-500'),
+  'TOEFL': ('bg-purple-100 text-purple-700', 'bg-purple-500'),
+  'TOEIC': ('bg-green-100 text-green-700', 'bg-green-500'),
+} %}
+{% block content %}
+    <section class="bg-primary-container py-12">
+      <div class="max-w-container mx-auto px-4 md:px-16">
+        <h1 class="text-3xl md:text-4xl font-bold text-white mb-2">Khám Phá Khóa Học</h1>
+        <p class="text-blue-200 text-sm max-w-xl">Chọn chứng chỉ và band điểm phù hợp. Học theo lộ trình bài bản — từng bước chinh phục mục tiêu.</p>
+        <a href="/pages/placement-test.html" class="inline-flex items-center gap-2 mt-4 bg-accent text-white font-semibold px-5 py-2.5 rounded-lg hover:opacity-90 transition-opacity text-sm">
+          <span class="material-symbols-outlined text-base">quiz</span> Chưa biết band? Làm test xếp loại
+        </a>
+      </div>
+    </section>
+
+    <section class="max-w-container mx-auto px-4 md:px-16 py-8">
+      <div class="flex gap-2 flex-wrap mb-8" id="filter-tabs">
+        {% for key, label in [('all', 'Tất cả'), ('ielts', 'IELTS'), ('toefl', 'TOEFL'), ('toeic', 'TOEIC')] %}
+        <button type="button" data-filter="{{ key }}" class="filter-tab px-5 py-2 rounded-full text-sm font-semibold transition-all {{ 'bg-primary text-white' if key == filter else 'bg-surface-low text-on-surface-variant border border-outline-variant' }}{{ ' hover:border-secondary hover:text-secondary' if key != 'all' else '' }}">{{ label }}</button>
+        {% endfor %}
+      </div>
+
+      <div id="enroll-success-banner" class="hidden mb-6 bg-green-50 border border-green-200 rounded-2xl px-5 py-3.5">
+        <p class="font-bold text-green-800">Đăng ký thành công!</p>
+      </div>
+
+      <div id="course-grid">
+        {% if not courses %}
+        <div class="flex flex-col items-center justify-center py-20 text-center">
+          <span class="material-symbols-outlined text-6xl text-outline-variant mb-4">menu_book</span>
+          <h3 class="text-lg font-bold text-primary mb-2">Chưa có khóa học nào</h3>
+          <p class="text-sm text-on-surface-variant max-w-sm">Các khóa học IELTS, TOEFL và TOEIC sẽ xuất hiện tại đây sau khi được giảng viên thêm vào và được phê duyệt.</p>
+        </div>
+        {% else %}
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {% for c in courses %}
+          {% set type = (c.category_type or '')|upper %}
+          {% set badge, stripe = tones.get(type, ('bg-gray-100 text-gray-600', 'bg-green-500')) %}
+          {% set detail = '/pages/course-detail.html?id=' ~ c.id %}
+          {% set enroll = c.get('enroll_status') %}
+          <div class="course-card bg-white rounded-2xl border border-outline-variant/40 overflow-hidden hover:shadow-lg transition-shadow flex flex-col{{ ' hidden' if filter not in ('all', type|lower) else '' }}"
+               id="course-{{ c.id }}" data-type="{{ type|lower }}">
+            <div class="h-2 {{ stripe }}"></div>
+            <div class="p-5 flex flex-col flex-grow">
+              <div class="flex items-center justify-between mb-3">
+                <span class="px-2.5 py-1 rounded-full text-xs font-bold {{ badge }}">{{ c.category_name or type }}</span>
+                <span class="{{ 'text-accent' if c.price > 0 else 'text-green-600' }} font-bold text-sm">{{ c.price|price }}</span>
+              </div>
+              <h3 class="font-bold text-primary text-base mb-1 line-clamp-2"><a href="{{ detail }}" class="hover:text-secondary hover:underline">{{ c.title }}</a></h3>
+              <p class="text-xs text-on-surface-variant mb-2">{{ c.level or 'Cơ bản' }}{% if c.band_from or c.band_to %} · Band {{ c.band_from or '?' }} → {{ c.band_to or '?' }}{% endif %}</p>
+              <p class="text-xs text-on-surface-variant mb-3 line-clamp-2">{{ c.description or 'Khóa học luyện thi ' ~ (c.category_name or type) }}</p>
+              <div class="text-xs mb-3">
+                {% if c.rating_count %}
+                <span class="inline-flex items-center gap-1 text-amber-600 font-semibold">{{ ui.icon('star', 'text-base', true) }}{{ '%.1f'|format(c.avg_rating) }}<span class="text-on-surface-variant font-normal">({{ c.rating_count }})</span></span>
+                {% else %}
+                <span class="text-on-surface-variant">Chưa có đánh giá</span>
+                {% endif %}
+              </div>
+              <div class="mt-auto">
+                <div class="flex items-center gap-3 text-xs text-on-surface-variant mb-4 pt-3 border-t border-outline-variant/20">
+                  <span class="truncate">{{ c.teacher_name or 'Giảng viên' }}</span>
+                  <span class="ml-auto shrink-0">{{ c.student_count }} học viên</span>
+                  <span class="shrink-0">{{ c.lecture_count }} bài giảng</span>
+                </div>
+                <div class="flex gap-2">
+                  <a href="{{ detail }}" class="shrink-0 px-3 py-2.5 border border-outline-variant text-sm font-semibold text-primary rounded-xl hover:bg-surface-low transition-colors">Chi tiết</a>
+                  {% if enroll in ('active', 'completed') %}
+                  <a href="/pages/course-learn.html?id={{ c.id }}" class="flex-1 py-2.5 bg-green-600 text-white text-sm font-semibold rounded-xl hover:opacity-90 transition-opacity text-center">Tiếp tục học</a>
+                  {% elif enroll == 'pending' %}
+                  <button disabled class="flex-1 py-2.5 bg-outline-variant text-on-surface-variant text-sm font-semibold rounded-xl cursor-not-allowed">Chờ kích hoạt...</button>
+                  {% else %}
+                  <button type="button" data-enroll='{{ c|course_json|tojson }}' class="flex-1 py-2.5 bg-primary text-white text-sm font-semibold rounded-xl hover:opacity-90 transition-opacity">{{ 'Đăng ký lại' if enroll == 'rejected' else 'Đăng ký học' }}</button>
+                  {% endif %}
+                </div>
+              </div>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </div>
+    </section>
+{% endblock %}
+{% block page_scripts %}
+<script src="{{ asset('/js/payment-info.js') }}"></script>
+<script src="{{ asset('/js/enroll.js') }}"></script>
+<script src="{{ asset('/static/js/pages/courses.js') }}"></script>
+{% endblock %}

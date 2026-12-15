@@ -1,0 +1,11 @@
+{% extends "layouts/site.html" %}
+{% block title %}Chi tiết khóa học – EngPro{% endblock %}
+{% block content %}
+    <div id="detail-error" class="max-w-container mx-auto px-4 md:px-16 py-24 text-center">
+      <span class="material-symbols-outlined text-6xl text-outline-variant block mb-3">travel_explore</span>
+      <h1 class="text-xl font-bold text-primary mb-2">Không tìm thấy khóa học</h1>
+      <p class="text-sm text-on-surface-variant mb-5">Khóa học không tồn tại hoặc chưa được công khai.</p>
+      <a href="/pages/courses.html" class="inline-flex items-center gap-2 px-5 py-2.5 bg-primary text-white rounded-lg text-sm font-semibold">Xem các khóa học khác</a>
+    </div>
+{% endblock %}
+{% block footer %}{% with footer_margin='mt-12' %}{% include "partials/footer.html" %}{% endwith %}{% endblock %}

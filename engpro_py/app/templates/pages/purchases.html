@@ -1,0 +1,106 @@
+{% extends "layouts/site.html" %}
+{% block title %}Thanh toán – EngPro{% endblock %}
+{% set statuses = {
+  'active': ('Đã thanh toán', 'bg-green-100 text-green-700'), 'completed': ('Đã thanh toán', 'bg-green-100 text-green-700'),
+  'pending': ('Chờ xác nhận', 'bg-amber-100 text-amber-700'), 'rejected': ('Bị từ chối', 'bg-red-50 text-error'),
+  'paused': ('Tạm dừng', 'bg-surface-low text-on-surface-variant'),
+} %}
+{% macro transfer_row(label, value, copy=false) %}
+<div class="flex justify-between items-center gap-3">
+  <span class="text-on-surface-variant shrink-0">{{ label }}</span>
+  <span class="flex items-center gap-2 min-w-0">
+    <span class="font-semibold text-on-surface break-all text-right">{{ value }}</span>
+    {% if copy %}<button type="button" data-copy="{{ value }}" class="text-xs text-secondary hover:underline shrink-0">Sao chép</button>{% endif %}
+  </span>
+</div>
+{% endmacro %}
+{% block content %}
+    <div class="max-w-container mx-auto px-4 md:px-16 py-10">
+      <h1 class="text-3xl font-bold text-primary">Thanh toán</h1>
+      <p class="text-on-surface-variant mt-2">
+        Học phí được thanh toán bằng chuyển khoản ngân hàng. Khóa học được kích hoạt sau khi trung tâm xác nhận đã nhận tiền.
+        Xem các khóa học bạn đang học tại <a href="/pages/my-learning.html" class="text-secondary font-semibold hover:underline">Học tập của tôi</a>.
+      </p>
+
+      <div class="mt-8 border-b border-outline-variant/50 flex gap-6">
+        <span class="pb-3 -mb-px text-base font-semibold border-b-[3px] border-primary text-primary">Lịch sử thanh toán</span>
+      </div>
+
+      {% if payments %}
+      <div id="summary" class="mt-6 flex flex-wrap gap-4">
+        <div class="bg-white rounded-2xl border border-outline-variant/40 px-5 py-4 min-w-[12rem]">
+          <p class="text-xs text-on-surface-variant">Đã thanh toán</p>
+          <p class="text-xl font-bold text-green-600 mt-0.5" id="sum-paid">{{ sum_paid|vnd }}</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-outline-variant/40 px-5 py-4 min-w-[12rem]">
+          <p class="text-xs text-on-surface-variant">Đang chờ xác nhận</p>
+          <p class="text-xl font-bold text-amber-600 mt-0.5" id="sum-pending">{{ sum_pending|vnd }}</p>
+        </div>
+      </div>
+      {% endif %}
+
+      <div id="payments" class="mt-6">
+        {% if not payments %}
+        <p class="text-on-surface py-4">Bạn chưa có giao dịch thanh toán nào.
+          <a href="/pages/courses.html" class="text-secondary font-semibold hover:underline">Khám phá các khóa học đang mở.</a></p>
+        {% else %}
+        <div class="bg-white rounded-2xl border border-outline-variant/40 overflow-hidden">
+          <div class="hidden md:grid grid-cols-[minmax(0,1fr)_9rem_11rem_9rem_9rem] gap-4 px-6 py-3 bg-surface-low text-xs font-semibold text-on-surface-variant uppercase tracking-wide">
+            <span>Khóa học</span><span>Mã đăng ký</span><span>Ngày đăng ký</span><span class="text-right">Học phí</span><span class="text-right">Trạng thái</span>
+          </div>
+          <div class="divide-y divide-outline-variant/30">
+            {% for c in payments %}
+            {% set label, tone = statuses.get(c.enroll_status, (c.enroll_status, 'bg-surface-low text-on-surface-variant')) %}
+            {% set pending = c.enroll_status == 'pending' %}
+            <div class="px-6 py-4">
+              <div class="grid gap-x-4 gap-y-1 md:grid-cols-[minmax(0,1fr)_9rem_11rem_9rem_9rem] md:items-center">
+                <div class="min-w-0">
+                  <p class="font-semibold text-on-surface">{{ c.title }}</p>
+                  <p class="text-xs text-on-surface-variant">{{ c.category_name or '' }}{% if c.teacher_name %} · {{ c.teacher_name }}{% endif %}</p>
+                </div>
+                <span class="text-sm text-on-surface-variant"><span class="md:hidden">Mã đăng ký: </span>#{{ c.enrollment_id }}</span>
+                <span class="text-sm text-on-surface-variant">{{ c.enrolled_at|vn_time }}</span>
+                <span class="text-sm font-bold text-on-surface md:text-right">{{ c.price|vnd }}</span>
+                <span class="md:text-right"><span class="inline-block text-xs font-semibold px-2.5 py-1 rounded-full {{ tone }}">{{ label }}</span></span>
+              </div>
+              {% if c.vnpay_status == 'paid' %}
+              <p class="mt-2 text-xs text-on-surface-variant">Thanh toán qua VNPay · mã giao dịch {{ c.vnpay_transaction_no or c.vnpay_txn_ref }}</p>
+              {% endif %}
+              {% if pending and c.vnpay_status == 'failed' %}
+              <p class="mt-2 text-xs text-error">Lần thanh toán VNPay gần nhất chưa thành công.</p>
+              {% endif %}
+              {% if pending and vnpay_enabled %}
+              <button type="button" data-vnpay="{{ c.id }}"
+                class="mt-3 mr-4 inline-flex items-center gap-1 px-3 py-1.5 bg-[#005baa] text-white text-sm font-semibold rounded-lg hover:opacity-90 disabled:opacity-50">
+                <span class="material-symbols-outlined text-base">credit_card</span>Thanh toán qua VNPay
+              </button>
+              {% endif %}
+              {% if pending %}
+              <button type="button" data-transfer="transfer-{{ c.enrollment_id }}"
+                class="mt-3 flex items-center gap-1 text-sm font-semibold text-secondary hover:underline">
+                <span data-label>Xem thông tin chuyển khoản</span><span class="material-symbols-outlined text-base" data-icon>expand_more</span>
+              </button>
+              <div id="transfer-{{ c.enrollment_id }}" class="hidden mt-4 bg-surface rounded-xl border border-outline-variant/40 p-4 flex flex-col sm:flex-row gap-5 items-center">
+                <img src="{{ c.qr }}" alt="QR chuyển khoản"
+                     class="w-40 h-40 rounded-xl border border-outline-variant bg-white object-contain shrink-0" loading="lazy" />
+                <div class="w-full space-y-2.5 text-sm">
+                  {{ transfer_row('Ngân hàng', bank.name) }}
+                  {{ transfer_row('Số tài khoản', bank.account, true) }}
+                  {{ transfer_row('Số tiền', c.price|int, true) }}
+                  {{ transfer_row('Nội dung CK', c.note, true) }}
+                  <p class="text-xs text-on-surface-variant pt-1">Chuyển đúng số tiền và nội dung để trung tâm xác nhận nhanh hơn (thường trong 24 giờ).</p>
+                </div>
+              </div>
+              {% endif %}
+              {% if c.enroll_status == 'rejected' %}
+              <p class="mt-2 text-xs text-on-surface-variant">Nếu bạn đã chuyển khoản cho đăng ký này, hãy liên hệ trung tâm để được hỗ trợ.</p>
+              {% endif %}
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+{% endblock %}
+{% block page_scripts %}<script src="{{ asset('/static/js/pages/purchases.js') }}"></script>{% endblock %}

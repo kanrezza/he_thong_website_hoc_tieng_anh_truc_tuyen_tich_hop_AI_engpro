@@ -1,0 +1,18 @@
+{# Các mảnh giao diện nhỏ dùng lại ở nhiều trang #}
+{% macro icon(name, cls='', fill=false) -%}
+<span class="material-symbols-outlined {{ cls }}"{% if fill %} style="font-variation-settings:'FILL' 1"{% endif %} aria-hidden="true">{{ name }}</span>
+{%- endmacro %}
+{# Dãy 5 sao, có nửa sao #}
+{% macro stars(value, cls='text-base') -%}
+{% for i in range(1, 6) %}{% set on = value >= i - 0.5 %}{{ icon('star' if value >= i or not on else 'star_half', cls ~ ('' if on else ' text-outline-variant'), on) }}{% endfor %}
+{%- endmacro %}
+{% macro toggle(id, on, onclick, labelledby='') -%}
+<button type="button" role="switch" aria-checked="{{ 'true' if on else 'false' }}"{% if labelledby %} aria-labelledby="{{ labelledby }}"{% endif %} id="{{ id }}" onclick="{{ onclick }}"
+  class="relative shrink-0 w-12 h-7 rounded-full {{ 'bg-secondary' if on else 'bg-outline-variant' }} transition-colors">
+  <span class="absolute top-1 left-1 w-5 h-5 rounded-full bg-white shadow transition-transform{{ ' translate-x-5' if on else '' }}"></span>
+</button>
+{%- endmacro %}
+{# Trang chỉ dành cho học viên mà giảng viên, admin mở nhầm #}
+{% macro students_only() -%}
+<p id="students-only" class="bg-white rounded-2xl border border-outline-variant/40 p-8 text-center text-sm text-on-surface-variant">Trang này dành cho học viên.</p>
+{%- endmacro %}

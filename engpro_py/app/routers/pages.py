@@ -3,12 +3,18 @@
 Trang chưa chuyển sang Jinja2 vẫn do StaticFiles("/pages") trong main.py phục vụ.
 """
 import sys
+from urllib.parse import quote
 
 from fastapi import APIRouter, Request
+from fastapi.responses import RedirectResponse
 
+from .. import views, vnpay
 from ..templating import current_user, render
+from .account import profile_data
+from .learning import enrollments_data
 from .payments import find_payment
-from .public import home_data
+from .public import course_data, courses_data, home_data, parse_stars, reviews_data
+from .results import learning_data, placement_data, results_data
 
 router = APIRouter(include_in_schema=False)
 GET = ["GET", "HEAD"]
@@ -48,3 +54,68 @@ async def payment_result(request: Request, ref: str = "", error: str = ""):
         payment = await find_payment(ref, user["id"])
         state = "not_found" if not payment else payment["status"] if payment["status"] in ("paid", "failed") else "pending"
     return await render(request, "pages/payment-result.html", user=user, state=state, ref=ref, payment=payment)
+
+
+# ── Trang học viên ───────────────────────────────────────────
+def _to_login(request: Request) -> RedirectResponse:
+    """Chưa đăng nhập: sang trang đăng nhập rồi quay lại đúng trang này (login.js đọc ?next)."""
+    here = request.url.path.rsplit("/", 1)[-1] + (f"?{request.url.query}" if request.url.query else "")
+    return RedirectResponse("/pages/login.html?next=" + quote(here, safe=""), 302)
+
+
+@router.api_route("/pages/courses.html", methods=GET)
+async def courses(request: Request, type: str = "all"):
+    user = await current_user(request)
+    kind = type.lower() if type.lower() in ("ielts", "toefl", "toeic") else "all"
+    return await render(request, "pages/courses.html", user=user, active="courses", filter=kind,
+                        courses=await courses_data(user["id"] if user else None))
+
+
+@router.api_route("/pages/course-detail.html", methods=GET)
+async def course_detail(request: Request, id: str = "", rating: str = "", shown: str = ""):
+    """?rating= và ?shown= do course-detail.js gửi khi lọc theo sao hoặc bấm "Xem thêm đánh giá"."""
+    user = await current_user(request)
+    data = await course_data(user, id)
+    if not data:
+        return await render(request, "pages/course-not-found.html", user=user, active="courses", status_code=404)
+    stars = parse_stars(rating)
+    limit = min(1000, max(8, int(shown))) if shown.isascii() and shown.isdigit() and len(shown) < 6 else 8
+    return await render(request, "pages/course-detail.html", user=user, active="courses", stars_filter=stars,
+                        reviews=await reviews_data(user, id, 1, limit, stars), **views.course_view(data))
+
+
+@router.api_route("/pages/my-learning.html", methods=GET)
+async def my_learning(request: Request):
+    user = await current_user(request)
+    if not user:
+        return _to_login(request)
+    view = views.learning_view(await learning_data(user["id"])) if user["role"] == "user" else {}
+    return await render(request, "pages/my-learning.html", user=user, active="my-learning", **view)
+
+
+@router.api_route("/pages/purchases.html", methods=GET)
+async def purchases(request: Request):
+    user = await current_user(request)
+    if not user:
+        return _to_login(request)
+    return await render(request, "pages/purchases.html", user=user, vnpay_enabled=vnpay.is_configured(),
+                        **views.purchases_view(await enrollments_data(user["id"]), user["email"]))
+
+
+@router.api_route("/pages/results.html", methods=GET)
+async def results(request: Request):
+    user = await current_user(request)
+    if not user:
+        return _to_login(request)
+    view = views.results_view(await results_data(user["id"]), await placement_data(user["id"])) if user["role"] == "user" else {}
+    return await render(request, "pages/results.html", user=user, **view)
+
+
+@router.api_route("/pages/profile.html", methods=GET)
+async def profile(request: Request):
+    user = await current_user(request)
+    if not user:
+        return _to_login(request)
+    if user["role"] != "user":  # giảng viên, admin có phần hồ sơ riêng trong bảng điều khiển
+        return RedirectResponse(f"/pages/dashboard-{user['role']}.html", 302)
+    return await render(request, "pages/profile.html", user=user, p=await profile_data(user["id"]))

@@ -1,0 +1,283 @@
+{% extends "layouts/site.html" %}
+{% import "partials/ui.html" as ui %}
+{% block title %}{{ course.title }} – EngPro{% endblock %}
+{% block head %}<style>details > summary::-webkit-details-marker { display: none; }</style>{% endblock %}
+{% set type = (course.category_type or '')|upper %}
+{% set card = 'bg-white rounded-2xl border border-outline-variant/40' %}
+{% set skills = {'Listening': 'Nghe', 'Reading': 'Đọc', 'Writing': 'Viết', 'Speaking': 'Nói', 'Grammar': 'Ngữ pháp', 'Vocabulary': 'Từ vựng'} %}
+{% set status_text = {'draft': 'bản nháp', 'pending': 'chờ admin duyệt', 'rejected': 'bị từ chối, đang chờ giảng viên sửa', 'locked': 'tạm khóa'} %}
+{% macro avatar(path, name) %}{% if path %}<img src="/{{ path }}" alt="" class="w-full h-full object-cover" />{% else %}{{ (name or '?')|trim|first|upper }}{% endif %}{% endmacro %}
+
+{# Nút đăng ký / vào học theo vai trò và trạng thái #}
+{% macro actions() %}
+{% set button = 'block w-full text-center py-3 rounded-xl text-sm font-semibold transition-opacity hover:opacity-90' %}
+{% set enroll = me.enroll_status if me else none %}
+{% macro notice(tone, text) %}<div id="card-status" class="mb-3 text-sm rounded-xl px-3 py-2 {{ tone }}">{{ text }}</div>{% endmacro %}
+{% if course.preview %}
+  <div class="space-y-2 mb-5"><button disabled class="{{ button }} bg-outline-variant text-on-surface-variant cursor-not-allowed">Chưa mở đăng ký</button></div>
+{% elif me and me.role != 'user' %}
+  <div class="space-y-2 mb-5">
+  {% if me.is_teacher %}<a href="/pages/dashboard-gv.html#course-{{ course.id }}" class="{{ button }} bg-primary text-white">Quản lý khóa học</a>
+  {% else %}<p class="text-sm text-on-surface-variant bg-surface-low rounded-xl px-3 py-2">Tài khoản giảng viên và admin không đăng ký học được.</p>{% endif %}
+  </div>
+{% elif enroll in ('active', 'completed') %}
+  {{ notice('bg-green-50 text-green-800', 'Bạn đã hoàn thành khóa học này.' if enroll == 'completed' else 'Bạn đang học khóa này · tiến độ ' ~ (me.progress_percent or 0) ~ '%') }}
+  <div class="space-y-2 mb-5"><a href="/pages/course-learn.html?id={{ course.id }}" class="{{ button }} bg-green-600 text-white">{{ 'Xem lại bài giảng' if enroll == 'completed' else 'Tiếp tục học' }}</a></div>
+{% elif enroll == 'pending' %}
+  {{ notice('bg-amber-50 text-amber-800', 'Đăng ký của bạn đang chờ trung tâm xác nhận và kích hoạt.') }}
+  <div class="space-y-2 mb-5"><a href="/pages/purchases.html" class="{{ button }} border border-outline-variant text-primary">Xem trạng thái thanh toán</a></div>
+{% else %}
+  {% if enroll == 'rejected' %}{{ notice('bg-red-50 text-red-800', 'Đăng ký trước của bạn chưa được duyệt. Bạn có thể đăng ký lại.') }}{% endif %}
+  <div class="space-y-2 mb-5"><button type="button" id="btn-enroll" data-enroll='{{ course|course_json|tojson }}' class="{{ button }} bg-primary text-white">{{ 'Đăng ký lại' if enroll == 'rejected' else 'Đăng ký học' }}</button></div>
+{% endif %}
+{% endmacro %}
+
+{% macro review_item(r) %}
+{% set hidden = r.get('hidden') %}
+<article class="bg-white rounded-2xl border {{ 'border-dashed border-gray-300 opacity-70' if hidden else 'border-outline-variant/40' }} p-4 md:p-5" data-review="{{ r.id }}">
+  <div class="flex items-start gap-3">
+    <div class="w-10 h-10 rounded-full bg-primary text-white font-bold flex items-center justify-center overflow-hidden shrink-0">{{ avatar(r.user_avatar, r.user_name) }}</div>
+    <div class="flex-1 min-w-0">
+      <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+        <p class="font-semibold text-sm text-on-surface">{{ r.user_name }}{% if r.is_mine %} <span class="text-xs font-normal text-secondary">(bạn)</span>{% endif %}</p>
+        {% if hidden %}<span class="px-2 py-0.5 rounded-full bg-gray-100 text-gray-600 text-xs font-semibold">Đã ẩn</span>{% endif %}
+      </div>
+      <div class="flex items-center gap-2 mt-0.5">
+        <span class="flex text-amber-500">{{ ui.stars(r.rating, 'text-sm') }}</span>
+        <span class="text-xs text-on-surface-variant">{{ r.created_at|vn_time('date') }}{{ ' · đã sửa' if (r.updated_at - r.created_at).total_seconds() > 60 else '' }}</span>
+      </div>
+      {% if r.comment %}<p class="text-sm text-on-surface mt-2 whitespace-pre-line break-words">{{ r.comment }}</p>{% endif %}
+      {% if r.teacher_reply %}
+      <div class="mt-3 bg-surface-low rounded-xl px-4 py-3">
+        <p class="text-xs font-semibold text-primary mb-1">{{ ui.icon('reply', 'text-sm align-[-3px]') }} Phản hồi của giảng viên</p>
+        <p class="text-sm text-on-surface whitespace-pre-line break-words">{{ r.teacher_reply }}</p>
+      </div>
+      {% endif %}
+      <div class="flex flex-wrap gap-4 mt-2 text-xs font-semibold">
+        {% if reviews.can_reply %}<button type="button" data-reply class="text-secondary hover:underline">{{ 'Sửa phản hồi' if r.teacher_reply else 'Phản hồi' }}</button>{% endif %}
+        {% if reviews.can_moderate %}<button type="button" data-moderate="{{ 'show' if hidden else 'hide' }}" class="{{ 'text-green-700' if hidden else 'text-red-700' }} hover:underline">{{ 'Hiện lại' if hidden else 'Ẩn đánh giá' }}</button>{% endif %}
+      </div>
+      {% if reviews.can_reply %}
+      <div data-reply-form class="hidden mt-3">
+        <textarea rows="3" maxlength="2000" class="w-full px-3 py-2 text-sm border border-outline-variant rounded-xl focus:outline-none focus:border-secondary" aria-label="Nội dung phản hồi">{{ r.teacher_reply or '' }}</textarea>
+        <div class="flex gap-2 mt-2">
+          <button type="button" data-reply-save class="px-4 py-2 bg-primary text-white text-xs font-semibold rounded-lg">Lưu phản hồi</button>
+          <button type="button" data-reply-cancel class="px-4 py-2 border border-outline-variant text-xs font-semibold rounded-lg">Hủy</button>
+        </div>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</article>
+{% endmacro %}
+
+{% block content %}
+    {% if course.preview %}
+    <div id="preview-banner" class="bg-amber-50 border-b border-amber-200">
+      <div class="max-w-container mx-auto px-4 md:px-16 py-3 flex items-start gap-2 text-sm text-amber-800">
+        <span class="material-symbols-outlined text-base mt-0.5">visibility</span>
+        <p>Bản xem trước: khóa học đang ở trạng thái {{ status_text.get(course.status, course.status) }}. Học viên chỉ thấy trang này sau khi admin duyệt.</p>
+      </div>
+    </div>
+    {% endif %}
+
+    <div id="detail" data-course-id="{{ course.id }}">
+      <section class="bg-primary-container text-white">
+        <div class="max-w-container mx-auto px-4 md:px-16 py-10 lg:py-14 lg:pr-[30rem]">
+          <nav class="text-xs text-blue-200 mb-4 flex items-center gap-1 flex-wrap" aria-label="Breadcrumb">
+            <a href="/pages/courses.html" class="hover:text-white hover:underline">Khóa học</a>
+            <span class="material-symbols-outlined text-sm">chevron_right</span>
+            <a href="/pages/courses.html{% if type %}?type={{ type|lower }}{% endif %}" class="hover:text-white hover:underline">{{ course.category_name or type or 'Khác' }}</a>
+          </nav>
+          <div class="flex flex-wrap items-center gap-2 mb-3 text-xs font-semibold">
+            <span class="px-2.5 py-1 rounded-full bg-white/15">{{ course.category_name or type or 'Khóa học' }}</span>
+            <span class="px-2.5 py-1 rounded-full bg-white/15">Trình độ {{ (course.level or 'Cơ bản')|lower }}</span>
+            {% if course.band_from or course.band_to %}<span class="px-2.5 py-1 rounded-full bg-accent text-white">Band {{ course.band_from or '?' }} → {{ course.band_to or '?' }}</span>{% endif %}
+          </div>
+          <h1 id="hero-title" class="text-2xl md:text-4xl font-bold leading-tight mb-3">{{ course.title }}</h1>
+          <p class="text-blue-100 text-sm md:text-base mb-4 max-w-2xl">{{ summary }}</p>
+          <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+            <a href="#reviews" id="hero-rating" class="flex items-center gap-1.5 hover:underline">
+              {%- if rating.count %}<span class="font-bold text-amber-300">{{ '%.1f'|format(rating.average) }}</span><span class="flex text-amber-300">{{ ui.stars(rating.average) }}</span><span class="text-blue-100">({{ rating.count }} đánh giá)</span>
+              {%- else %}{{ ui.icon('star', 'text-base') }}<span>Chưa có đánh giá</span>{% endif -%}
+            </a>
+            <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-base">groups</span><span>{{ stats.student_count }} học viên</span></span>
+            <a href="#teacher" class="flex items-center gap-1.5 hover:underline"><span class="material-symbols-outlined text-base">person</span><span>{{ teacher.name if teacher else 'Giảng viên' }}</span></a>
+          </div>
+        </div>
+      </section>
+
+      <div class="max-w-container mx-auto px-4 md:px-16 relative">
+        <div class="lg:flex lg:gap-10">
+          <div class="flex-1 min-w-0 py-8 space-y-10 order-2">
+            {% if course.objectives %}
+            <section class="{{ card }} p-5 md:p-6">
+              <h2 class="text-lg font-bold text-primary mb-4">Bạn sẽ học được gì</h2>
+              <ul class="grid md:grid-cols-2 gap-x-6 gap-y-3 text-sm text-on-surface">
+                {% for o in course.objectives %}<li class="flex gap-2">{{ ui.icon('check', 'text-green-600 text-lg shrink-0') }}<span>{{ o }}</span></li>{% endfor %}
+              </ul>
+            </section>
+            {% endif %}
+
+            <section>
+              <div class="flex flex-wrap items-end justify-between gap-2 mb-3">
+                <div>
+                  <h2 class="text-lg font-bold text-primary">Nội dung khóa học</h2>
+                  <p class="text-xs text-on-surface-variant mt-0.5">{{ curriculum_summary }}</p>
+                </div>
+                <button type="button" id="toggle-weeks" class="{{ 'hidden ' if week_groups|length < 2 else '' }}text-sm font-semibold text-secondary hover:underline">Mở rộng tất cả</button>
+              </div>
+              <div id="curriculum" class="{{ card }} divide-y divide-outline-variant/30 overflow-hidden">
+                {% for week in week_groups %}
+                <details class="group"{% if loop.first %} open{% endif %}>
+                  <summary class="flex items-center gap-3 px-5 py-4 cursor-pointer hover:bg-surface-low list-none">
+                    {{ ui.icon('expand_more', 'text-on-surface-variant transition-transform group-open:rotate-180') }}
+                    <span class="font-semibold text-primary flex-1">{{ week.title }}</span>
+                    <span class="text-xs text-on-surface-variant">{{ week.lectures|length }} bài{% if week.seconds %} · {{ week.seconds|duration }}{% endif %}</span>
+                  </summary>
+                  <ul class="px-5 pb-4 space-y-3">
+                    {% for l in week.lectures %}
+                    <li class="flex items-start gap-3">
+                      {{ ui.icon('play_circle' if l.has_video else 'article', 'text-secondary text-xl shrink-0 mt-0.5') }}
+                      <div class="flex-1 min-w-0">
+                        <p class="text-sm font-medium text-on-surface">{{ l.title }}</p>
+                        {% if l.description %}<p class="text-xs text-on-surface-variant line-clamp-2 mt-0.5">{{ l.description }}</p>{% endif %}
+                        <p class="flex flex-wrap gap-x-3 gap-y-1 text-xs text-on-surface-variant mt-1">
+                          <span class="px-1.5 py-0.5 rounded bg-blue-50 text-secondary font-semibold">{{ skills.get(l.skill, l.skill or '') }}</span>
+                          {% if l.material_count %}<span class="inline-flex items-center gap-1">{{ ui.icon('attach_file', 'text-sm') }}{{ l.material_count }} tài liệu</span>{% endif %}
+                          {% if l.test_count %}<span class="inline-flex items-center gap-1">{{ ui.icon('quiz', 'text-sm') }}Bài kiểm tra{% if l.question_count %} · {{ l.question_count }} câu{% endif %}</span>{% endif %}
+                        </p>
+                      </div>
+                      <span class="text-xs text-on-surface-variant shrink-0">{{ l.seconds|duration if l.seconds else '' }}</span>
+                    </li>
+                    {% endfor %}
+                  </ul>
+                </details>
+                {% else %}
+                <p class="px-5 py-8 text-center text-sm text-on-surface-variant">Giảng viên đang cập nhật nội dung.</p>
+                {% endfor %}
+              </div>
+            </section>
+
+            {% if course.description %}
+            <section>
+              <h2 class="text-lg font-bold text-primary mb-3">Mô tả khóa học</h2>
+              <div class="text-sm leading-relaxed text-on-surface whitespace-pre-line">{{ course.description }}</div>
+            </section>
+            {% endif %}
+
+            {% if teacher %}
+            <section id="teacher" class="scroll-mt-24">
+              <h2 class="text-lg font-bold text-primary mb-3">Giảng viên</h2>
+              <div class="{{ card }} p-5 md:p-6">
+                <div class="flex items-center gap-4 mb-4">
+                  <div class="w-16 h-16 rounded-full bg-secondary text-white text-2xl font-bold flex items-center justify-center overflow-hidden shrink-0">{{ avatar(teacher.avatar, teacher.name) }}</div>
+                  <div class="min-w-0">
+                    <p class="font-bold text-primary text-lg truncate">{{ teacher.name }}</p>
+                    <p class="text-sm text-on-surface-variant">{{ 'Giảng viên luyện thi ' ~ teacher.specialty if teacher.specialty else 'Giảng viên EngPro' }}</p>
+                  </div>
+                </div>
+                <div id="teacher-stats" class="flex flex-wrap gap-x-5 gap-y-2 text-sm text-on-surface-variant mb-3">
+                  {% if teacher.rating_count %}<span>{{ ui.icon('star', 'text-amber-500 text-base align-[-3px]', true) }} {{ '%.1f'|format(teacher.avg_rating) }} điểm đánh giá</span>{% endif %}
+                  <span>{{ ui.icon('groups', 'text-base align-[-3px]') }} {{ teacher.student_count }} học viên</span>
+                  <span>{{ ui.icon('menu_book', 'text-base align-[-3px]') }} {{ teacher.course_count }} khóa học</span>
+                </div>
+                <p class="text-sm leading-relaxed text-on-surface whitespace-pre-line">{{ teacher.bio or '' }}</p>
+              </div>
+            </section>
+            {% endif %}
+
+            <section id="reviews" class="scroll-mt-24">
+              <h2 class="text-lg font-bold text-primary mb-3">Đánh giá của học viên</h2>
+              {% set sum = reviews.summary %}
+              <div id="rating-summary" class="{{ card }} p-5 md:p-6">
+                <div class="grid sm:grid-cols-[10rem_minmax(0,1fr)] gap-6 items-center">
+                  <div class="text-center">
+                    <p class="text-5xl font-bold text-primary">{{ '%.1f'|format(sum.average) if sum.count else '–' }}</p>
+                    <div class="flex justify-center text-amber-500 my-1">{{ ui.stars(sum.average or 0, 'text-xl') }}</div>
+                    <p class="text-xs text-on-surface-variant">{{ sum.count ~ ' đánh giá' if sum.count else 'Chưa có đánh giá' }}</p>
+                  </div>
+                  <div id="rating-bars" class="space-y-1.5">
+                    {% for star in [5, 4, 3, 2, 1] %}
+                    {% set n = sum.distribution[star|string] %}
+                    {% set pct = (n / sum.count * 100)|js_round if sum.count else 0 %}
+                    <button type="button" data-filter-star="{{ star }}"{% if not n %} disabled{% endif %}
+                      class="w-full flex items-center gap-2 text-xs rounded-lg px-1 py-0.5 {{ 'bg-amber-50 ring-1 ring-amber-300' if star == stars_filter else 'hover:bg-surface-low' }} disabled:cursor-default disabled:hover:bg-transparent">
+                      <span class="w-10 text-left text-on-surface-variant">{{ star }} sao</span>
+                      <span class="flex-1 h-2 rounded-full bg-surface-low overflow-hidden"><span class="block h-full bg-amber-500 rounded-full" style="width:{{ pct }}%"></span></span>
+                      <span class="w-9 text-right text-on-surface-variant">{{ pct }}%</span>
+                    </button>
+                    {% endfor %}
+                  </div>
+                </div>
+              </div>
+
+              <div id="my-review-area">
+                {% if me and me.role == 'user' and not course.preview %}
+                {% set mine = me.review %}
+                {% if mine or me.review_permission.allowed %}
+                <form id="my-review" data-rating="{{ mine.rating if mine else 0 }}" class="mt-4 {{ card }} p-5 md:p-6">
+                  <div class="flex items-center justify-between gap-3 mb-3">
+                    <h3 class="font-bold text-primary">{{ 'Đánh giá của bạn' if mine else 'Bạn thấy khóa học thế nào?' }}</h3>
+                    {% if mine and mine.hidden %}<span class="px-2 py-0.5 rounded-full bg-gray-100 text-gray-600 text-xs font-semibold">Đã bị admin ẩn</span>{% endif %}
+                  </div>
+                  <div id="star-picker" class="flex items-center gap-1 mb-1" role="radiogroup" aria-label="Số sao"></div>
+                  <p id="star-label" class="text-xs text-on-surface-variant mb-3 h-4"></p>
+                  <label for="review-comment" class="sr-only">Nhận xét</label>
+                  <textarea id="review-comment" rows="4" maxlength="2000" placeholder="Chia sẻ trải nghiệm của bạn: bài giảng, tài liệu, bài kiểm tra có giúp bạn tiến bộ không?"
+                    class="w-full px-4 py-3 text-sm border border-outline-variant rounded-xl focus:outline-none focus:border-secondary resize-y">
+{{ (mine.comment or '') if mine else '' }}</textarea>
+                  <p id="review-error" class="hidden mt-2 text-xs text-red-700 bg-red-50 rounded-lg px-3 py-2"></p>
+                  <div class="flex flex-wrap items-center gap-3 mt-3">
+                    <button type="submit" id="review-submit" class="px-5 py-2.5 bg-primary text-white text-sm font-semibold rounded-xl hover:opacity-90 disabled:opacity-50">{{ 'Cập nhật đánh giá' if mine else 'Gửi đánh giá' }}</button>
+                    {% if mine %}<button type="button" id="review-delete" class="text-sm font-semibold text-red-700 hover:underline">Xóa đánh giá</button>{% endif %}
+                  </div>
+                </form>
+                {% elif me.enroll_status %}
+                <p class="mt-4 text-sm text-on-surface-variant bg-surface-low rounded-xl px-4 py-3">{{ me.review_permission.reason }}</p>
+                {% endif %}
+                {% endif %}
+              </div>
+
+              <div id="review-results" data-shown="{{ reviews.rows|length }}">
+                <div class="flex flex-wrap items-center gap-2 mt-6 mb-3">
+                  {% if stars_filter %}
+                  <span class="text-sm text-on-surface-variant">Đang xem đánh giá {{ stars_filter }} sao ({{ reviews.total }})</span>
+                  <button type="button" data-filter-star="0" class="text-sm font-semibold text-secondary hover:underline">Xem tất cả</button>
+                  {% endif %}
+                </div>
+                <div id="review-list" class="space-y-3">
+                  {% for r in reviews.rows %}{{ review_item(r) }}{% else %}
+                  <p class="text-sm text-on-surface-variant text-center py-6">{{ 'Không có đánh giá nào ở mức này.' if stars_filter else 'Chưa có học viên nào đánh giá khóa học này.' }}</p>
+                  {% endfor %}
+                </div>
+                {% if reviews.rows|length < reviews.total %}
+                <button type="button" id="review-more" class="mt-4 w-full py-2.5 border border-outline-variant rounded-xl text-sm font-semibold text-primary hover:bg-surface-low">Xem thêm đánh giá</button>
+                {% endif %}
+              </div>
+            </section>
+          </div>
+
+          {# Thẻ đăng ký: nổi lên phần hero trên màn hình lớn #}
+          <aside class="order-1 lg:order-2 lg:w-96 shrink-0 -mt-4 lg:-mt-64 pt-0 lg:pt-0 relative z-10">
+            <div class="lg:sticky lg:top-24 bg-white rounded-2xl shadow-xl border border-outline-variant/40 p-5 md:p-6 mt-6 lg:mt-0">
+              <p class="text-xs font-semibold text-on-surface-variant uppercase tracking-wider">Học phí</p>
+              <p class="text-3xl font-bold text-primary mb-4">{{ course.price|price }}</p>
+              <div id="enroll-card">{{ actions() }}</div>
+              <p class="text-sm font-bold text-primary mb-2">Khóa học gồm</p>
+              <ul class="space-y-2 text-sm text-on-surface">
+                {% for name, text in includes %}<li class="flex items-start gap-2">{{ ui.icon(name, 'text-secondary text-lg shrink-0') }}<span>{{ text }}</span></li>{% endfor %}
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+{% endblock %}
+{% block footer %}{% with footer_margin='mt-12' %}{% include "partials/footer.html" %}{% endwith %}
+<div id="toast" class="hidden" role="status" aria-live="polite"></div>{% endblock %}
+{% block page_scripts %}
+<script src="{{ asset('/js/payment-info.js') }}"></script>
+<script src="{{ asset('/js/enroll.js') }}"></script>
+<script src="{{ asset('/static/js/pages/course-detail.js') }}"></script>
+{% endblock %}

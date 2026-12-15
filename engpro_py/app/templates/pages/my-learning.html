@@ -1,0 +1,182 @@
+{% extends "layouts/site.html" %}
+{% import "partials/ui.html" as ui %}
+{% block title %}Học tập của tôi – EngPro{% endblock %}
+{% set badges = {'IELTS': 'bg-red-50 text-red-700', 'TOEFL': 'bg-blue-50 text-blue-700', 'TOEIC': 'bg-emerald-50 text-emerald-700'} %}
+{% macro course_header(c) %}
+<div class="flex flex-wrap items-center gap-2 text-sm text-on-surface-variant">
+  {% if c.category_type %}<span class="text-[11px] font-bold px-2 py-0.5 rounded-full {{ badges.get(c.category_type, 'bg-surface-low') }}">{{ c.category_type }}</span>{% endif %}
+  <span>{{ c.category_name or 'Khóa học' }}{% if c.teacher_name %} · Giảng viên {{ c.teacher_name }}{% endif %}</span>
+</div>
+<h3 class="text-lg font-bold text-primary mt-2">{{ c.title }}</h3>
+{% endmacro %}
+{% macro progress_bar(c, color) %}
+<p class="text-sm text-on-surface-variant mt-1">Khóa học · {{ c.progress_percent }}% hoàn thành · {{ c.done_lectures }}/{{ c.lecture_count }} bài giảng</p>
+<div class="h-2 bg-surface-low rounded-full overflow-hidden mt-3">
+  <div class="h-full rounded-full {{ color }}" style="width:{{ c.progress_percent }}%"></div>
+</div>
+{% endmacro %}
+{% macro next_item(c) %}
+{% set n = c.next %}
+{% if not n %}
+<p class="text-sm text-on-surface-variant">Giảng viên đang cập nhật bài giảng cho khóa học này.</p>
+{% else %}
+{% set is_test = n.kind == 'test' %}
+{% set lecture = 'Bài ' ~ n.number ~ ': ' ~ n.lecture_title %}
+<div class="flex items-center gap-4">
+  <span class="material-symbols-outlined text-3xl text-secondary shrink-0">{{ 'quiz' if is_test else 'play_circle' if n.has_video else 'menu_book' }}</span>
+  <div class="flex-grow min-w-0">
+    <p class="font-semibold text-on-surface leading-snug">{{ 'Bài kiểm tra: ' ~ n.test_title if is_test else lecture }}</p>
+    <p class="text-sm text-on-surface-variant truncate">{{ lecture if is_test else 'Video bài giảng' if n.has_video else 'Bài giảng' }}{% if n.duration_minutes %} · {{ n.duration_minutes }} phút{% endif %}</p>
+    {% if n.deadline %}
+    <p class="text-xs font-semibold mt-1 {{ n.deadline.colors.text }}">Hạn nộp: {{ n.deadline.text }} · {{ n.deadline.relative }}</p>
+    {% endif %}
+  </div>
+  <a href="/pages/course-learn.html?id={{ c.id }}&lecture={{ n.lecture_id }}"
+     class="shrink-0 px-5 py-2.5 bg-secondary text-white text-sm font-semibold rounded-xl hover:opacity-90 transition-opacity">{{ 'Bắt đầu' if c.done_lectures == 0 else 'Tiếp tục' }}</a>
+</div>
+{% endif %}
+{% endmacro %}
+{% macro progress_card(c) %}
+<article class="bg-white rounded-2xl border border-outline-variant/40 p-6">
+  {{ course_header(c) }}
+  {{ progress_bar(c, 'bg-secondary') }}
+  <div class="mt-5 bg-surface rounded-xl border border-outline-variant/40 p-4">{{ next_item(c) }}</div>
+</article>
+{% endmacro %}
+{% macro completed_card(c) %}
+<article class="bg-white rounded-2xl border border-outline-variant/40 p-6">
+  {{ course_header(c) }}
+  {{ progress_bar(c, 'bg-green-500') }}
+  <div class="mt-5 bg-green-50 rounded-xl border border-green-200 p-4 flex flex-wrap items-center gap-4">
+    <span class="material-symbols-outlined text-3xl text-green-600 shrink-0">workspace_premium</span>
+    <div class="flex-grow min-w-[12rem]">
+      <p class="font-semibold text-on-surface">Bạn đã học xong tất cả bài giảng</p>
+      <p class="text-sm text-on-surface-variant">{{ 'Giảng viên đã xác nhận bạn hoàn thành khóa học.' if c.enroll_status == 'completed' else 'Đang chờ giảng viên xác nhận hoàn thành khóa học.' }}</p>
+    </div>
+    <div class="flex gap-2 shrink-0">
+      <a href="/pages/results.html" class="px-4 py-2.5 border border-outline-variant bg-white text-sm font-semibold rounded-xl hover:bg-surface-low">Xem kết quả</a>
+      <a href="/pages/course-learn.html?id={{ c.id }}" class="px-4 py-2.5 bg-primary text-white text-sm font-semibold rounded-xl hover:opacity-90">Ôn lại</a>
+    </div>
+  </div>
+</article>
+{% endmacro %}
+{% macro pending_card(c) %}
+{% set paid = (c.price or 0) > 0 %}
+{% set grey = 'bg-surface-low border-outline-variant/60' %}
+{% set box, icon, color, title, text = {
+  'pending': ('bg-amber-50 border-amber-200', 'hourglass_top', 'text-amber-600',
+              'Đang chờ xác nhận chuyển khoản' if paid else 'Đang chờ duyệt đăng ký',
+              'Khóa học sẽ được kích hoạt sau khi trung tâm xác nhận đã nhận học phí.' if paid else 'Khóa học sẽ được kích hoạt sau khi trung tâm duyệt.'),
+  'rejected': ('bg-red-50 border-red-200', 'block', 'text-error', 'Đăng ký bị từ chối', 'Nếu bạn đã chuyển khoản, hãy liên hệ trung tâm để được hỗ trợ.'),
+  'paused': (grey, 'pause_circle', 'text-on-surface-variant', 'Khóa học đang tạm dừng', 'Liên hệ trung tâm để tiếp tục học.'),
+}.get(c.enroll_status, (grey, 'info', 'text-on-surface-variant', c.enroll_status, '')) %}
+<article class="bg-white rounded-2xl border border-outline-variant/40 p-6">
+  {{ course_header(c) }}
+  <p class="text-sm text-on-surface-variant mt-1">Đăng ký ngày {{ c.enrolled_at|vn_time('date') }} · Học phí {{ c.price|price }}</p>
+  <div class="mt-5 rounded-xl border p-4 flex flex-wrap items-center gap-4 {{ box }}">
+    <span class="material-symbols-outlined text-3xl shrink-0 {{ color }}">{{ icon }}</span>
+    <div class="flex-grow min-w-[12rem]">
+      <p class="font-semibold text-on-surface">{{ title }}</p>
+      <p class="text-sm text-on-surface-variant">{{ text }}</p>
+    </div>
+    {% if paid %}<a href="/pages/purchases.html" class="shrink-0 px-4 py-2.5 bg-white border border-outline-variant text-sm font-semibold rounded-xl hover:bg-surface-low">Xem thanh toán</a>{% endif %}
+  </div>
+</article>
+{% endmacro %}
+{% block content %}
+    <div class="max-w-container mx-auto px-4 md:px-16 py-10">
+      {% if user.role != 'user' %}
+      {{ ui.students_only() }}
+      {% else %}
+      {% set total = tabs.progress|length + tabs.completed|length + tabs.pending|length %}
+      <section class="relative overflow-hidden bg-primary-container rounded-2xl px-6 md:px-10 py-8 text-white">
+        <div class="relative z-10 max-w-2xl">
+          <h1 class="text-2xl md:text-3xl font-bold" id="greeting">Chào {{ greeting }}, {{ user.name }}</h1>
+          <p class="text-blue-200 mt-2 text-sm md:text-base" id="greeting-sub">{% if total %}Bạn đang học {{ tabs.progress|length }} khóa và đã hoàn thành {{ tabs.completed|length }} khóa. Học đều mỗi ngày để lên band nhanh hơn.{% else %}Bạn chưa đăng ký khóa học nào. Chọn một khóa học phù hợp với band điểm để bắt đầu.{% endif %}</p>
+        </div>
+        <span class="material-symbols-outlined absolute -right-4 -bottom-10 text-[180px] text-white/10 select-none pointer-events-none">school</span>
+      </section>
+
+      <div class="mt-8 border-b border-outline-variant/50 flex flex-wrap gap-x-6" role="tablist" id="tabs">
+        {% for key, label in [('progress', 'Đang học'), ('completed', 'Đã hoàn thành'), ('pending', 'Chờ kích hoạt')] %}
+        <button type="button" role="tab" id="tab-{{ key }}" data-tab="{{ key }}" aria-controls="panel-{{ key }}" aria-selected="{{ 'true' if key == active_tab else 'false' }}"
+          class="group shrink-0 pb-3 -mb-px text-sm md:text-base font-semibold border-b-[3px] transition-colors border-transparent text-on-surface-variant hover:text-primary aria-selected:border-primary aria-selected:text-primary">{{ label }}{% if tabs[key] %} <span class="text-xs font-bold text-outline group-aria-selected:text-secondary">{{ tabs[key]|length }}</span>{% endif %}</button>
+        {% endfor %}
+      </div>
+
+      <div class="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_22rem] items-start">
+        <div id="course-list" class="min-w-0">
+          {% for key, card, empty, link in [
+            ('progress', progress_card, 'Bạn không có khóa học nào đang học.', true),
+            ('completed', completed_card, 'Bạn chưa hoàn thành khóa học nào. Cố lên nhé!', false),
+            ('pending', pending_card, 'Không có đăng ký nào đang chờ kích hoạt.', false)] %}
+          <div id="panel-{{ key }}" role="tabpanel" aria-labelledby="tab-{{ key }}" class="space-y-5{{ '' if key == active_tab else ' hidden' }}">
+            {% for c in tabs[key] %}{{ card(c) }}{% else %}
+            <div class="bg-white rounded-2xl border border-outline-variant/40 p-10 text-center">
+              <span class="material-symbols-outlined text-5xl text-outline-variant">local_library</span>
+              <p class="text-sm text-on-surface-variant mt-2">{{ empty }}</p>
+              {% if link %}<a href="/pages/courses.html" class="inline-block mt-4 px-5 py-2.5 bg-secondary text-white text-sm font-semibold rounded-xl hover:opacity-90">Khám phá khóa học</a>{% endif %}
+            </div>
+            {% endfor %}
+          </div>
+          {% endfor %}
+        </div>
+
+        <aside class="min-w-0 bg-white rounded-2xl border border-outline-variant/40">
+          {% if deadlines %}
+          <div id="deadlines-box" class="p-6 border-b border-outline-variant/40">
+            <h2 class="font-bold text-primary mb-3">Hạn nộp sắp tới</h2>
+            <div id="deadlines" class="space-y-2.5">
+              {% for d in deadlines %}
+              <a href="/pages/course-learn.html?id={{ d.course_id }}&lecture={{ d.lecture_id }}"
+                 class="block rounded-xl border px-3 py-2.5 hover:shadow-sm transition-shadow {{ d.deadline.colors.bg }} {{ d.deadline.colors.border }}">
+                <p class="text-sm font-semibold text-on-surface leading-snug">{{ d.test_title }}</p>
+                <p class="text-xs text-on-surface-variant truncate">Tuần {{ d.week }} · {{ d.course_title }}</p>
+                <p class="text-xs font-semibold mt-1 {{ d.deadline.colors.text }}">{{ d.deadline.text }} · {{ d.deadline.relative }}</p>
+              </a>
+              {% endfor %}
+            </div>
+          </div>
+          {% endif %}
+          <div class="p-6">
+            <div class="flex items-center justify-between mb-4">
+              <h2 class="font-bold text-primary" id="cal-title">Tháng</h2>
+              <div class="flex gap-1">
+                <button type="button" id="cal-prev" aria-label="Tháng trước"
+                  class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-surface-low disabled:opacity-30 disabled:cursor-not-allowed">
+                  <span class="material-symbols-outlined text-xl">chevron_left</span>
+                </button>
+                <button type="button" id="cal-next" aria-label="Tháng sau"
+                  class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-surface-low disabled:opacity-30 disabled:cursor-not-allowed">
+                  <span class="material-symbols-outlined text-xl">chevron_right</span>
+                </button>
+              </div>
+            </div>
+            <div class="grid grid-cols-7 text-center text-xs font-semibold text-on-surface-variant mb-2">
+              <span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span>T7</span><span>CN</span>
+            </div>
+            <div id="cal-days" class="grid grid-cols-7 gap-y-1 text-center text-sm"></div>
+            <div class="flex flex-col gap-1.5 text-xs text-on-surface-variant mt-4">
+              <p class="flex items-center gap-2"><span class="inline-block w-4 h-0.5 bg-secondary rounded-full"></span>Ngày có học (xem video hoặc làm bài)</p>
+              <p class="flex items-center gap-2"><span class="inline-block w-4 text-center"><span class="inline-block w-1.5 h-1.5 bg-accent rounded-full"></span></span>Hạn nộp bài kiểm tra</p>
+            </div>
+          </div>
+          <div class="border-t border-outline-variant/40 p-6">
+            <h3 class="font-bold text-primary mb-4">4 tuần gần đây</h3>
+            <div class="grid grid-cols-2 gap-x-4 gap-y-5">
+              {% for value, label in [(stats.active_days, 'Ngày có học'), (stats.video_minutes, 'Phút xem video'),
+                                      (stats.lectures_completed, 'Bài giảng hoàn thành'), (stats.attempts, 'Lượt làm bài')] %}
+              <div><p class="text-2xl font-bold text-primary">{{ value }}</p><p class="text-xs text-on-surface-variant mt-0.5">{{ label }}</p></div>
+              {% endfor %}
+            </div>
+            <a href="/pages/results.html" class="mt-5 flex items-center gap-1 text-sm font-semibold text-secondary hover:underline">
+              Xem kết quả học tập <span class="material-symbols-outlined text-base">arrow_forward</span>
+            </a>
+          </div>
+        </aside>
+      </div>
+      <script type="application/json" id="calendar-data">{{ calendar|tojson }}</script>
+      {% endif %}
+    </div>
+{% endblock %}
+{% block page_scripts %}{% if user.role == 'user' %}<script src="{{ asset('/static/js/pages/my-learning.js') }}"></script>{% endif %}{% endblock %}
