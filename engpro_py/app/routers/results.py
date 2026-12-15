@@ -9,7 +9,7 @@ from fastapi import APIRouter, Request
 
 from .. import db, security, session
 from ..exams import TEST_KINDS, estimate_exam_score, load_test_content
-from ..http import body, err, ok
+from ..http import HTTPError, body, err, ok
 from ..learning import js_round, pending_deadlines, week_due_at
 from .. import jsutil as js
 
@@ -226,25 +226,23 @@ async def my_results(request: Request):
     return ok(await results_data(security.role_required(request, "user")["id"]))
 
 
-@router.get("/api/user/results/{kind}/{id}")
-async def result_detail(request: Request, kind: str, id: str):
-    """Xem lại một lần làm bài (kind: course | admin), cùng dạng dữ liệu với lúc nộp bài."""
-    user = security.role_required(request, "user")
+async def result_data(user_id: int, kind: str, id: str) -> dict:
+    """Xem lại một lần làm bài (kind: course | admin), cùng dạng dữ liệu với lúc nộp bài. Không xem được thì ném HTTPError."""
     k = TEST_KINDS.get(kind)
     if not k:
-        return err("Không tìm thấy", 404)
+        raise HTTPError("Không tìm thấy", 404)
     result = await db.query_one(
         f"""SELECT id, {k['fk']} AS test_id, score, correct, total, passed, submitted_at {', due_at, is_late' if kind == 'course' else ''}
-            FROM {k['results']} WHERE id=? AND user_id=?""", [id, user["id"]])
+            FROM {k['results']} WHERE id=? AND user_id=?""", [id, user_id])
     if not result:
-        return err("Không tìm thấy lần làm bài này", 404)
+        raise HTTPError("Không tìm thấy lần làm bài này", 404)
     test = await db.query_one(
         "SELECT id, title, pass_percent, course_id, lecture_id FROM tests WHERE id=?" if kind == "course" else
         """SELECT at.id, at.title, at.type, at.skill, at.pass_percent, cat.type AS category_type
            FROM admin_tests at LEFT JOIN categories cat ON cat.id=at.category_id WHERE at.id=?""", [result["test_id"]])
     answers = await db.query(f"SELECT question_id, chosen, is_correct FROM {k['answers']} WHERE result_id=?", [result["id"]])
     if not answers:
-        return err("Lần làm bài này được làm trước khi hệ thống lưu từng câu trả lời nên không xem lại được.", 422)
+        raise HTTPError("Lần làm bài này được làm trước khi hệ thống lưu từng câu trả lời nên không xem lại được.", 422)
     by_q = {a["question_id"]: a for a in answers}
     content = await load_test_content(kind, result["test_id"], True)
     answered = [q for q in content["questions"] if q["id"] in by_q]
@@ -253,7 +251,7 @@ async def result_detail(request: Request, kind: str, id: str):
                "accepted_answers": q["accepted_answers"]} for q in answered]
     n_correct = result["correct"] if result["correct"] is not None else sum(1 for r in review if r["is_correct"])
     n_total = result["total"] if result["total"] is not None else len(review)
-    return ok({
+    return {
         "test": test, "submitted_at": result["submitted_at"],
         "due_at": result.get("due_at"), "is_late": bool(result.get("is_late")),
         "score": result["score"], "correct": n_correct, "total": n_total,
@@ -262,4 +260,9 @@ async def result_detail(request: Request, kind: str, id: str):
         "sections": [s for s in content["sections"] if any(q["section_id"] == s["id"] for q in answered)],
         "questions": [{k2: v for k2, v in q.items() if k2 not in ("correct_answer", "accepted_answers")} for q in answered],
         "review": review,
-    })
+    }
+
+
+@router.get("/api/user/results/{kind}/{id}")
+async def result_detail(request: Request, kind: str, id: str):
+    return ok(await result_data(security.role_required(request, "user")["id"], kind, id))

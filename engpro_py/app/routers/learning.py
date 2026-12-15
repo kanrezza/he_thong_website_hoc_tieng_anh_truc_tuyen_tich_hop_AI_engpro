@@ -15,7 +15,7 @@ from .. import jsutil as js
 from ..exams import (TEST_KINDS, attempt_expired, attempt_questions, attempt_summary, finalize_expired_attempts, finish_attempt,
                      load_takeable_test, load_test_content, now_utc, open_attempt, parse_json_object, sanitize_attempt_answers)
 from ..files import AUDIO_DIR, CV_DIR, MATERIAL_DIR, media_file, protected_file
-from ..http import body, err, ok
+from ..http import HTTPError, body, err, ok
 from ..learning import (VIDEO_COMPLETE_PERCENT, calc_progress, complete_lecture, js_round, merge_ranges, parse_duration_seconds,
                         sanitize_ranges, week_due_at)
 from ..notify import notify
@@ -27,7 +27,6 @@ router = APIRouter()
 def _login(request: Request) -> dict:
     user = session.get(request).user
     if not user:
-        from ..http import HTTPError
         raise HTTPError("Chưa đăng nhập", 401)
     return user
 
@@ -215,16 +214,15 @@ async def completion(request: Request, id: str):
     })
 
 
-@router.get("/api/user/courses/{id}")
-async def learn_course(request: Request, id: str):
-    user = _login(request)
+async def learn_data(user: dict, id) -> dict:
+    """Toàn bộ dữ liệu của một khóa đang học. Không có quyền vào khóa thì ném HTTPError 403."""
     enroll = await db.query_one("SELECT * FROM enrollments WHERE user_id=? AND course_id=?", [user["id"], id])
     if not enroll:
-        return err("Bạn chưa đăng ký khóa học này", 403)
+        raise HTTPError("Bạn chưa đăng ký khóa học này", 403)
     if enroll["status"] == "pending":
-        return err("Đăng ký của bạn đang chờ Admin phê duyệt", 403)
+        raise HTTPError("Đăng ký của bạn đang chờ Admin phê duyệt", 403)
     if enroll["status"] == "rejected":
-        return err("Đăng ký của bạn đã bị từ chối", 403)
+        raise HTTPError("Đăng ký của bạn đã bị từ chối", 403)
     course = await db.query_one(
         """SELECT c.*, cat.name AS category_name, cat.type AS category_type, u.name AS teacher_name
            FROM courses c LEFT JOIN categories cat ON cat.id = c.category_id LEFT JOIN users u ON u.id = c.teacher_id WHERE c.id = ?""", [id])
@@ -247,8 +245,13 @@ async def learn_course(request: Request, id: str):
         enroll["progress_percent"] = pct
     for l in lectures:
         l["due_at"] = week_due_at(enroll["activated_at"], l["week_number"], course["due_weekday"], course["due_time"])
-    return ok({"course": course, "lectures": lectures, "tests": tests, "materials": materials, "enrollment": enroll,
-               "passed_test_ids": passed_ids, "lecture_progress": progress, "video_complete_percent": VIDEO_COMPLETE_PERCENT})
+    return {"course": course, "lectures": lectures, "tests": tests, "materials": materials, "enrollment": enroll,
+            "passed_test_ids": passed_ids, "lecture_progress": progress, "video_complete_percent": VIDEO_COMPLETE_PERCENT}
+
+
+@router.get("/api/user/courses/{id}")
+async def learn_course(request: Request, id: str):
+    return ok(await learn_data(_login(request), id))
 
 
 @router.post("/api/user/lectures/{id}/complete")
@@ -314,45 +317,52 @@ async def video_progress(request: Request, id: str):
 
 
 # ── Làm bài ──────────────────────────────────────────────────
+NO_QUESTIONS = {"course": "Bài kiểm tra chưa có câu hỏi", "admin": "Bài thi chưa có câu hỏi"}
+
+
+def _test_taker(kind: str, request: Request) -> dict:
+    if kind == "course":
+        return security.role_required(request, "user")
+    user = session.get(request).user
+    if not user:
+        raise HTTPError("Vui lòng đăng nhập để làm bài", 401)
+    return user
+
+
+async def test_info(kind: str, id: str, request: Request) -> dict:
+    """Thông tin trước khi bắt đầu: số câu, thời gian, lượt đã dùng, lượt đang dở, kết quả gần nhất. Không làm được bài thì ném HTTPError."""
+    user = _test_taker(kind, request)
+    k = TEST_KINDS[kind]
+    loaded = await load_takeable_test(kind, id, user)
+    if "test" not in loaded:
+        raise HTTPError(loaded["message"], loaded["status"], loaded.get("data"))
+    await finalize_expired_attempts(user["id"])
+    test = loaded["test"]
+    count = await db.query_one(f"SELECT COUNT(*) AS questions, COUNT(DISTINCT section_id) AS sections FROM {k['questions']} WHERE {k['fk']}=?",
+                               [test["id"]])
+    if not count["questions"]:
+        raise HTTPError(NO_QUESTIONS[kind], 422)
+    last = await db.query_one(
+        f"""SELECT r.id, r.score, r.passed, r.submitted_at, COALESCE(a.time_expired, 0) AS time_expired
+            FROM {k['results']} r LEFT JOIN test_attempts a ON a.result_id=r.id AND a.{k['fk']}=r.{k['fk']}
+            WHERE r.user_id=? AND r.{k['fk']}=? ORDER BY r.submitted_at DESC, r.id DESC LIMIT 1""", [user["id"], test["id"]])
+    return {
+        "test": test, "question_count": count["questions"], "section_count": count["sections"],
+        "attempts": await attempt_summary(kind, test["id"], test["max_attempts"], user["id"]),
+        "last_result": {**last, "passed": bool(last["passed"]), "time_expired": bool(last["time_expired"])} if last else None,
+        "server_now": now_utc(),
+    }
+
+
 def _register_take(kind: str, base: str) -> None:
     k = TEST_KINDS[kind]
-    no_questions = "Bài kiểm tra chưa có câu hỏi" if kind == "course" else "Bài thi chưa có câu hỏi"
-
-    def current_user(request: Request) -> dict:
-        if kind == "course":
-            return security.role_required(request, "user")
-        user = session.get(request).user
-        if not user:
-            from ..http import HTTPError
-            raise HTTPError("Vui lòng đăng nhập để làm bài", 401)
-        return user
 
     async def info(request: Request, id: str):
-        """Thông tin trước khi bắt đầu: số câu, thời gian, lượt đã dùng, lượt đang dở, kết quả gần nhất."""
-        user = current_user(request)
-        loaded = await load_takeable_test(kind, id, user)
-        if "test" not in loaded:
-            return err(loaded["message"], loaded["status"], loaded.get("data"))
-        await finalize_expired_attempts(user["id"])
-        test = loaded["test"]
-        count = await db.query_one(f"SELECT COUNT(*) AS questions, COUNT(DISTINCT section_id) AS sections FROM {k['questions']} WHERE {k['fk']}=?",
-                                   [test["id"]])
-        if not count["questions"]:
-            return err(no_questions, 422)
-        last = await db.query_one(
-            f"""SELECT r.id, r.score, r.passed, r.submitted_at, COALESCE(a.time_expired, 0) AS time_expired
-                FROM {k['results']} r LEFT JOIN test_attempts a ON a.result_id=r.id AND a.{k['fk']}=r.{k['fk']}
-                WHERE r.user_id=? AND r.{k['fk']}=? ORDER BY r.submitted_at DESC, r.id DESC LIMIT 1""", [user["id"], test["id"]])
-        return ok({
-            "test": test, "question_count": count["questions"], "section_count": count["sections"],
-            "attempts": await attempt_summary(kind, test["id"], test["max_attempts"], user["id"]),
-            "last_result": {**last, "passed": bool(last["passed"]), "time_expired": bool(last["time_expired"])} if last else None,
-            "server_now": now_utc(),
-        })
+        return ok(await test_info(kind, id, request))
 
     async def start(request: Request, id: str):
         """Bắt đầu lượt mới hoặc làm tiếp lượt đang dở."""
-        user = current_user(request)
+        user = _test_taker(kind, request)
         loaded = await load_takeable_test(kind, id, user)
         if "test" not in loaded:
             return err(loaded["message"], loaded["status"], loaded.get("data"))
@@ -360,7 +370,7 @@ def _register_take(kind: str, base: str) -> None:
         test = loaded["test"]
         content = await load_test_content(kind, test["id"], False)
         if not content["questions"]:
-            return err(no_questions, 422)
+            return err(NO_QUESTIONS[kind], 422)
         opened = await open_attempt(kind, test, user["id"], content["questions"])
         if opened.get("exhausted"):
             return err(f"Bạn đã dùng hết {test['max_attempts']} lượt làm bài này", 409, {"attempts_exhausted": True})
@@ -379,7 +389,7 @@ def _register_take(kind: str, base: str) -> None:
 
     async def submit(request: Request, id: str):
         """Nộp bài. Body: { attempt_id, answers: { "id câu": "A" | "TRUE" | "chữ điền" } }."""
-        user = current_user(request)
+        user = _test_taker(kind, request)
         b = await body(request)
         answers, attempt_id = b.get("answers"), b.get("attempt_id")
         if not isinstance(answers, dict):
