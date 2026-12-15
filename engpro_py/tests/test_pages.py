@@ -3,6 +3,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app import main, templating
+from app.http import HTTPError
 from app.routers import pages
 from tools import page_samples
 
@@ -110,7 +111,7 @@ def test_samples_render_escaped(name):
         assert "Undefined" not in html
 
 
-@pytest.mark.parametrize("page", ["my-learning", "purchases", "results", "profile"])
+@pytest.mark.parametrize("page", ["my-learning", "purchases", "results", "profile", "course-learn"])
 def test_private_pages_send_guest_to_login(client, page):
     res = client.get(f"/pages/{page}.html?a=1&b=2", follow_redirects=False)
     assert res.status_code == 302
@@ -167,6 +168,25 @@ def test_test_lists_filter_and_guest_links(client, monkeypatch):
     assert "Hiển thị 4 / 4 bộ đề" in html and "Đã dùng hết lượt" in html and "Làm tiếp" in html
     assert "flex-col hidden" not in html
     assert "Hiển thị 1 / 4 bộ đề" in client.get("/pages/practice.html?exam=TOEIC").text
+
+
+def test_course_learn_route(client, monkeypatch):
+    client.user = STUDENT
+
+    async def learn_data(user, course_id):
+        if course_id != "1":
+            raise HTTPError("Bạn chưa đăng ký khóa học này", 403)
+        return page_samples.learn(HOSTILE)
+
+    async def feedback_data(user_id, course_id):
+        return []
+    monkeypatch.setattr(pages, "learn_data", learn_data)
+    monkeypatch.setattr(pages, "feedback_data", feedback_data)
+    res = client.get("/pages/course-learn.html?id=1")
+    assert res.status_code == 200 and HOSTILE not in res.text
+    for bad in ("2", "", "abc"):
+        res = client.get(f"/pages/course-learn.html?id={bad}", follow_redirects=False)
+        assert (res.status_code, res.headers["location"]) == (302, "/pages/courses.html")
 
 
 def test_writing_task_route(client, monkeypatch):

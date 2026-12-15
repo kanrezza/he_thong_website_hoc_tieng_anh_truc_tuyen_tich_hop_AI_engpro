@@ -132,6 +132,17 @@ def submission(text="Bài viết", status="graded") -> dict:
             "result": result if done else None, "integrity": integrity if done else None}
 
 
+def learn(text="Bài giảng", lectures=3, passed=(), weeks=True) -> dict:
+    """Khóa đang học: bài 1 và 2 có bài kiểm tra, bài 3 không có."""
+    rows = [{"id": i, "title": text, "skill": "Reading", "description": text, "duration_minutes": 10 if i == 1 else None, "video_path": "a.mp4",
+             "video_duration": 600, "week_number": (i + 1) // 2 if weeks else None, "due_at": NOW + timedelta(days=2 * i - 3) if weeks else None}
+            for i in range(1, lectures + 1)]
+    return {"course": course(text), "lectures": rows, "enrollment": {"progress_percent": 33}, "passed_test_ids": list(passed), "video_complete_percent": 80,
+            "tests": [{"id": 10 + i, "lecture_id": i, "title": text, "duration_minutes": 10, "num_questions": 5, "pass_percent": 60} for i in (1, 2)],
+            "materials": [{"id": 1, "lecture_id": 1, "filename": text, "filepath": "uploads/a.pdf", "filetype": "pdf", "filesize": 10, "description": text}],
+            "lecture_progress": [{"lecture_id": 3, "completed": 1, "watched_seconds": 600, "last_position": 5}]}
+
+
 def variants(text="Mẫu") -> dict[str, list[dict]]:
     """{tên template: [ngữ cảnh...]}. Ngữ cảnh không có `user` thì dựng cho cả khách lẫn học viên."""
     payment = {"course_id": 1, "course_title": text, "amount": 1490000, "txn_ref": "T1", "transaction_no": "1", "message": None}
@@ -172,4 +183,6 @@ def variants(text="Mẫu") -> dict[str, list[dict]]:
                     views.writing_view({"enabled": False, "prompts": []}, [])],
         "writing-task": [{**task, "p": prompt}, {**task, "enabled": False, "p": prompt, "history": my_writing(text)}, {**task, "error": text},
                          graded("graded"), graded("grading"), graded("failed")],
+        "course-learn": [{"user": user, **views.learn_view(d, [{"id": 1, "lecture_id": 1, "content": text, "updated_at": NOW, "teacher_name": text}], True)}
+                         for d in (learn(text), learn(text, passed=[11], weeks=False), learn(text, lectures=0))],
     }

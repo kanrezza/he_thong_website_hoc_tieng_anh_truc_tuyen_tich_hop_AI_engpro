@@ -230,3 +230,34 @@ def submission_view(s: dict) -> dict:
     result = s["result"] or {}
     return {**s, "scale_max": int(s["scale_max"] or (9 if s["exam"] == "IELTS" else 5)),
             "essay_parts": essay_parts(s["essay"], result.get("corrections") or [])}
+
+
+# ── Học bài ──────────────────────────────────────────────────
+def learn_view(data: dict, feedback: list, ai_enabled: bool) -> dict:
+    """Danh sách bài giảng theo tuần (trạng thái khóa/mở, đã xong, hạn nộp) và dữ liệu cho course-learn.js."""
+    tests = {t["lecture_id"]: t for t in data["tests"]}
+    passed = set(data["passed_test_ids"])
+    done_ids = {p["lecture_id"] for p in data["lecture_progress"] if p["completed"]}
+    with_material = {m["lecture_id"] for m in data["materials"]}
+    rows, previous = [], None
+    for lecture in data["lectures"]:
+        test = tests.get(lecture["id"])
+        before = tests.get(previous["id"]) if previous else None
+        done = test["id"] in passed if test else lecture["id"] in done_ids
+        rows.append({
+            **lecture, "test": test, "done": done, "has_material": lecture["id"] in with_material,
+            "unlocked": not before or before["id"] in passed,   # bài trước có bài kiểm tra thì phải đạt mới mở bài sau
+            "new_week": not previous or previous["week_number"] != lecture["week_number"],
+            "deadline": deadline(lecture["due_at"]), "remind": bool(test) and not done,
+        })
+        previous = lecture
+    return {
+        "course": data["course"], "percent": data["enrollment"]["progress_percent"] or 0, "lectures": rows,
+        "grouped": any(x["week_number"] for x in rows),
+        "page_data": {
+            "lectures": [{k: x[k] for k in ("id", "title", "skill", "description", "duration_minutes", "video_path", "video_duration",
+                                            "due_at", "unlocked")} for x in rows],
+            "tests": data["tests"], "materials": data["materials"], "feedback": feedback, "passed_test_ids": data["passed_test_ids"],
+            "lecture_progress": data["lecture_progress"], "video_complete_percent": data["video_complete_percent"], "ai_enabled": ai_enabled,
+        },
+    }

@@ -95,3 +95,11 @@ def test_essay_parts_marks_corrections_without_overlap():
     assert views.essay_parts(essay, fixes) == [("I goes to", 2), (" school and ", None), ("he go", 1), (" home", None)]
     assert "".join(text for text, _ in views.essay_parts(essay, fixes)) == essay
     assert views.essay_parts("", fixes) == []
+
+
+def test_learn_view_locks_after_unpassed_test():
+    rows = views.learn_view(page_samples.learn(), [], True)["lectures"]
+    assert [(x["unlocked"], x["done"], x["remind"], x["new_week"]) for x in rows] == [
+        (True, False, True, True), (False, False, True, False), (False, True, False, True)]
+    rows = views.learn_view(page_samples.learn(passed=[11]), [], True)["lectures"]
+    assert [(x["unlocked"], x["done"]) for x in rows] == [(True, True), (True, False), (False, True)]

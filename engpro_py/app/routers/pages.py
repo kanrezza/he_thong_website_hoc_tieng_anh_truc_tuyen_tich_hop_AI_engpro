@@ -9,10 +9,12 @@ from fastapi import APIRouter, Request
 from fastapi.responses import RedirectResponse
 
 from .. import ai, views, vnpay
+from ..http import HTTPError
 from ..templating import current_user, render
 from .account import profile_data
 from .admin import admin_tests_data
-from .learning import enrollments_data
+from .gv import feedback_data
+from .learning import enrollments_data, learn_data
 from .payments import find_payment
 from .public import course_data, courses_data, home_data, parse_stars, reviews_data
 from .results import learning_data, placement_data, results_data
@@ -121,6 +123,22 @@ async def profile(request: Request):
     if user["role"] != "user":  # giảng viên, admin có phần hồ sơ riêng trong bảng điều khiển
         return RedirectResponse(f"/pages/dashboard-{user['role']}.html", 302)
     return await render(request, "pages/profile.html", user=user, p=await profile_data(user["id"]))
+
+
+# ── Học bài ──────────────────────────────────────────────────
+@router.api_route("/pages/course-learn.html", methods=GET)
+async def course_learn(request: Request, id: str = ""):
+    user = await current_user(request)
+    if not user:
+        return _to_login(request)
+    if not is_id(id):
+        return RedirectResponse("/pages/courses.html", 302)
+    try:
+        data = await learn_data(user, id)
+    except HTTPError:  # chưa đăng ký hoặc chưa được duyệt
+        return RedirectResponse("/pages/courses.html", 302)
+    return await render(request, "pages/course-learn.html", user=user,
+                        **views.learn_view(data, await feedback_data(user["id"], id), ai.is_configured()))
 
 
 # ── Đề thi ───────────────────────────────────────────────────
