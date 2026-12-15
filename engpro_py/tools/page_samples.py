@@ -93,6 +93,18 @@ def profile(text="Học viên", **over) -> dict:
             "totp_enabled": False, "recovery_codes_left": 0, "stats": {"total": 3, "active_count": 1, "completed_count": 1}, **over}
 
 
+def exam_tests(text="Đề thử", viewer=True) -> list[dict]:
+    """Đề test thử / luyện đề: chưa làm, đang làm dở, đã làm, hết lượt."""
+    mine = [(0, None, None, False, 0), (1, 80, True, True, 3), (2, 40, False, False, 0), (2, 66.5, True, False, 2)]
+    return [{"id": i, "title": text, "type": "test_thu", "skill": "reading", "difficulty": level, "description": text, "duration_minutes": minutes,
+             "num_questions": 10, "question_count": 10, "pass_percent": 60, "max_attempts": limit, "category_name": text, "category_type": exam,
+             "listening_sections": 1, "reading_sections": 1, "taker_count": 4,
+             **({"attempts_used": used, "best_score": best, "last_score": best, "last_passed": ok, "last_submitted_at": NOW, "in_progress": doing}
+                if viewer else {})}
+            for i, ((used, best, ok, doing, limit), exam, level, minutes) in enumerate(
+                zip(mine, ("IELTS", "TOEFL", "TOEIC", None), ("easy", "medium", "hard", None), (20, 0, 10, None)), 1)]
+
+
 def variants(text="Mẫu") -> dict[str, list[dict]]:
     """{tên template: [ngữ cảnh...]}. Ngữ cảnh không có `user` thì dựng cho cả khách lẫn học viên."""
     payment = {"course_id": 1, "course_title": text, "amount": 1490000, "txn_ref": "T1", "transaction_no": "1", "message": None}
@@ -100,6 +112,7 @@ def variants(text="Mẫu") -> dict[str, list[dict]]:
 
     def detail(me=None, staff=False, stars=0, **over):
         return {**views.course_view(course_detail(text, me, **over)), "reviews": reviews(text, staff), "stars_filter": stars}
+
     return {
         "home": [{"stats": None, "reviews": []},
                  {"stats": {"courses": 1, "practice_tests": 2},
@@ -117,4 +130,8 @@ def variants(text="Mẫu") -> dict[str, list[dict]]:
         "results": [{"user": teacher}] + [{"user": user, **views.results_view(*r)} for r in (results(text), EMPTY_RESULTS)],
         "profile": [{"user": user, "p": profile(text)},
                     {"user": user, "p": profile(text, avatar="uploads/a.jpg", email_verified=True, totp_enabled=True, recovery_codes_left=8)}],
+        "mock-test": [{"user": user, **views.tests_view(exam_tests(text), "ALL")}, {"user": None, **views.tests_view(exam_tests(text, False), "TOEFL")},
+                      views.tests_view([], "")],
+        "practice": [{"user": user, **views.tests_view(exam_tests(text), "")}, {"user": None, **views.tests_view(exam_tests(text, False), "TOEIC")},
+                     views.tests_view([], "")],
     }

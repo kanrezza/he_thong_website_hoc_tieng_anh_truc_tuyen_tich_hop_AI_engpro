@@ -1,0 +1,101 @@
+{% extends "layouts/site.html" %}
+{% block title %}Bài Test Thử – EngPro{% endblock %}
+{% set styles = {'IELTS': ('bg-primary', 'school'), 'TOEFL': ('bg-accent', 'public'), 'TOEIC': ('bg-secondary', 'work')} %}
+{% set skills = {'listening': 'Listening', 'reading': 'Reading', 'writing': 'Writing', 'speaking': 'Speaking', 'full': 'Full Test'} %}
+{% macro fact(icon, text) %}<span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-base">{{ icon }}</span>{{ text }}</span>{% endmacro %}
+{% block content %}
+    <section class="bg-primary-container py-12">
+      <div class="max-w-container mx-auto px-4 md:px-16 text-center">
+        <h1 class="text-3xl md:text-4xl font-bold text-white mb-2">Trung Tâm Thi Thử</h1>
+        <p class="text-blue-200 text-sm max-w-xl mx-auto">Làm bài thi có tính giờ theo cấu trúc IELTS, TOEFL, TOEIC. Nộp bài xong bạn xem ngay điểm, đáp án từng câu và điểm quy đổi ước tính theo thang của kỳ thi.</p>
+      </div>
+    </section>
+
+    <section class="max-w-container mx-auto px-4 md:px-16 py-6 space-y-4">
+      <div class="bg-blue-50 border border-secondary/30 rounded-xl p-4 flex items-start gap-3">
+        <span class="material-symbols-outlined text-secondary text-xl shrink-0 mt-0.5">info</span>
+        <p class="text-sm text-on-surface-variant">
+          <strong class="text-primary">Lưu ý:</strong> đề thi thử thường giới hạn số lượt làm để điểm phản ánh đúng trình độ, nên hãy làm trong môi trường yên tĩnh và đủ thời gian.
+          Muốn luyện một dạng bài nhiều lần, hãy vào <a href="/pages/practice.html" class="text-secondary font-semibold hover:underline">Kho Luyện Đề</a>.
+        </p>
+      </div>
+      <div id="exam-tabs" class="flex flex-wrap gap-2" role="tablist" aria-label="Lọc theo kỳ thi">
+        {% for key, count in exams if exams|length > 2 %}
+        <button type="button" role="tab" aria-selected="{{ 'true' if key == exam else 'false' }}" data-exam="{{ key }}"
+          class="group px-4 py-2 rounded-full text-sm font-semibold transition-colors bg-white border border-outline-variant text-on-surface-variant hover:border-secondary hover:text-secondary aria-selected:bg-primary aria-selected:text-white aria-selected:border-0">
+          {{ 'Tất cả' if key == 'all' else key }} <span class="text-outline group-aria-selected:text-blue-200">{{ count }}</span></button>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="max-w-container mx-auto px-4 md:px-16 pb-16">
+      <div id="mock-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {% for t in tests %}
+        {% set color, icon = styles.get(t.exam, ('bg-primary', 'assignment')) %}
+        {% set link = '/pages/test-take.html?source=admin&id=' ~ t.id %}
+        {% set button = 'w-full ' ~ color ~ ' text-white font-semibold py-3 rounded-xl hover:opacity-90 transition-opacity text-sm flex items-center justify-center gap-2' %}
+        <div data-exam-card="{{ t.exam }}" class="bg-white rounded-2xl border border-outline-variant/50 shadow-sm overflow-hidden flex flex-col{{ ' hidden' if exam not in ('all', t.exam) else '' }}">
+          <div class="{{ color }} px-6 py-7 text-white">
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-xs font-bold uppercase tracking-widest bg-white/20 px-3 py-1 rounded-full">{{ t.exam or 'Bài test' }}</span>
+              <span class="material-symbols-outlined text-3xl opacity-50">{{ icon }}</span>
+            </div>
+            <h2 class="text-xl font-bold mb-1">{{ t.title }}</h2>
+            <p class="text-white/75 text-xs">{{ t.category_name or '' }}{% if t.skill %} · {{ skills.get(t.skill, t.skill) }}{% endif %}</p>
+          </div>
+          <div class="p-6 flex flex-col flex-grow">
+            {% if t.description %}<p class="text-sm text-on-surface-variant mb-4">{{ t.description }}</p>{% endif %}
+            <div class="bg-surface-low rounded-lg p-3 mb-4 grid grid-cols-2 gap-2 text-sm text-on-surface-variant">
+              <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-base">help_outline</span><strong class="text-on-surface">{{ t.question_count }}</strong> câu</span>
+              {{ fact('schedule', t.duration_text) }}
+              {{ fact('flag', 'Đạt từ ' ~ t.pass_percent ~ '%') }}
+              {{ fact('replay', t.max_attempts ~ ' lượt' if t.max_attempts else 'Không giới hạn lượt') }}
+            </div>
+            <p class="text-xs text-on-surface-variant mb-4">{% if t.listening_sections %}Phần nghe · {% endif %}{% if t.reading_sections %}Phần đọc · {% endif %}{{ t.taker_count }} người đã làm</p>
+            {% if t.used or t.open %}
+            <div class="border border-outline-variant/40 rounded-lg px-3 py-2 mb-4 text-xs text-on-surface-variant space-y-0.5">
+              {% if t.open %}<p class="font-semibold text-amber-700">Bạn đang làm dở đề này</p>{% endif %}
+              {% if t.used %}
+              <p>Đã làm {{ t.used }}{% if t.max_attempts %}/{{ t.max_attempts }}{% endif %} lượt · cao nhất <strong class="text-on-surface">{{ t.best_score|js_round }}%</strong></p>
+              <p>Lần gần nhất: <strong class="{{ 'text-green-700' if t.last_passed else 'text-error' }}">{{ t.last_score|js_round }}% ({{ 'đạt' if t.last_passed else 'chưa đạt' }})</strong></p>
+              {% endif %}
+            </div>
+            {% endif %}
+            <div class="mt-auto space-y-2">
+              {% if t.exhausted %}
+              <button disabled class="w-full bg-outline-variant text-on-surface-variant font-semibold py-3 rounded-xl text-sm cursor-not-allowed">Đã dùng hết {{ t.max_attempts }} lượt</button>
+              <a href="/pages/results.html" class="block text-center text-sm font-semibold text-secondary hover:underline">Xem lại kết quả</a>
+              {% elif t.open %}
+              <a href="{{ link }}" class="{{ button }}"><span class="material-symbols-outlined text-base">resume</span> Làm tiếp</a>
+              {% elif not user %}
+              <a href="/pages/login.html?next=mock-test.html" class="{{ button }}"><span class="material-symbols-outlined text-base">play_arrow</span> Bắt đầu thi thử</a>
+              {% else %}
+              <button type="button" data-start="{{ link }}" data-title="{{ t.title }}" data-questions="{{ t.question_count }} câu hỏi · {{ t.duration_text }}"
+                data-attempts="{{ 'Không giới hạn số lượt làm' if t.left is none else 'Bạn còn ' ~ t.left ~ ' lượt làm, tính cả lượt này' }}"
+                class="{{ button }}"><span class="material-symbols-outlined text-base">play_arrow</span> {{ 'Thi lại' if t.used else 'Bắt đầu thi thử' }}</button>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+        {% else %}
+        <div class="col-span-full text-center py-16 text-sm text-on-surface-variant">Chưa có bài test thử nào. Vui lòng quay lại sau.</div>
+        {% endfor %}
+      </div>
+    </section>
+{% endblock %}
+{% block footer %}
+  <div id="start-modal" class="hidden fixed inset-0 bg-primary/50 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="start-modal-title">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-sm w-full p-6 sm:p-8 text-center">
+      <span class="material-symbols-outlined text-5xl text-primary mb-3 block">assignment</span>
+      <h3 class="text-xl font-bold text-primary mb-2" id="start-modal-title"></h3>
+      <ul class="text-sm text-on-surface-variant mb-4 space-y-1"><li id="start-modal-questions"></li><li id="start-modal-attempts"></li></ul>
+      <p class="text-xs text-on-surface-variant mb-6">Bài được tính giờ trên máy chủ và tự lưu đáp án. Nếu lỡ tải lại trang, bạn làm tiếp được lượt đang dở.</p>
+      <div class="flex gap-3">
+        <button type="button" id="start-modal-cancel" class="flex-1 border border-outline-variant text-on-surface-variant font-semibold py-3 rounded-xl hover:bg-surface-low transition-colors text-sm">Hủy</button>
+        <a id="start-modal-go" href="#" class="flex-1 bg-primary text-white font-semibold py-3 rounded-xl hover:opacity-90 transition-opacity text-sm">Bắt đầu</a>
+      </div>
+    </div>
+  </div>
+{{ super() }}
+{% endblock %}
+{% block page_scripts %}<script src="{{ asset('/static/js/pages/mock-test.js') }}"></script>{% endblock %}

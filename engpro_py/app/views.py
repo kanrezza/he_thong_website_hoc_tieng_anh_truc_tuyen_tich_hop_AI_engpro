@@ -34,7 +34,7 @@ def deadline(due_at: datetime | None) -> dict | None:
     else:
         text = f"{max(1, int(left // 60))} phút"
     state = "overdue" if diff < 0 else "soon" if diff < 48 * HOUR else "upcoming"
-    return {"text": format_vn_datetime(due_at), "relative": ("quá hạn " if diff < 0 else "còn ") + text,
+    return {"text": format_vn_datetime(due_at), "relative": ("quá hạn " if diff < 0 else "còn ") + text, "state": state,
             "colors": DEADLINE_COLORS[state]}
 
 
@@ -174,3 +174,20 @@ def course_view(data: dict) -> dict:
         "curriculum_summary": " · ".join(filter(None, [
             f"{stats['weeks']} tuần" if stats["weeks"] else "", f"{stats['lecture_count']} bài giảng", f"{video} video" if video else ""])),
     }
+
+
+# ── Test thử, luyện đề ───────────────────────────────────────
+def tests_view(tests: list, exam: str) -> dict:
+    """Thẻ đề thi. `exam` là kỳ thi đang lọc, viết hoa (không có đề nào thuộc kỳ thi đó thì hiện tất cả)."""
+    rows = []
+    for t in tests:
+        used, limit = t.get("attempts_used") or 0, t["max_attempts"] or 0
+        left = max(0, limit - used) if limit > 0 else None
+        in_progress = bool(t.get("in_progress"))
+        rows.append({**t, "exam": (t["category_type"] or "").upper(), "used": used, "left": left, "open": in_progress,
+                     "exhausted": "attempts_used" in t and left == 0 and not in_progress,
+                     "duration_text": f"{t['duration_minutes']} phút" if (t["duration_minutes"] or 0) > 0 else "Không giới hạn giờ"})
+    count = {e: sum(t["exam"] == e for t in rows) for e in ("IELTS", "TOEFL", "TOEIC")}
+    exam = exam if count.get(exam) else "all"
+    return {"tests": rows, "exam": exam, "shown": count.get(exam, len(rows)),
+            "exams": [("all", len(rows)), *((e, n) for e, n in count.items() if n)]}

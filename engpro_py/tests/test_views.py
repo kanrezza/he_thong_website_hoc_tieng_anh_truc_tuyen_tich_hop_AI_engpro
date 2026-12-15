@@ -67,3 +67,13 @@ def test_bank_matches_enroll_dialog():
     assert views.transfer_note("a@b.vn", " IELTS  4.0 – 5.5 ") == "a@b.vn_IELTS4.0–5.5"
     assert views.qr_url(120000, "a@b.vn_K") == (
         "https://img.vietqr.io/image/VCB-1040615283-qr_only.jpg?amount=120000&addInfo=a%40b.vn_K&accountName=EngPro")
+
+
+def test_tests_view_states():
+    view = views.tests_view(page_samples.exam_tests(), "TOEFL")
+    new, doing, done, spent = view["tests"]
+    assert (view["exam"], view["shown"], view["exams"]) == ("TOEFL", 1, [("all", 4), ("IELTS", 1), ("TOEFL", 1), ("TOEIC", 1)])
+    assert (new["left"], doing["left"], done["left"], spent["left"]) == (None, 2, None, 0)
+    assert [t["exhausted"] for t in view["tests"]] == [False, False, False, True]
+    assert doing["duration_text"] == "Không giới hạn giờ"
+    assert views.tests_view(page_samples.exam_tests(viewer=False), "LA")["shown"] == 4

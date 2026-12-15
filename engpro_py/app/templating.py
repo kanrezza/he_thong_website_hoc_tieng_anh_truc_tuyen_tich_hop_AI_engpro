@@ -8,6 +8,7 @@ from fastapi.templating import Jinja2Templates
 from jinja2 import StrictUndefined
 
 from . import config, db, session, views
+from .http import dumps
 from .learning import VN_TZ, js_round
 
 APP_DIR = config.ROOT / "engpro_py" / "app"
@@ -15,6 +16,7 @@ STATIC_DIR = APP_DIR / "static"
 
 templates = Jinja2Templates(directory=APP_DIR / "templates")
 templates.env.undefined = StrictUndefined  # gõ sai tên biến trong template thì báo lỗi, không âm thầm ra chuỗi rỗng
+templates.env.policies["json.dumps_function"] = lambda value, **_: dumps(value)  # |tojson ra cùng định dạng với API (ngày giờ, số)
 templates.env.trim_blocks = templates.env.lstrip_blocks = True
 
 
@@ -42,7 +44,7 @@ def vn_time(dt, style: str = "datetime") -> str:
     """Ngày giờ theo giờ Việt Nam, viết như toLocaleString('vi-VN')."""
     d = dt.astimezone(VN_TZ)
     day = f"{d.day}/{d.month}/{d.year}"
-    return {"datetime": f"{d:%H:%M %d/%m/%Y}", "date": f"{d:%d/%m/%Y}", "short_date": day, "full": f"{d:%H:%M:%S} {day}"}[style]
+    return {"datetime": f"{d:%H:%M %d/%m/%Y}", "date": f"{d:%d/%m/%Y}", "short_date": day, "short": f"{d:%H:%M %d/%m}", "full": f"{d:%H:%M:%S} {day}"}[style]
 
 
 def course_json(course) -> dict:

@@ -11,10 +11,12 @@ from fastapi.responses import RedirectResponse
 from .. import views, vnpay
 from ..templating import current_user, render
 from .account import profile_data
+from .admin import admin_tests_data
 from .learning import enrollments_data
 from .payments import find_payment
 from .public import course_data, courses_data, home_data, parse_stars, reviews_data
 from .results import learning_data, placement_data, results_data
+
 
 router = APIRouter(include_in_schema=False)
 GET = ["GET", "HEAD"]
@@ -119,3 +121,19 @@ async def profile(request: Request):
     if user["role"] != "user":  # giảng viên, admin có phần hồ sơ riêng trong bảng điều khiển
         return RedirectResponse(f"/pages/dashboard-{user['role']}.html", 302)
     return await render(request, "pages/profile.html", user=user, p=await profile_data(user["id"]))
+
+
+# ── Đề thi ───────────────────────────────────────────────────
+async def _test_list(request: Request, name: str, type: str, exam: str):
+    user = await current_user(request)
+    return await render(request, f"pages/{name}.html", user=user, active=name, **views.tests_view(await admin_tests_data(user, type), exam.upper()))
+
+
+@router.api_route("/pages/mock-test.html", methods=GET)
+async def mock_test(request: Request, exam: str = ""):
+    return await _test_list(request, "mock-test", "test_thu", exam)
+
+
+@router.api_route("/pages/practice.html", methods=GET)
+async def practice(request: Request, exam: str = ""):
+    return await _test_list(request, "practice", "luyen_de", exam)

@@ -95,7 +95,7 @@ def test_payment_ref_is_encoded_in_login_link(client):
 
 
 def test_unconverted_pages_still_served(client):
-    assert "EngPro" in client.get("/pages/practice.html").text
+    assert "EngPro" in client.get("/pages/dashboard-gv.html").text
     assert client.get("/pages/khong-co.html").status_code == 404
     assert client.get("/static/../main.py").status_code == 404
 
@@ -153,3 +153,17 @@ def test_courses_initial_filter(client, monkeypatch):
     assert hidden("") == (0, 5)
     assert hidden("?type=TOEIC") == (4, 5)
     assert hidden("?type=la") == (0, 5)
+
+
+def test_test_lists_filter_and_guest_links(client, monkeypatch):
+    async def admin_tests_data(user, type):
+        return page_samples.exam_tests(type, viewer=bool(user))
+    monkeypatch.setattr(pages, "admin_tests_data", admin_tests_data)
+    html = client.get("/pages/mock-test.html?exam=toefl").text
+    assert html.count("login.html?next=mock-test.html") == 4 and "test-take.html?source=admin" not in html
+    assert html.count("flex-col hidden") == 3
+    client.user = STUDENT
+    html = client.get("/pages/practice.html").text
+    assert "Hiển thị 4 / 4 bộ đề" in html and "Đã dùng hết lượt" in html and "Làm tiếp" in html
+    assert "flex-col hidden" not in html
+    assert "Hiển thị 1 / 4 bộ đề" in client.get("/pages/practice.html?exam=TOEIC").text
