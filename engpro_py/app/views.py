@@ -1,0 +1,176 @@
+"""Chuẩn bị dữ liệu cho các trang Jinja2: hạn nộp, trạng thái khóa học, thống kê kết quả. Không đụng CSDL."""
+from __future__ import annotations
+
+from datetime import datetime, timedelta, timezone
+from urllib.parse import quote
+
+from .learning import VN_TZ, format_vn_datetime, js_round
+
+HOUR = 3600
+
+
+def now() -> datetime:
+    return datetime.now(timezone.utc)
+
+
+# ── Hạn nộp (cùng quy tắc với js/deadline.js) ────────────────
+DEADLINE_COLORS = {
+    "overdue": {"text": "text-error", "bg": "bg-red-50", "border": "border-red-200"},
+    "soon": {"text": "text-amber-700", "bg": "bg-amber-50", "border": "border-amber-200"},
+    "upcoming": {"text": "text-on-surface-variant", "bg": "bg-surface-low", "border": "border-outline-variant/40"},
+}
+
+
+def deadline(due_at: datetime | None) -> dict | None:
+    """Hạn nộp dạng hiển thị: "Thứ 7, 26/09 lúc 21:00", "còn 3 ngày", màu theo mức gấp."""
+    if not due_at:
+        return None
+    diff = (due_at - now()).total_seconds()
+    left = abs(diff)
+    if left >= 24 * HOUR:
+        text = f"{int(left // (24 * HOUR))} ngày"
+    elif left >= HOUR:
+        text = f"{int(left // HOUR)} giờ"
+    else:
+        text = f"{max(1, int(left // 60))} phút"
+    state = "overdue" if diff < 0 else "soon" if diff < 48 * HOUR else "upcoming"
+    return {"text": format_vn_datetime(due_at), "relative": ("quá hạn " if diff < 0 else "còn ") + text,
+            "colors": DEADLINE_COLORS[state]}
+
+
+# ── Học tập của tôi ──────────────────────────────────────────
+def course_tab(c: dict) -> str:
+    """Khóa nằm ở tab nào: progress | completed | pending."""
+    if c["enroll_status"] not in ("active", "completed"):
+        return "pending"
+    finished = c["enroll_status"] == "completed" or (c["lecture_count"] > 0 and c["progress_percent"] == 100)
+    return "completed" if finished else "progress"
+
+
+def learning_view(data: dict) -> dict:
+    courses = data["courses"]
+    tabs = {key: [c for c in courses if course_tab(c) == key] for key in ("progress", "completed", "pending")}
+    for c in courses:
+        if c.get("next"):
+            c["next"]["deadline"] = deadline(c["next"]["due_at"])
+    # Quá hạn và trong 14 ngày tới, tối đa 5 mục (danh sách đã sắp theo hạn nên mục quá hạn đứng trước)
+    limit = now() + timedelta(days=14)
+    soon = [d for d in data["deadlines"] if d["due_at"] and d["due_at"] <= limit][:5]
+    hour = now().astimezone(VN_TZ).hour
+    return {
+        "tabs": tabs,
+        # Không có khóa đang học mà có khóa chờ kích hoạt thì mở sẵn tab đó
+        "active_tab": "pending" if not tabs["progress"] and tabs["pending"] else "progress",
+        "greeting": "buổi sáng" if hour < 11 else "buổi trưa" if hour < 14 else "buổi chiều" if hour < 18 else "buổi tối",
+        "deadlines": [{**d, "deadline": deadline(d["due_at"])} for d in soon],
+        "stats": data["activity"]["last28"],
+        "calendar": {
+            "today": data["activity"]["today"], "days": data["activity"]["days"],
+            "due": sorted({f"{d['due_at'].astimezone(VN_TZ):%Y-%m-%d}" for d in data["deadlines"] if d["due_at"]}),
+        },
+    }
+
+
+# ── Thanh toán ───────────────────────────────────────────────
+# Cùng tài khoản nhận tiền với js/payment-info.js (hộp thoại đăng ký); tests/test_views.py kiểm tra hai nơi khớp nhau
+BANK = {"code": "VCB", "name": "VCB (Vietcombank)", "account": "1040615283", "accountName": "EngPro"}
+
+
+def transfer_note(email: str, course_title: str) -> str:
+    """Nội dung chuyển khoản: email + tên khóa học viết liền, để admin đối chiếu khi xác nhận."""
+    return (email or "user@mail.com") + "_" + "".join(str(course_title or "").split())
+
+
+def qr_url(amount: int, note: str) -> str:
+    return (f"https://img.vietqr.io/image/{BANK['code']}-{BANK['account']}-qr_only.jpg"
+            f"?amount={amount}&addInfo={quote(note, safe="-_.!~*'()")}&accountName={BANK['accountName']}")
+
+
+def purchases_view(enrollments: list, email: str) -> dict:
+    paid = [dict(c) for c in enrollments if (c["price"] or 0) > 0]  # khóa miễn phí không có giao dịch thanh toán
+    for c in paid:
+        if c["enroll_status"] == "pending":
+            c["note"] = transfer_note(email, c["title"])
+            c["qr"] = qr_url(int(c["price"]), c["note"])
+
+    def total(*statuses):
+        return sum(c["price"] for c in paid if c["enroll_status"] in statuses)
+    return {"payments": paid, "sum_paid": total("active", "completed"), "sum_pending": total("pending"), "bank": BANK}
+
+
+# ── Kết quả học tập ──────────────────────────────────────────
+PARTS = [("listening", "Nghe", "câu trong phần nghe"), ("reading", "Đọc", "câu trong bài đọc"),
+         ("other", "Câu hỏi lẻ", "ngữ pháp, từ vựng…")]
+TYPES = [("mcq", "Trắc nghiệm", ""), ("tfng", "True / False / Not Given", ""), ("fill", "Điền từ", "")]
+TEST_FILTERS = [("all", "Tất cả"), ("course", "Kiểm tra khóa học"), ("test_thu", "Test thử"), ("luyen_de", "Luyện đề")]
+
+
+def _bars(items, tally: dict) -> list[dict]:
+    out = []
+    for key, label, hint in items:
+        t = tally.get(key) or {"answered": 0, "correct": 0}
+        rate = js_round(t["correct"] / t["answered"] * 100) if t["answered"] else None
+        out.append({**t, "label": label, "hint": hint, "rate": rate})
+    return out
+
+
+def results_view(data: dict, placement: list) -> dict:
+    parts = _bars(PARTS, data["by_part"])
+    # Kỹ năng cần ôn: tỉ lệ đúng thấp nhất (dưới 80%) trong các kỹ năng đã làm ít nhất 5 câu
+    weak = [p for p in parts if p["rate"] is not None and p["answered"] >= 5 and p["rate"] < 80]
+    attempts = data["attempts"]
+    return {
+        "summary": data["summary"], "parts": parts, "types": _bars(TYPES, data["by_type"]),
+        "weakest": min(weak, key=lambda p: p["rate"]) if weak else None,
+        "attempts": attempts,
+        "filters": [(key, label, len(attempts) if key == "all" else sum(a["test_type"] == key for a in attempts))
+                    for key, label in TEST_FILTERS],
+        "placement": placement,
+        # Lần gần nhất của mỗi kỳ thi (danh sách đã xếp mới nhất trước)
+        "latest": [r for r in (next((p for p in placement if p["exam"] == e), None) for e in ("ielts", "toefl", "toeic")) if r],
+    }
+
+
+# ── Chi tiết khóa học ────────────────────────────────────────
+WEEKDAYS = ["", "Thứ 2", "Thứ 3", "Thứ 4", "Thứ 5", "Thứ 6", "Thứ 7", "Chủ nhật"]
+
+
+def duration(seconds) -> str:
+    """"45 phút", "2 giờ", "2 giờ 15 phút"."""
+    minutes = js_round((seconds or 0) / 60)
+    if minutes < 60:
+        return f"{minutes} phút"
+    return f"{minutes // 60} giờ" + (f" {minutes % 60} phút" if minutes % 60 else "")
+
+
+def lecture_seconds(lecture: dict) -> int:
+    return lecture["video_duration"] or (lecture["duration_minutes"] or 0) * 60
+
+
+def course_view(data: dict) -> dict:
+    course, stats = data["course"], data["stats"]
+    summary = next((line for line in (course["description"] or "").split("\n") if line.strip()), "")
+    # Nhóm bài giảng theo tuần; bài chưa xếp tuần để cuối
+    by_week: dict[int, list] = {}
+    for lecture in data["lectures"]:
+        by_week.setdefault(lecture["week_number"] or 0, []).append({**lecture, "seconds": lecture_seconds(lecture)})
+    weeks = [{
+        "title": f"Tuần {w}" if w else "Bài giảng bổ sung" if len(by_week) > 1 else "Danh sách bài giảng",
+        "lectures": by_week[w], "seconds": sum(x["seconds"] for x in by_week[w]),
+    } for w in sorted(by_week, key=lambda w: w or 999)]
+    video = duration(stats["video_seconds"]) if stats["video_seconds"] else ""
+    includes = [("play_circle", f"{stats['lecture_count']} bài giảng" + (f" · {video} video" if video else ""))]
+    if stats["weeks"]:
+        includes.append(("calendar_month", f"Lộ trình {stats['weeks']} tuần"))
+    if stats["material_count"]:
+        includes.append(("description", f"{stats['material_count']} tài liệu tải về"))
+    if stats["test_count"]:
+        includes.append(("quiz", f"{stats['test_count']} bài kiểm tra"))
+    if course["due_weekday"]:
+        includes.append(("event", f"Hạn nộp bài {WEEKDAYS[course['due_weekday']]} lúc {str(course['due_time'])[:5]} hằng tuần"))
+    includes.append(("forum", "Hỏi đáp với giảng viên dưới mỗi bài giảng"))
+    return {
+        **data, "summary": summary[:217] + "..." if len(summary) > 220 else summary, "week_groups": weeks, "includes": includes,
+        "curriculum_summary": " · ".join(filter(None, [
+            f"{stats['weeks']} tuần" if stats["weeks"] else "", f"{stats['lecture_count']} bài giảng", f"{video} video" if video else ""])),
+    }

@@ -1,0 +1,67 @@
+{# Thanh điều hướng. Trạng thái đăng nhập do máy chủ dựng sẵn nên không nhấp nháy;
+   js/auth-nav.js gắn menu tài khoản, nút đăng xuất và chuông thông báo. #}
+{% set nav = [('courses', 'Khóa học'), ('mock-test', 'Bài test thử'), ('practice', 'Luyện đề'), ('writing', 'Luyện viết AI')] %}
+{% set active = active|default('') %}
+{% macro avatar(id) %}
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0{% if user and user.avatar %} overflow-hidden{% endif %}">
+  {%- if user and user.avatar %}<img src="/{{ user.avatar }}" alt="" class="w-full h-full object-cover" />
+  {%- else %}<span class="text-white text-xs font-bold" id="{{ id }}">{{ (user.name or '?')[0]|upper if user else '?' }}</span>{% endif -%}
+</div>
+{% endmacro %}
+{% macro desktop_link(key, label, extra='') %}
+<a href="/pages/{{ key }}.html"{{ extra }} class="{{ 'text-secondary font-bold border-b-2 border-secondary pb-0.5 text-sm' if key == active else 'text-on-surface-variant hover:text-secondary transition-colors text-sm font-medium' }}">{{ label }}</a>
+{% endmacro %}
+{% macro mobile_link(key, label, extra='') %}
+<a href="/pages/{{ key }}.html"{{ extra }} class="{{ 'text-secondary font-bold' if key == active else 'text-on-surface-variant' }} text-base py-1">{{ label }}</a>
+{% endmacro %}
+<header class="bg-white shadow-sm sticky top-0 z-50 w-full">
+  <div class="max-w-container mx-auto px-4 md:px-16 h-20 flex items-center justify-between gap-8">
+    <a href="/index.html" class="flex items-center gap-2 shrink-0">
+      <div class="w-9 h-9 bg-primary rounded-lg flex items-center justify-center">
+        <span class="material-symbols-outlined text-white text-xl">school</span>
+      </div>
+      <span class="text-xl font-bold text-primary">EngPro</span>
+    </a>
+    <nav class="hidden lg:flex items-center gap-6 xl:gap-8 whitespace-nowrap">
+      {% for key, label in nav %}{{ desktop_link(key, label) }}{% endfor %}
+      {% if user and user.role == 'user' %}{{ desktop_link('my-learning', 'Học tập của tôi', ' data-my-learning'|safe) }}{% endif %}
+    </nav>
+    <div id="auth-guest" class="{{ 'hidden' if user else 'flex' }} items-center gap-3 shrink-0">
+      <a href="/pages/login.html" class="px-5 py-2 text-sm font-semibold text-secondary border border-secondary rounded-lg hover:bg-surface-low transition-colors">Đăng nhập</a>
+      <a href="/pages/register.html" class="px-5 py-2 text-sm font-semibold text-white bg-primary rounded-lg hover:opacity-90 transition-opacity">Đăng ký</a>
+    </div>
+    <div id="auth-user" class="{{ 'flex' if user else 'hidden' }} relative items-center shrink-0">
+      <button id="user-menu-btn" type="button" aria-haspopup="menu" aria-expanded="false"
+        class="flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-surface-low transition-colors">
+        {{ avatar('user-initial') }}
+        <span class="text-sm font-semibold text-on-surface hidden sm:inline" id="user-name-display">{{ user.name if user else '...' }}</span>
+        <span class="material-symbols-outlined text-on-surface-variant text-base">expand_more</span>
+      </button>
+      {# Các mục trong menu do js/auth-nav.js tạo theo vai trò #}
+      <div id="user-menu" role="menu"
+        class="hidden absolute right-0 top-full mt-2 w-64 bg-white rounded-2xl shadow-xl border border-outline-variant/30 py-2 z-50"></div>
+    </div>
+    <button id="mobile-menu-btn" type="button" aria-label="Menu" aria-controls="mobile-menu" aria-expanded="false" class="lg:hidden text-on-surface-variant">
+      <span class="material-symbols-outlined text-3xl">menu</span>
+    </button>
+  </div>
+  <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-outline-variant/30 px-4 py-4 flex flex-col gap-4">
+    {% for key, label in nav %}{{ mobile_link(key, label) }}{% endfor %}
+    {% if user and user.role == 'user' %}{{ mobile_link('my-learning', 'Học tập của tôi', ' data-my-learning'|safe) }}{% endif %}
+    <hr class="border-outline-variant/30" />
+    <div id="auth-guest-mobile" class="{{ 'hidden' if user else 'flex' }} flex-col gap-2">
+      <a href="/pages/login.html" class="text-sm font-semibold text-secondary border border-secondary rounded-lg px-4 py-2 text-center">Đăng nhập</a>
+      <a href="/pages/register.html" class="text-sm font-semibold text-white bg-primary rounded-lg px-4 py-2 text-center">Đăng ký</a>
+    </div>
+    <div id="auth-user-mobile" class="{{ 'flex' if user else 'hidden' }} flex-col gap-1">
+      <div class="flex items-center gap-3 px-3 py-2.5 bg-surface-low rounded-xl">
+        {{ avatar('user-initial-mobile') }}
+        <div class="min-w-0">
+          <p class="text-sm font-bold text-primary truncate" id="user-name-mobile">{{ user.name if user else '...' }}</p>
+          <p class="text-xs text-on-surface-variant truncate" id="user-email-mobile">{{ user.email if user else '' }}</p>
+        </div>
+      </div>
+      <div id="user-menu-mobile" class="flex flex-col"></div>
+    </div>
+  </div>
+</header>

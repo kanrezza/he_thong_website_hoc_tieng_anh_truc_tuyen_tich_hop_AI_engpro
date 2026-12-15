@@ -1,0 +1,80 @@
+{% extends "layouts/site.html" %}
+{% block title %}Liên hệ – EngPro{% endblock %}
+{% block body_class %}bg-surface-low text-on-surface antialiased min-h-screen flex flex-col{% endblock %}
+{% block content %}
+<div class="max-w-5xl mx-auto px-4 py-8 w-full">
+  <div class="mb-6">
+    <h1 class="text-2xl font-bold text-primary">Liên hệ trung tâm</h1>
+    <p class="text-sm text-on-surface-variant mt-1">Gửi câu hỏi về tài khoản, khóa học hoặc thanh toán. Nếu bạn đã đăng nhập, câu trả lời hiện ngay trên trang này và có thông báo qua chuông; ngoài ra trung tâm còn gửi kèm qua email.</p>
+  </div>
+
+  <div id="compose" class="grid md:grid-cols-[minmax(0,1fr)_18rem] gap-6">
+    <form id="contact-form" data-logged-in="{{ 1 if user else 0 }}" class="bg-white rounded-2xl border border-outline-variant/40 p-6 space-y-4" novalidate>
+      <div id="contact-alert" class="hidden text-sm px-4 py-3 rounded-xl"></div>
+      <div id="c-identity" class="{{ 'hidden ' if user else '' }}grid sm:grid-cols-2 gap-4">
+        <div>
+          <label for="c-name" class="block text-xs font-semibold text-on-surface-variant uppercase tracking-wider mb-1.5">Họ và tên <span class="text-error">*</span></label>
+          <input id="c-name" value="{{ user.name if user else '' }}" maxlength="100" required autocomplete="name" class="w-full px-4 py-2.5 text-sm border border-outline-variant rounded-xl focus:outline-none focus:border-secondary" />
+        </div>
+        <div>
+          <label for="c-email" class="block text-xs font-semibold text-on-surface-variant uppercase tracking-wider mb-1.5">Email nhận trả lời <span class="text-error">*</span></label>
+          <input id="c-email" value="{{ user.email if user else '' }}" type="email" maxlength="150" required autocomplete="email" class="w-full px-4 py-2.5 text-sm border border-outline-variant rounded-xl focus:outline-none focus:border-secondary" />
+        </div>
+      </div>
+      <div>
+        <label for="c-topic" class="block text-xs font-semibold text-on-surface-variant uppercase tracking-wider mb-1.5">Chủ đề</label>
+        <select id="c-topic" class="w-full px-4 py-2.5 text-sm border border-outline-variant rounded-xl focus:outline-none focus:border-secondary bg-white">
+          <option value="account">Tài khoản, đăng nhập</option>
+          <option value="course">Khóa học, bài học</option>
+          <option value="payment">Thanh toán</option>
+          <option value="technical">Lỗi kỹ thuật</option>
+          <option value="other" selected>Khác</option>
+        </select>
+      </div>
+      <div>
+        <label for="c-message" class="block text-xs font-semibold text-on-surface-variant uppercase tracking-wider mb-1.5">Nội dung <span class="text-error">*</span></label>
+        <textarea id="c-message" rows="6" maxlength="3000" required class="w-full px-4 py-2.5 text-sm border border-outline-variant rounded-xl focus:outline-none focus:border-secondary resize-y"
+          placeholder="Mô tả vấn đề của bạn. Với thanh toán, hãy ghi tên khóa học và thời gian chuyển khoản."></textarea>
+        <p class="text-xs text-on-surface-variant text-right mt-1"><span id="c-count">0</span>/3000</p>
+      </div>
+      <!-- Ô bẫy thư rác: người dùng không nhìn thấy -->
+      <div class="hidden" aria-hidden="true">
+        <label for="c-website">Website</label><input id="c-website" tabindex="-1" autocomplete="off" />
+      </div>
+      <button type="submit" id="c-submit"
+        class="px-6 py-2.5 bg-primary text-white text-sm font-semibold rounded-xl hover:opacity-90 disabled:opacity-50">Gửi tin nhắn</button>
+    </form>
+
+    <aside class="space-y-4">
+      <div class="bg-white rounded-2xl border border-outline-variant/40 p-5">
+        <p class="font-bold text-primary flex items-center gap-2"><span class="material-symbols-outlined text-secondary">help</span>Xem nhanh câu trả lời</p>
+        <ul class="mt-3 space-y-2 text-sm">
+          <li><a href="/pages/forgot-password.html" class="text-secondary hover:underline">Quên mật khẩu</a></li>
+          <li><a href="/pages/help.html" class="text-secondary hover:underline">Chuyển khoản xong bao lâu được vào học?</a></li>
+          <li><a href="/pages/help.html" class="text-secondary hover:underline">Vì sao chưa làm được bài kiểm tra?</a></li>
+        </ul>
+        <a href="/pages/help.html" class="inline-block mt-4 text-sm font-semibold text-secondary hover:underline">Mở Trung tâm trợ giúp →</a>
+      </div>
+      <div class="bg-white rounded-2xl border border-outline-variant/40 p-5 text-sm text-on-surface-variant leading-relaxed">
+        <p class="font-bold text-primary flex items-center gap-2 mb-2"><span class="material-symbols-outlined text-secondary">schedule</span>Khi nào có trả lời?</p>
+        Tin nhắn được chuyển tới bộ phận hỗ trợ của trung tâm. Câu trả lời hiện ở mục Tin nhắn của tôi bên dưới và được gửi kèm qua email. Với các vấn đề về thanh toán, hãy chuẩn bị ảnh chụp giao dịch.
+      </div>
+    </aside>
+  </div>
+
+  <section id="my-tickets" class="hidden mt-8" aria-labelledby="my-tickets-title">
+    <div class="flex flex-wrap items-end justify-between gap-3 mb-4">
+      <div>
+        <h2 id="my-tickets-title" class="text-lg font-bold text-primary">Tin nhắn của tôi</h2>
+        <p class="text-xs text-on-surface-variant mt-0.5">Trao đổi với trung tâm ngay trong từng cuộc trò chuyện. Vấn đề khác hẳn thì gửi yêu cầu mới.</p>
+      </div>
+      <button type="button" id="btn-new-ticket" onclick="toggleCompose(true)"
+        class="inline-flex items-center gap-1.5 px-4 py-2 border border-secondary text-secondary text-sm font-semibold rounded-xl hover:bg-blue-50">
+        <span class="material-symbols-outlined text-base" aria-hidden="true">add</span>Gửi yêu cầu mới
+      </button>
+    </div>
+    <div id="ticket-list" class="space-y-4"></div>
+  </section>
+</div>
+{% endblock %}
+{% block page_scripts %}<script src="{{ asset('/static/js/pages/contact.js') }}"></script>{% endblock %}

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  {# Chuyển ngôn ngữ giao diện: phải nạp đồng bộ trước khi trang hiện ra #}
+  <script src="{{ asset('/js/i18n-en.js') }}"></script>
+  <script src="{{ asset('/js/i18n.js') }}"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}EngPro{% endblock %}</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+  {# Đặt sau phông biểu tượng để các lớp cỡ chữ (text-xl...) thắng cỡ mặc định của biểu tượng #}
+  <link href="{{ asset('/static/css/app.css') }}" rel="stylesheet" />
+  {% block head %}{% endblock %}
+</head>
+<body class="{% block body_class %}bg-surface text-on-surface antialiased min-h-screen flex flex-col{% endblock %}">
+{% block body %}{% endblock %}
+{% block scripts %}{% endblock %}
+</body>
+</html>

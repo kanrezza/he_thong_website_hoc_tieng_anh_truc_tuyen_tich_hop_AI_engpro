@@ -1,0 +1,220 @@
+{% extends "layouts/auth.html" %}
+{% block title %}Đăng ký – EngPro{% endblock %}
+{% block head %}
+  <style>
+    .role-card input:checked ~ .role-label { border-color: #0061a5; background-color: #f0f7ff; }
+    .role-card input:checked ~ .role-label .role-check { display: flex; }
+  </style>
+{% endblock %}
+{% block content %}
+      <!-- Steps indicator -->
+      <div class="flex items-center justify-center gap-2 mb-6">
+        <div class="flex items-center gap-1.5">
+          <div id="step1-dot" class="w-7 h-7 rounded-full bg-primary text-white flex items-center justify-center text-xs font-bold">1</div>
+          <span class="text-xs font-medium text-primary">Thông tin</span>
+        </div>
+        <div class="h-px w-8 bg-outline-variant"></div>
+        <div class="flex items-center gap-1.5">
+          <div id="step2-dot" class="w-7 h-7 rounded-full bg-outline-variant text-white flex items-center justify-center text-xs font-bold">2</div>
+          <span class="text-xs font-medium text-on-surface-variant" id="step2-label">Vai trò</span>
+        </div>
+        <div class="h-px w-8 bg-outline-variant"></div>
+        <div class="flex items-center gap-1.5">
+          <div id="step3-dot" class="w-7 h-7 rounded-full bg-outline-variant text-white flex items-center justify-center text-xs font-bold">3</div>
+          <span class="text-xs font-medium text-on-surface-variant" id="step3-label">Hoàn tất</span>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-outline-variant/40 shadow-sm p-8">
+
+        <!-- STEP 1: Thông tin cơ bản -->
+        <div id="step-1">
+          <div class="text-center mb-7">
+            <h1 class="text-2xl font-bold text-primary">Tạo tài khoản</h1>
+            <p class="text-sm text-on-surface-variant mt-1">Điền thông tin để bắt đầu học tập</p>
+          </div>
+
+          <div id="step1-error" class="hidden mb-4 bg-red-50 border border-red-200 rounded-xl px-4 py-3 flex items-center gap-2">
+            <span class="material-symbols-outlined text-error text-sm">error</span>
+            <p class="text-xs text-error font-medium" id="step1-error-msg"></p>
+          </div>
+
+          <div class="space-y-4">
+            <div>
+              <label class="block text-xs font-semibold text-on-surface mb-1.5 uppercase tracking-wider">Họ và tên</label>
+              <div class="relative">
+                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-lg">person</span>
+                <input id="reg-name" type="text" placeholder="Nguyễn Văn A" required
+                  class="w-full pl-10 pr-4 py-3 text-sm border border-outline-variant rounded-xl focus:border-secondary focus:ring-2 focus:ring-secondary/20 outline-none transition-all" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-on-surface mb-1.5 uppercase tracking-wider">Email</label>
+              <div class="relative">
+                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-lg">mail</span>
+                <input id="reg-email" type="email" placeholder="email@example.com" required
+                  class="w-full pl-10 pr-4 py-3 text-sm border border-outline-variant rounded-xl focus:border-secondary focus:ring-2 focus:ring-secondary/20 outline-none transition-all" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-on-surface mb-1.5 uppercase tracking-wider">Mật khẩu</label>
+              <div class="relative">
+                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-lg">lock</span>
+                <input id="reg-password" type="password" placeholder="Từ 8 đến 72 ký tự" required
+                  class="w-full pl-10 pr-12 py-3 text-sm border border-outline-variant rounded-xl focus:border-secondary focus:ring-2 focus:ring-secondary/20 outline-none transition-all" />
+                <button type="button" onclick="togglePwd('reg-password','eye1')" class="absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-on-surface">
+                  <span class="material-symbols-outlined text-lg" id="eye1">visibility</span>
+                </button>
+              </div>
+              <!-- Password strength -->
+              <div class="mt-2 flex gap-1" id="strength-bars">
+                <div class="h-1 flex-1 rounded-full bg-outline-variant/40" id="bar1"></div>
+                <div class="h-1 flex-1 rounded-full bg-outline-variant/40" id="bar2"></div>
+                <div class="h-1 flex-1 rounded-full bg-outline-variant/40" id="bar3"></div>
+                <div class="h-1 flex-1 rounded-full bg-outline-variant/40" id="bar4"></div>
+              </div>
+              <p class="text-xs text-on-surface-variant mt-1" id="strength-label"></p>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-on-surface mb-1.5 uppercase tracking-wider">Xác nhận mật khẩu</label>
+              <div class="relative">
+                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-lg">lock_reset</span>
+                <input id="reg-confirm" type="password" placeholder="Nhập lại mật khẩu" required
+                  class="w-full pl-10 pr-12 py-3 text-sm border border-outline-variant rounded-xl focus:border-secondary focus:ring-2 focus:ring-secondary/20 outline-none transition-all" />
+                <button type="button" onclick="togglePwd('reg-confirm','eye2')" class="absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-on-surface">
+                  <span class="material-symbols-outlined text-lg" id="eye2">visibility</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <button onclick="goStep2()"
+            class="w-full bg-primary text-white font-semibold py-3 rounded-xl hover:opacity-90 transition-opacity text-sm mt-6 flex items-center justify-center gap-2">
+            Tiếp theo <span class="material-symbols-outlined text-base">arrow_forward</span>
+          </button>
+
+          <p class="text-center text-xs text-on-surface-variant mt-5">
+            Đã có tài khoản? <a href="/pages/login.html" class="text-secondary font-semibold hover:underline">Đăng nhập</a>
+          </p>
+        </div>
+
+        <!-- STEP 2: Chọn vai trò -->
+        <div id="step-2" class="hidden">
+          <div class="text-center mb-7">
+            <h2 class="text-2xl font-bold text-primary">Bạn là ai?</h2>
+            <p class="text-sm text-on-surface-variant mt-1">Chọn vai trò để EngPro cá nhân hóa trải nghiệm</p>
+          </div>
+
+          <div class="space-y-3 mb-6">
+            <!-- Người học -->
+            <label class="role-card block cursor-pointer">
+              <input type="radio" name="role" value="user" class="hidden" checked />
+              <div class="role-label border-2 border-secondary bg-blue-50 rounded-xl p-4 flex items-center gap-4 transition-all relative">
+                <div class="w-12 h-12 rounded-xl bg-accent/15 flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-accent text-2xl">menu_book</span>
+                </div>
+                <div class="flex-grow">
+                  <p class="font-bold text-primary text-sm">Người học</p>
+                  <p class="text-xs text-on-surface-variant mt-0.5">Học các khóa IELTS, TOEFL, TOEIC theo lộ trình band</p>
+                </div>
+                <div class="role-check w-5 h-5 rounded-full bg-secondary flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-white text-xs">check</span>
+                </div>
+              </div>
+            </label>
+
+            <!-- Giảng viên -->
+            <label class="role-card block cursor-pointer">
+              <input type="radio" name="role" value="gv" class="hidden" />
+              <div class="role-label border-2 border-outline-variant rounded-xl p-4 flex items-center gap-4 transition-all relative">
+                <div class="w-12 h-12 rounded-xl bg-secondary/10 flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-secondary text-2xl">school</span>
+                </div>
+                <div class="flex-grow">
+                  <p class="font-bold text-primary text-sm">Giảng viên</p>
+                  <p class="text-xs text-on-surface-variant mt-0.5">Tạo và quản lý khóa học, bài giảng, bài kiểm tra</p>
+                </div>
+                <div class="role-check hidden w-5 h-5 rounded-full bg-secondary items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-white text-xs">check</span>
+                </div>
+              </div>
+            </label>
+          </div>
+
+          <!-- CV Upload – chỉ hiện khi chọn Giảng viên -->
+          <div id="cv-upload-section" class="hidden mb-5">
+            <div class="bg-blue-50 border border-secondary/30 rounded-xl p-4">
+              <p class="text-xs font-semibold text-primary uppercase tracking-wider mb-3 flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-base">description</span>
+                Nộp CV / Hồ sơ giảng dạy
+              </p>
+              <!-- Drop zone -->
+              <label id="cv-drop-zone"
+                class="flex flex-col items-center justify-center gap-2 border-2 border-dashed border-secondary/40 rounded-xl p-6 cursor-pointer hover:border-secondary hover:bg-white transition-all">
+                <span class="material-symbols-outlined text-3xl text-secondary/60">upload_file</span>
+                <span class="text-xs font-semibold text-secondary">Nhấn để chọn file hoặc kéo thả vào đây</span>
+                <span class="text-xs text-on-surface-variant">PDF, DOC, DOCX – tối đa 10 MB</span>
+                <input id="cv-file" type="file" accept=".pdf,.doc,.docx" class="hidden" onchange="onCVChange(this)" />
+              </label>
+              <!-- Preview tên file -->
+              <div id="cv-preview" class="hidden mt-3 flex items-center gap-2 bg-white border border-outline-variant rounded-xl px-3 py-2.5">
+                <span class="material-symbols-outlined text-secondary text-lg">description</span>
+                <span class="text-sm font-medium text-on-surface flex-grow" id="cv-filename">file.pdf</span>
+                <button type="button" onclick="clearCV()" class="text-error hover:bg-red-50 rounded-lg p-0.5">
+                  <span class="material-symbols-outlined text-base">close</span>
+                </button>
+              </div>
+              <p id="cv-error" class="hidden mt-2 text-xs text-error font-medium"></p>
+            </div>
+          </div>
+
+          <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 mb-6 flex items-start gap-2">
+            <span class="material-symbols-outlined text-amber-600 text-sm shrink-0 mt-0.5">info</span>
+            <p class="text-xs text-amber-800">Tài khoản giảng viên cần được <strong>Admin phê duyệt</strong> trước khi kích hoạt đầy đủ tính năng.</p>
+          </div>
+
+          <div class="flex gap-3">
+            <button onclick="goStep1()"
+              class="flex-1 border border-outline-variant text-on-surface-variant font-semibold py-3 rounded-xl hover:bg-surface-low transition-colors text-sm">
+              ← Quay lại
+            </button>
+            <button onclick="goStep3()"
+              class="flex-1 bg-primary text-white font-semibold py-3 rounded-xl hover:opacity-90 transition-opacity text-sm">
+              Đăng ký →
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 3: Hoàn tất -->
+        <div id="step-3" class="hidden text-center py-4">
+          <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-5">
+            <span class="material-symbols-outlined text-green-600 text-4xl">check_circle</span>
+          </div>
+          <h2 class="text-2xl font-bold text-primary mb-2">Đăng ký thành công!</h2>
+          <p class="text-sm text-on-surface-variant mb-1">Tài khoản đã được tạo cho</p>
+          <p class="font-bold text-primary text-base mb-1" id="done-name"></p>
+          <p class="text-xs text-on-surface-variant mb-6" id="done-email"></p>
+
+          <div class="bg-surface-low rounded-xl p-4 mb-6 text-left">
+            <p class="text-xs font-semibold text-on-surface-variant uppercase tracking-wider mb-2">Thông tin tài khoản</p>
+            <div class="flex items-center gap-2 text-sm">
+              <span class="material-symbols-outlined text-secondary text-base">badge</span>
+              <span class="text-on-surface-variant">Vai trò:</span>
+              <span class="font-semibold text-primary" id="done-role"></span>
+            </div>
+          </div>
+
+          <a href="/pages/login.html"
+            class="w-full bg-primary text-white font-semibold py-3 rounded-xl hover:opacity-90 transition-opacity text-sm flex items-center justify-center gap-2">
+            <span class="material-symbols-outlined text-base">login</span>
+            Đăng nhập ngay
+          </a>
+          <a href="/index.html" class="block text-xs text-secondary hover:underline mt-3">Về trang chủ</a>
+        </div>
+
+      </div>
+{% endblock %}
+{% block page_scripts %}<script src="{{ asset('/static/js/pages/register.js') }}"></script>{% endblock %}

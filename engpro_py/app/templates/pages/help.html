@@ -1,0 +1,150 @@
+{% extends "layouts/site.html" %}
+{% block title %}Trung tâm trợ giúp – EngPro{% endblock %}
+{% block body_class %}bg-surface-low text-on-surface antialiased min-h-screen flex flex-col{% endblock %}
+{% block content %}
+  <section class="bg-primary-container">
+    <div class="max-w-3xl mx-auto px-4 py-12 text-center">
+      <h1 class="text-3xl font-bold text-white">Trung tâm trợ giúp</h1>
+      <p class="text-blue-200 text-sm mt-2">Câu trả lời cho những thắc mắc thường gặp khi học trên EngPro.</p>
+      <div class="relative max-w-lg mx-auto mt-6">
+        <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+        <input id="faq-search" type="search" placeholder="Tìm câu hỏi, ví dụ: quên mật khẩu"
+          class="w-full pl-12 pr-4 py-3 rounded-xl border-0 text-sm focus:ring-2 focus:ring-accent" />
+      </div>
+    </div>
+  </section>
+
+  <div class="max-w-3xl mx-auto px-4 py-8 space-y-5 w-full">
+    <section class="faq-topic bg-white rounded-2xl border border-outline-variant/40 px-6 py-2">
+      <h2 class="flex items-center gap-2 font-bold text-primary pt-4 pb-1">
+        <span class="material-symbols-outlined text-secondary">account_circle</span>Tài khoản và đăng nhập
+      </h2>
+        <details class="faq group border-b border-outline-variant/40 last:border-0">
+          <summary class="flex items-center justify-between gap-4 py-4 cursor-pointer list-none">
+            <span class="text-sm font-semibold text-on-surface">Tôi quên mật khẩu thì làm sao?</span>
+            <span class="material-symbols-outlined text-on-surface-variant transition-transform group-open:rotate-180">expand_more</span>
+          </summary>
+          <div class="pb-4 -mt-1 text-sm text-on-surface-variant leading-relaxed space-y-2"><p>Bấm <a href="/pages/forgot-password.html" class="font-semibold text-secondary hover:underline">Quên mật khẩu</a> ở trang đăng nhập, nhập email đã đăng ký rồi nhập mã 6 số được gửi tới hộp thư. Mã có hiệu lực 15 phút; không thấy email thì hãy xem mục Spam.</p></div>
+        </details>
+        <details class="faq group border-b border-outline-variant/40 last:border-0">
+          <summary class="flex items-center justify-between gap-4 py-4 cursor-pointer list-none">
+            <span class="text-sm font-semibold text-on-surface">Vì sao nên xác nhận email?</span>
+            <span class="material-symbols-outlined text-on-surface-variant transition-transform group-open:rotate-180">expand_more</span>
+          </summary>
+          <div class="pb-4 -mt-1 text-sm text-on-surface-variant leading-relaxed space-y-2"><p>Email đã xác nhận bảo đảm bạn nhận được mã đặt lại mật khẩu và các thông báo quan trọng. Vào <b>Cài đặt tài khoản</b>, bấm <b>Gửi mã xác nhận</b> dưới ô email rồi nhập mã nhận được.</p></div>
+        </details>
+        <details class="faq group border-b border-outline-variant/40 last:border-0">
+          <summary class="flex items-center justify-between gap-4 py-4 cursor-pointer list-none">
+            <span class="text-sm font-semibold text-on-surface">Xác thực 2 lớp là gì và bật ở đâu?</span>
+            <span class="material-symbols-outlined text-on-surface-variant transition-transform group-open:rotate-180">expand_more</span>
+          </summary>
+          <div class="pb-4 -mt-1 text-sm text-on-surface-variant leading-relaxed space-y-2"><p>Sau khi bật, mỗi lần đăng nhập bạn nhập thêm mã 6 số từ ứng dụng Google Authenticator hoặc Microsoft Authenticator. Bật trong <b>Cài đặt tài khoản</b> và lưu lại 8 mã dự phòng để dùng khi mất điện thoại.</p></div>
+        </details>
+        <details class="faq group border-b border-outline-variant/40 last:border-0">
+          <summary class="flex items-center justify-between gap-4 py-4 cursor-pointer list-none">
+            <span class="text-sm font-semibold text-on-surface">Làm sao để đổi mật khẩu hoặc xóa tài khoản?</span>
+            <span class="material-symbols-outlined text-on-surface-variant transition-transform group-open:rotate-180">expand_more</span>
+          </summary>
+          <div class="pb-4 -mt-1 text-sm text-on-surface-variant leading-relaxed space-y-2"><p>Cả hai nằm trong <b>Cài đặt tài khoản</b> (bấm ảnh đại diện góc trên bên phải). Mật khẩu mới cần từ 8 đến 72 ký tự. Xóa tài khoản không thể hoàn tác và bạn sẽ mất quyền vào các khóa học đã đăng ký.</p></div>
+        </details>
+    </section>
+    <section class="faq-topic bg-white rounded-2xl border border-outline-variant/40 px-6 py-2">
+      <h2 class="flex items-center gap-2 font-bold text-primary pt-4 pb-1">
+        <span class="material-symbols-outlined text-secondary">menu_book</span>Khóa học và thanh toán
+      </h2>
+        <details class="faq group border-b border-outline-variant/40 last:border-0">
+          <summary class="flex items-center justify-between gap-4 py-4 cursor-pointer list-none">
+            <span class="text-sm font-semibold text-on-surface">Đăng ký một khóa học như thế nào?</span>
+            <span class="material-symbols-outlined text-on-surface-variant transition-transform group-open:rotate-180">expand_more</span>
+          </summary>
+          <div class="pb-4 -mt-1 text-sm text-on-surface-variant leading-relaxed space-y-2"><p>Chọn khóa ở trang <a href="/pages/courses.html" class="font-semibold text-secondary hover:underline">Khóa học</a>, bấm đăng ký. Khóa có phí thì chuyển khoản theo mã QR hiển thị, nội dung chuyển khoản ghi đúng như hướng dẫn để trung tâm đối chiếu.</p></div>
+        </details>
+        <details class="faq group border-b border-outline-variant/40 last:border-0">
+          <summary class="flex items-center justify-between gap-4 py-4 cursor-pointer list-none">
+            <span class="text-sm font-semibold text-on-surface">Chuyển khoản xong bao lâu thì được vào học?</span>
+            <span class="material-symbols-outlined text-on-surface-variant transition-transform group-open:rotate-180">expand_more</span>
+          </summary>
+          <div class="pb-4 -mt-1 text-sm text-on-surface-variant leading-relaxed space-y-2"><p>Trung tâm xác nhận chuyển khoản rồi kích hoạt khóa học, thông báo sẽ hiện ở biểu tượng chuông. Bạn theo dõi trạng thái ở trang <a href="/pages/purchases.html" class="font-semibold text-secondary hover:underline">Thanh toán</a>; quá lâu chưa được kích hoạt thì <a href="/pages/contact.html" class="font-semibold text-secondary hover:underline">liên hệ trung tâm</a> kèm ảnh chụp giao dịch.</p></div>
+        </details>
+        <details class="faq group border-b border-outline-variant/40 last:border-0">
+          <summary class="flex items-center justify-between gap-4 py-4 cursor-pointer list-none">
+            <span class="text-sm font-semibold text-on-surface">Tôi xem các khóa đang học ở đâu?</span>
+            <span class="material-symbols-outlined text-on-surface-variant transition-transform group-open:rotate-180">expand_more</span>
+          </summary>
+          <div class="pb-4 -mt-1 text-sm text-on-surface-variant leading-relaxed space-y-2"><p>Trang <a href="/pages/my-learning.html" class="font-semibold text-secondary hover:underline">Học tập của tôi</a> liệt kê khóa đang học, đã hoàn thành và đang chờ kích hoạt, kèm bài học tiếp theo của từng khóa.</p></div>
+        </details>
+    </section>
+    <section class="faq-topic bg-white rounded-2xl border border-outline-variant/40 px-6 py-2">
+      <h2 class="flex items-center gap-2 font-bold text-primary pt-4 pb-1">
+        <span class="material-symbols-outlined text-secondary">quiz</span>Học tập và bài kiểm tra
+      </h2>
+        <details class="faq group border-b border-outline-variant/40 last:border-0">
+          <summary class="flex items-center justify-between gap-4 py-4 cursor-pointer list-none">
+            <span class="text-sm font-semibold text-on-surface">Vì sao tôi chưa làm được bài kiểm tra của bài giảng?</span>
+            <span class="material-symbols-outlined text-on-surface-variant transition-transform group-open:rotate-180">expand_more</span>
+          </summary>
+          <div class="pb-4 -mt-1 text-sm text-on-surface-variant leading-relaxed space-y-2"><p>Bài kiểm tra gắn với một video chỉ mở khi bạn đã xem ít nhất 80% video đó. Hệ thống tính các đoạn bạn thật sự đã xem nên tua nhanh sẽ không được tính.</p></div>
+        </details>
+        <details class="faq group border-b border-outline-variant/40 last:border-0">
+          <summary class="flex items-center justify-between gap-4 py-4 cursor-pointer list-none">
+            <span class="text-sm font-semibold text-on-surface">Hạn nộp bài theo tuần được tính thế nào?</span>
+            <span class="material-symbols-outlined text-on-surface-variant transition-transform group-open:rotate-180">expand_more</span>
+          </summary>
+          <div class="pb-4 -mt-1 text-sm text-on-surface-variant leading-relaxed space-y-2"><p>Nếu giảng viên đặt hạn, mỗi tuần của khóa có một hạn nộp tính từ ngày bạn được kích hoạt vào khóa. Quá hạn bạn vẫn nộp được nhưng bài được ghi nhận là nộp muộn.</p></div>
+        </details>
+        <details class="faq group border-b border-outline-variant/40 last:border-0">
+          <summary class="flex items-center justify-between gap-4 py-4 cursor-pointer list-none">
+            <span class="text-sm font-semibold text-on-surface">Đang làm bài mà lỡ tải lại trang hoặc mất mạng thì sao?</span>
+            <span class="material-symbols-outlined text-on-surface-variant transition-transform group-open:rotate-180">expand_more</span>
+          </summary>
+          <div class="pb-4 -mt-1 text-sm text-on-surface-variant leading-relaxed space-y-2"><p>Đáp án được tự động lưu trong lúc làm. Mở lại bài, bạn bấm <b>Làm tiếp</b> để tiếp tục với đúng các câu đã chọn. Đồng hồ vẫn chạy trong lúc bạn rời trang; hết giờ, bài được chấm theo các đáp án đã lưu.</p></div>
+        </details>
+        <details class="faq group border-b border-outline-variant/40 last:border-0">
+          <summary class="flex items-center justify-between gap-4 py-4 cursor-pointer list-none">
+            <span class="text-sm font-semibold text-on-surface">Tôi được làm lại bài bao nhiêu lần?</span>
+            <span class="material-symbols-outlined text-on-surface-variant transition-transform group-open:rotate-180">expand_more</span>
+          </summary>
+          <div class="pb-4 -mt-1 text-sm text-on-surface-variant leading-relaxed space-y-2"><p>Tùy bài: giảng viên hoặc trung tâm có thể giới hạn số lần làm và thời gian làm bài. Màn hình trước khi bắt đầu cho biết bạn còn bao nhiêu lượt và bài có giới hạn thời gian hay không.</p></div>
+        </details>
+        <details class="faq group border-b border-outline-variant/40 last:border-0">
+          <summary class="flex items-center justify-between gap-4 py-4 cursor-pointer list-none">
+            <span class="text-sm font-semibold text-on-surface">Xem lại đáp án các bài đã làm ở đâu?</span>
+            <span class="material-symbols-outlined text-on-surface-variant transition-transform group-open:rotate-180">expand_more</span>
+          </summary>
+          <div class="pb-4 -mt-1 text-sm text-on-surface-variant leading-relaxed space-y-2"><p>Trang <a href="/pages/results.html" class="font-semibold text-secondary hover:underline">Kết quả học tập</a> có lịch sử làm bài, tỉ lệ đúng theo kỹ năng và nút xem lại từng lần làm bài.</p></div>
+        </details>
+    </section>
+    <section class="faq-topic bg-white rounded-2xl border border-outline-variant/40 px-6 py-2">
+      <h2 class="flex items-center gap-2 font-bold text-primary pt-4 pb-1">
+        <span class="material-symbols-outlined text-secondary">insights</span>Test xếp loại
+      </h2>
+        <details class="faq group border-b border-outline-variant/40 last:border-0">
+          <summary class="flex items-center justify-between gap-4 py-4 cursor-pointer list-none">
+            <span class="text-sm font-semibold text-on-surface">Bài test xếp loại dùng để làm gì?</span>
+            <span class="material-symbols-outlined text-on-surface-variant transition-transform group-open:rotate-180">expand_more</span>
+          </summary>
+          <div class="pb-4 -mt-1 text-sm text-on-surface-variant leading-relaxed space-y-2"><p><a href="/pages/placement-test.html" class="font-semibold text-secondary hover:underline">Bài test xếp loại</a> gồm 20 câu cho IELTS, TOEFL hoặc TOEIC, cho biết band tham khảo và gợi ý khóa học hợp với trình độ của bạn. Bài không giới hạn thời gian và làm lại được.</p></div>
+        </details>
+        <details class="faq group border-b border-outline-variant/40 last:border-0">
+          <summary class="flex items-center justify-between gap-4 py-4 cursor-pointer list-none">
+            <span class="text-sm font-semibold text-on-surface">Kết quả test xếp loại được lưu ở đâu?</span>
+            <span class="material-symbols-outlined text-on-surface-variant transition-transform group-open:rotate-180">expand_more</span>
+          </summary>
+          <div class="pb-4 -mt-1 text-sm text-on-surface-variant leading-relaxed space-y-2"><p>Khi đã đăng nhập, kết quả được lưu và hiện trong trang <b>Kết quả học tập</b>. Nếu làm bài lúc chưa đăng nhập, bấm <b>Đăng nhập để lưu kết quả</b> ở màn hình kết quả; sau khi đăng nhập, kết quả vừa làm sẽ được lưu lại.</p></div>
+        </details>
+    </section>
+    <p id="faq-empty" class="hidden bg-white rounded-2xl border border-outline-variant/40 p-8 text-center text-sm text-on-surface-variant">Không tìm thấy câu hỏi phù hợp.</p>
+
+    <div class="bg-white rounded-2xl border border-outline-variant/40 p-6 flex flex-col sm:flex-row items-center gap-4">
+      <span class="w-12 h-12 rounded-full bg-blue-50 text-secondary flex items-center justify-center shrink-0">
+        <span class="material-symbols-outlined">support_agent</span>
+      </span>
+      <div class="flex-grow text-center sm:text-left">
+        <p class="font-bold text-primary">Chưa tìm được câu trả lời?</p>
+        <p class="text-sm text-on-surface-variant">Gửi tin nhắn cho trung tâm, chúng tôi sẽ trả lời qua email của bạn.</p>
+      </div>
+      <a href="/pages/contact.html" class="px-5 py-2.5 bg-secondary text-white text-sm font-semibold rounded-xl hover:opacity-90 shrink-0">Liên hệ</a>
+    </div>
+  </div>
+{% endblock %}
+{% block page_scripts %}<script src="{{ asset('/static/js/pages/help.js') }}"></script>{% endblock %}

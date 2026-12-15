@@ -1,0 +1,49 @@
+{% extends "layouts/site.html" %}
+{% block title %}Kết quả thanh toán – EngPro{% endblock %}
+{% block body_class %}bg-surface-low text-on-surface antialiased min-h-screen flex flex-col{% endblock %}
+{% macro button(href, text, primary=false) %}
+<a href="{{ href }}" class="block w-full py-3 rounded-xl text-sm font-semibold {{ 'bg-primary text-white hover:opacity-90' if primary else 'border border-outline-variant hover:bg-surface-low' }}">{{ text }}</a>
+{% endmacro %}
+{% macro heading(icon, color, title) %}
+<span class="mx-auto w-16 h-16 rounded-full {{ color }} flex items-center justify-center">
+  <span class="material-symbols-outlined text-4xl">{{ icon }}</span>
+</span>
+<h1 class="text-2xl font-bold text-primary mt-4">{{ title }}</h1>
+{% endmacro %}
+{% macro order(p) %}
+<p>Khóa học: <b class="text-on-surface">{{ p.course_title }}</b></p>
+<p>Số tiền: <b class="text-on-surface">{{ p.amount|vnd }}</b></p>
+<p class="text-xs">Mã đơn {{ p.txn_ref }}{% if p.transaction_no %} · mã giao dịch VNPay {{ p.transaction_no }}{% endif %}</p>
+{% endmacro %}
+{% set history = '/pages/purchases.html' %}
+{% block content %}
+<div class="max-w-lg mx-auto px-4 py-12 w-full">
+  <div id="result-card" data-state="{{ state }}" class="bg-white rounded-2xl border border-outline-variant/40 shadow-sm p-8 text-center">
+    {% if state == 'bad_signature' %}
+      {{ heading('gpp_bad', 'bg-red-50 text-error', 'Không xác thực được giao dịch') }}
+      <div class="text-sm text-on-surface-variant mt-2 space-y-1"><p>Dữ liệu trả về không đúng chữ ký của VNPay nên không được ghi nhận. Nếu tài khoản của bạn đã bị trừ tiền, hãy liên hệ trung tâm.</p></div>
+      <div class="mt-6 flex flex-col gap-3">{{ button('/pages/contact.html', 'Liên hệ trung tâm', true) }}{{ button(history, 'Xem lịch sử thanh toán') }}</div>
+    {% elif state == 'login' %}
+      {{ heading('login', 'bg-blue-50 text-secondary', 'Vui lòng đăng nhập') }}
+      <div class="text-sm text-on-surface-variant mt-2 space-y-1"><p>Đăng nhập để xem kết quả thanh toán.</p></div>
+      <div class="mt-6 flex flex-col gap-3">{{ button('/pages/login.html?next=' ~ ('payment-result.html?ref=' ~ ref)|urlencode, 'Đăng nhập', true) }}</div>
+    {% elif state == 'paid' %}
+      {{ heading('check_circle', 'bg-green-50 text-green-600', 'Thanh toán thành công') }}
+      <div class="text-sm text-on-surface-variant mt-2 space-y-1">{{ order(payment) }}<p class="pt-2">Khóa học đã được kích hoạt, bạn có thể vào học ngay.</p></div>
+      <div class="mt-6 flex flex-col gap-3">{{ button('/pages/course-learn.html?id=' ~ payment.course_id, 'Vào học ngay', true) }}{{ button(history, 'Xem lịch sử thanh toán') }}</div>
+    {% elif state == 'failed' %}
+      {{ heading('error', 'bg-red-50 text-error', 'Thanh toán chưa thành công') }}
+      <div class="text-sm text-on-surface-variant mt-2 space-y-1">{{ order(payment) }}<p class="pt-2">{{ payment.message or 'VNPay chưa xác nhận giao dịch.' }} Bạn chưa bị trừ tiền cho giao dịch này.</p></div>
+      <div class="mt-6 flex flex-col gap-3">{{ button(history, 'Thử thanh toán lại', true) }}{{ button('/pages/courses.html', 'Về trang khóa học') }}</div>
+    {% elif state == 'pending' %}
+      {{ heading('hourglass_top', 'bg-amber-50 text-amber-600', 'Đang chờ VNPay xác nhận') }}
+      <div class="text-sm text-on-surface-variant mt-2 space-y-1">{{ order(payment) }}<p class="pt-2">Nếu bạn đã thanh toán, khóa học sẽ được kích hoạt ngay khi VNPay gửi xác nhận.</p></div>
+      <div class="mt-6 flex flex-col gap-3">{{ button('/pages/payment-result.html?ref=' ~ ref|urlencode, 'Kiểm tra lại', true) }}{{ button(history, 'Xem lịch sử thanh toán') }}</div>
+    {% else %}
+      {{ heading('help', 'bg-surface-low text-on-surface-variant', 'Không tìm thấy giao dịch') }}
+      <div class="text-sm text-on-surface-variant mt-2 space-y-1"><p>Không tìm thấy giao dịch</p></div>
+      <div class="mt-6 flex flex-col gap-3">{{ button(history, 'Xem lịch sử thanh toán', true) }}</div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

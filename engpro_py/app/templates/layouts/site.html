@@ -1,0 +1,16 @@
+{# Trang công khai: có thanh điều hướng và chân trang. Trang con đặt `active` để tô đậm mục đang mở. #}
+{% extends "layouts/base.html" %}
+{% block body %}
+{% include "partials/header.html" %}
+
+<main class="flex-grow">
+{% block content %}{% endblock %}
+</main>
+
+{% block footer %}{% include "partials/footer.html" %}{% endblock %}
+{% endblock %}
+{% block scripts %}
+<script src="{{ asset('/static/js/site.js') }}"></script>
+{% block page_scripts %}{% endblock %}
+<script src="{{ asset('/js/auth-nav.js') }}"></script>
+{% endblock %}

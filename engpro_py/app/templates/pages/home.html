@@ -1,0 +1,264 @@
+{% extends "layouts/site.html" %}
+{% block title %}EngPro – Luyện Thi Chứng Chỉ Quốc Tế{% endblock %}
+{% block head %}
+  <style>
+    :root { --radius: 0.5rem; --radius-lg: 1rem; --radius-xl: 1.5rem; } /* trang chủ bo góc to hơn */
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+  </style>
+{% endblock %}
+{% block footer %}{% include "partials/footer_home.html" %}{% endblock %}
+{% block content %}
+    <!-- ===== HERO ===== -->
+    <section class="w-full max-w-container mx-auto px-4 md:px-16 py-12 md:py-20">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+
+        <!-- Left: Text -->
+        <div class="flex flex-col gap-5">
+          <span class="inline-block bg-secondary-container text-primary text-xs font-semibold uppercase tracking-widest px-3 py-1 rounded-full w-fit">
+            Chứng chỉ Quốc tế
+          </span>
+          <h1 class="text-4xl md:text-5xl font-bold text-primary leading-tight">
+            Phương Pháp Chuẩn Bị<br/>
+            <span class="text-secondary">Bài Bản</span> Cho Thành<br/>
+            Công Toàn Cầu
+          </h1>
+          <p class="text-base text-on-surface-variant leading-relaxed max-w-lg">
+            Hệ thống đào tạo tiếng Anh chuyên nghiệp, giúp bạn tự tin chinh phục
+            các kỳ thi <strong>IELTS</strong>, <strong>TOEIC</strong> và <strong>TOEFL</strong>
+            với lộ trình cá nhân hóa theo từng band điểm.
+          </p>
+
+          <!-- CTAs -->
+          <div class="flex flex-col sm:flex-row gap-3 mt-2">
+            <a href="/pages/courses.html"
+               class="bg-primary text-white font-semibold px-8 py-4 rounded-lg hover:opacity-90 transition-opacity text-center text-sm shadow-md">
+              Bắt đầu học ngay
+            </a>
+            <a href="/pages/placement-test.html"
+               class="border border-secondary text-secondary font-semibold px-8 py-4 rounded-lg hover:bg-surface-low transition-colors text-center text-sm">
+              Làm bài test xếp loại
+            </a>
+          </div>
+
+          <!-- Stats -->
+          <div class="grid grid-cols-2 gap-4 mt-6 pt-6 border-t border-outline-variant/30">
+            {# stats rỗng khi CSDL không truy cập được #}
+            <div>
+              <p class="text-3xl font-bold text-primary" id="home-courses">{{ stats.courses if stats else "–" }}</p>
+              <p class="text-xs font-semibold uppercase tracking-wider text-on-surface-variant mt-1">Khóa học đang mở</p>
+            </div>
+            <div>
+              <p class="text-3xl font-bold text-primary" id="home-tests">{{ stats.practice_tests if stats else "–" }}</p>
+              <p class="text-xs font-semibold uppercase tracking-wider text-on-surface-variant mt-1">Đề thi thử và luyện đề</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Image -->
+        <div class="relative h-80 md:h-[480px] rounded-xl overflow-hidden shadow-xl">
+          <img
+            src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=800&auto=format&fit=crop"
+            alt="Học viên đang học"
+            class="w-full h-full object-cover"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-primary/75 to-transparent flex items-end p-6">
+            <div class="text-white">
+              <div class="bg-secondary text-white text-xs font-semibold px-3 py-1 rounded-full inline-block mb-2">Học theo lộ trình</div>
+              <p class="text-sm">Video bài giảng theo tuần, bài kiểm tra sau mỗi bài và hỏi đáp trực tiếp với giảng viên.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PLACEMENT TEST BANNER ===== -->
+    <section class="w-full bg-primary-container py-10">
+      <div class="max-w-container mx-auto px-4 md:px-16 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="text-center md:text-left">
+          <h2 class="text-xl font-bold text-white">Chưa biết mình ở band nào?</h2>
+          <p class="text-sm text-blue-200 mt-1">Làm bài test xếp loại miễn phí để biết trình độ hiện tại và chọn đúng khóa học.</p>
+        </div>
+        <a href="/pages/placement-test.html"
+           class="shrink-0 bg-accent text-white font-semibold px-8 py-3 rounded-lg hover:opacity-90 transition-opacity text-sm shadow-md">
+          Làm bài test ngay →
+        </a>
+      </div>
+    </section>
+
+    <!-- ===== 3 KHÓA HỌC ===== -->
+    <section class="w-full max-w-container mx-auto px-4 md:px-16 py-16">
+      <div class="text-center mb-10">
+        <h2 class="text-3xl font-bold text-primary">Chọn Chứng Chỉ Mục Tiêu</h2>
+        <p class="text-on-surface-variant mt-2 max-w-xl mx-auto text-sm">
+          Mỗi khóa học được chia theo <strong>band điểm</strong>. Bạn học từng band, lên từng cấp độ — chắc chắn và hiệu quả.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+        <!-- IELTS -->
+        <div class="bg-white rounded-xl p-6 border border-outline-variant/50 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
+          <div class="absolute top-0 right-0 w-28 h-28 bg-blue-50 rounded-bl-full -z-10 group-hover:scale-110 transition-transform"></div>
+          <div class="w-12 h-12 bg-primary text-white rounded-lg flex items-center justify-center mb-4">
+            <span class="material-symbols-outlined">school</span>
+          </div>
+          <h3 class="text-lg font-bold text-primary mb-1">IELTS Mastery</h3>
+          <p class="text-xs text-on-surface-variant mb-4 leading-relaxed">
+            Luyện đủ 4 kỹ năng Nghe, Đọc, Viết, Nói. Lộ trình theo band điểm từ 4.5 đến 8.0+.
+          </p>
+          <a href="/pages/courses.html?type=ielts"
+             class="inline-flex items-center text-secondary text-sm font-semibold hover:underline">
+            Xem khóa học <span class="material-symbols-outlined text-base ml-1">arrow_forward</span>
+          </a>
+        </div>
+
+        <!-- TOEFL -->
+        <div class="bg-white rounded-xl p-6 border border-outline-variant/50 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
+          <div class="absolute top-0 right-0 w-28 h-28 bg-orange-50 rounded-bl-full -z-10 group-hover:scale-110 transition-transform"></div>
+          <div class="w-12 h-12 bg-accent text-white rounded-lg flex items-center justify-center mb-4">
+            <span class="material-symbols-outlined">public</span>
+          </div>
+          <h3 class="text-lg font-bold text-primary mb-1">TOEFL iBT Academic</h3>
+          <p class="text-xs text-on-surface-variant mb-4 leading-relaxed">
+            Chinh phục TOEFL iBT với lộ trình theo dải điểm từ 60 đến 110+. Phù hợp du học Mỹ, Canada.
+          </p>
+          <a href="/pages/courses.html?type=toefl"
+             class="inline-flex items-center text-secondary text-sm font-semibold hover:underline">
+            Xem khóa học <span class="material-symbols-outlined text-base ml-1">arrow_forward</span>
+          </a>
+        </div>
+
+        <!-- TOEIC -->
+        <div class="bg-white rounded-xl p-6 border border-outline-variant/50 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
+          <div class="absolute top-0 right-0 w-28 h-28 bg-green-50 rounded-bl-full -z-10 group-hover:scale-110 transition-transform"></div>
+          <div class="w-12 h-12 bg-secondary text-white rounded-lg flex items-center justify-center mb-4">
+            <span class="material-symbols-outlined">work</span>
+          </div>
+          <h3 class="text-lg font-bold text-primary mb-1">TOEIC Professional</h3>
+          <p class="text-xs text-on-surface-variant mb-4 leading-relaxed">
+            Nắm vững TOEIC Listening & Reading. Lộ trình từ 450 đến 900+, phù hợp môi trường công sở.
+          </p>
+          <a href="/pages/courses.html?type=toeic"
+             class="inline-flex items-center text-secondary text-sm font-semibold hover:underline">
+            Xem khóa học <span class="material-symbols-outlined text-base ml-1">arrow_forward</span>
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== CÁCH HOẠT ĐỘNG ===== -->
+    <section class="w-full bg-surface-low py-16">
+      <div class="max-w-container mx-auto px-4 md:px-16">
+        <div class="text-center mb-10">
+          <h2 class="text-3xl font-bold text-primary">Hành Trình Học Tập Của Bạn</h2>
+          <p class="text-on-surface-variant mt-2 text-sm">4 bước đơn giản để chinh phục điểm số mục tiêu</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+
+          <div class="bg-white rounded-xl p-6 text-center shadow-sm border border-outline-variant/30 relative">
+            <div class="absolute -top-4 left-1/2 -translate-x-1/2 w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center text-sm font-bold">1</div>
+            <span class="material-symbols-outlined text-4xl text-secondary mt-2 block">quiz</span>
+            <h3 class="font-bold text-primary mt-3 mb-1 text-sm">Làm bài test xếp loại</h3>
+            <p class="text-xs text-on-surface-variant leading-relaxed">Xác định trình độ hiện tại để chọn band phù hợp nhất</p>
+          </div>
+
+          <div class="bg-white rounded-xl p-6 text-center shadow-sm border border-outline-variant/30 relative">
+            <div class="absolute -top-4 left-1/2 -translate-x-1/2 w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center text-sm font-bold">2</div>
+            <span class="material-symbols-outlined text-4xl text-accent mt-2 block">layers</span>
+            <h3 class="font-bold text-primary mt-3 mb-1 text-sm">Chọn band & đăng ký</h3>
+            <p class="text-xs text-on-surface-variant leading-relaxed">Đăng ký khóa học theo band điểm phù hợp với trình độ</p>
+          </div>
+
+          <div class="bg-white rounded-xl p-6 text-center shadow-sm border border-outline-variant/30 relative">
+            <div class="absolute -top-4 left-1/2 -translate-x-1/2 w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center text-sm font-bold">3</div>
+            <span class="material-symbols-outlined text-4xl text-secondary mt-2 block">play_circle</span>
+            <h3 class="font-bold text-primary mt-3 mb-1 text-sm">Xem video bài giảng</h3>
+            <p class="text-xs text-on-surface-variant leading-relaxed">Học qua video bài giảng chất lượng cao, xem lại bất cứ lúc nào</p>
+          </div>
+
+          <div class="bg-white rounded-xl p-6 text-center shadow-sm border border-outline-variant/30 relative">
+            <div class="absolute -top-4 left-1/2 -translate-x-1/2 w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center text-sm font-bold">4</div>
+            <span class="material-symbols-outlined text-4xl text-accent mt-2 block">task_alt</span>
+            <h3 class="font-bold text-primary mt-3 mb-1 text-sm">Làm bài kiểm tra / BTVN</h3>
+            <p class="text-xs text-on-surface-variant leading-relaxed">Bài kiểm tra sau mỗi video giúp củng cố kiến thức và lên band</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TEST THỬ & LUYỆN ĐỀ ===== -->
+    <section class="w-full max-w-container mx-auto px-4 md:px-16 py-16">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- Bài test thử -->
+        <div class="bg-primary-container rounded-xl p-8 flex flex-col gap-4">
+          <div class="w-12 h-12 bg-white/20 rounded-lg flex items-center justify-center">
+            <span class="material-symbols-outlined text-white text-2xl">assignment</span>
+          </div>
+          <h3 class="text-xl font-bold text-white">Bài Test Thử</h3>
+          <p class="text-sm text-blue-200 leading-relaxed">
+            Làm bài thi có tính giờ theo cấu trúc <strong class="text-white">IELTS, TOEFL, TOEIC</strong>
+            để làm quen áp lực phòng thi và biết mình đang ở mức nào.
+          </p>
+          <ul class="text-xs text-blue-200 space-y-1">
+            <li class="flex items-center gap-2"><span class="material-symbols-outlined text-sm text-white">check_circle</span> Phần nghe có audio, phần đọc có bài đọc</li>
+            <li class="flex items-center gap-2"><span class="material-symbols-outlined text-sm text-white">check_circle</span> Tự chấm điểm, xem lại đáp án từng câu</li>
+            <li class="flex items-center gap-2"><span class="material-symbols-outlined text-sm text-white">check_circle</span> Điểm quy đổi ước tính theo thang của kỳ thi</li>
+          </ul>
+          <a href="/pages/mock-test.html"
+             class="mt-2 bg-white text-primary font-semibold px-6 py-3 rounded-lg hover:opacity-90 transition-opacity text-sm w-fit">
+            Vào thi thử ngay
+          </a>
+        </div>
+
+        <!-- Luyện đề -->
+        <div class="bg-white rounded-xl p-8 border border-outline-variant/50 shadow-sm flex flex-col gap-4">
+          <div class="w-12 h-12 bg-surface-low rounded-lg flex items-center justify-center">
+            <span class="material-symbols-outlined text-secondary text-2xl">library_books</span>
+          </div>
+          <h3 class="text-xl font-bold text-primary">Kho Luyện Đề</h3>
+          <p class="text-sm text-on-surface-variant leading-relaxed">
+            Bộ đề luyện tập phân loại theo <strong>kỳ thi</strong>, <strong>kỹ năng</strong> và
+            <strong>độ khó</strong>. Làm lại nhiều lần để theo dõi điểm tiến bộ.
+          </p>
+          <ul class="text-xs text-on-surface-variant space-y-1">
+            <li class="flex items-center gap-2"><span class="material-symbols-outlined text-sm text-secondary">check_circle</span> Đề luyện theo từng kỹ năng</li>
+            <li class="flex items-center gap-2"><span class="material-symbols-outlined text-sm text-secondary">check_circle</span> Lưu lịch sử, điểm cao nhất và lần gần nhất</li>
+            <li class="flex items-center gap-2"><span class="material-symbols-outlined text-sm text-secondary">check_circle</span> Làm dở thì quay lại làm tiếp được</li>
+          </ul>
+          <a href="/pages/practice.html"
+             class="mt-2 bg-primary text-white font-semibold px-6 py-3 rounded-lg hover:opacity-90 transition-opacity text-sm w-fit">
+            Vào kho luyện đề
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    {# ===== ĐÁNH GIÁ CỦA HỌC VIÊN: lấy từ trang khóa học, ẩn khi chưa có ===== #}
+    {% if reviews %}
+    <section id="home-reviews" class="w-full bg-surface-low py-16">
+      <div class="max-w-container mx-auto px-4 md:px-16">
+        <h2 class="text-3xl font-bold text-primary mb-8 text-center">Học Viên Nói Gì</h2>
+        <div id="home-review-list" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {% for r in reviews %}
+          <div class="bg-white p-6 rounded-xl shadow-sm border border-outline-variant/30 relative">
+            <span class="material-symbols-outlined absolute top-4 right-4 text-4xl text-outline-variant opacity-30" aria-hidden="true">format_quote</span>
+            <div class="flex items-center gap-4 mb-4">
+              <div class="w-11 h-11 rounded-full bg-primary flex items-center justify-center text-white font-bold">{{ r.user_name|trim|first|upper }}</div>
+              <div class="min-w-0">
+                <p class="font-bold text-primary text-sm">{{ r.user_name }}</p>
+                <p class="text-xs text-on-surface-variant"><span class="text-amber-500" aria-label="{{ r.rating }} sao">{{ "★" * r.rating }}</span> · <a href="/pages/course-detail.html?id={{ r.course_id }}" class="hover:underline">{{ r.course_title }}</a></p>
+              </div>
+            </div>
+            <p class="text-sm text-on-surface-variant italic leading-relaxed whitespace-pre-line">"{{ r.comment }}"</p>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+    {% endif %}
+{% endblock %}
