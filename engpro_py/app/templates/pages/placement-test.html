@@ -1,0 +1,184 @@
+{% extends "layouts/site.html" %}
+{% block title %}Test Xếp Loại – EngPro{% endblock %}
+{% block content %}
+    <div id="screen-intro"{% if user %} data-logged-in{% endif %}>
+      <section class="bg-primary-container py-14">
+        <div class="max-w-container mx-auto px-4 md:px-16 text-center">
+          <span class="material-symbols-outlined text-5xl text-white mb-4 block">quiz</span>
+          <h1 class="text-3xl md:text-4xl font-bold text-white mb-3">Bài Test Xếp Loại</h1>
+          <p class="text-blue-200 text-sm max-w-lg mx-auto">Làm bài kiểm tra ngắn để xác định trình độ hiện tại và nhận gợi ý band học phù hợp nhất với bạn.</p>
+        </div>
+      </section>
+
+      <section class="max-w-container mx-auto px-4 md:px-16 py-12">
+        <!-- Chọn kỳ thi -->
+        <div class="max-w-xl mx-auto">
+          <!-- Kết quả lần gần nhất (học viên đã đăng nhập) -->
+          <div id="last-result" class="{{ '' if last else 'hidden ' }}mb-8 bg-white rounded-xl border border-outline-variant/50 shadow-sm p-5 flex items-center gap-4">
+            <span class="w-11 h-11 rounded-full bg-blue-50 text-secondary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined">history</span>
+            </span>
+            <div class="flex-grow min-w-0">
+              <p class="text-xs text-on-surface-variant">Lần xếp loại gần nhất</p>
+              <p class="text-sm font-bold text-primary" id="last-result-text">{% if last %}{{ last.label }}: band {{ last.band }} ({{ last.correct }}/{{ last.total }} câu) · {{ last.created_at|vn_time('short_date') }}{% endif %}</p>
+            </div>
+            <a href="/pages/results.html#placement" class="text-xs font-semibold text-secondary hover:underline shrink-0">Xem lịch sử</a>
+          </div>
+
+          <h2 class="text-lg font-bold text-primary mb-5 text-center">Bạn muốn xếp loại cho kỳ thi nào?</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+            <button onclick="selectExam('ielts')" id="btn-ielts" class="exam-btn border-2 border-outline-variant rounded-xl p-5 text-center hover:border-primary transition-all group">
+              <span class="material-symbols-outlined text-3xl text-on-surface-variant group-hover:text-primary transition-colors block mb-2">school</span>
+              <span class="font-bold text-primary block text-sm">IELTS</span>
+              <span class="text-xs text-on-surface-variant">Academic / General</span>
+            </button>
+            <button onclick="selectExam('toefl')" id="btn-toefl" class="exam-btn border-2 border-outline-variant rounded-xl p-5 text-center hover:border-accent transition-all group">
+              <span class="material-symbols-outlined text-3xl text-on-surface-variant group-hover:text-accent transition-colors block mb-2">public</span>
+              <span class="font-bold text-primary block text-sm">TOEFL</span>
+              <span class="text-xs text-on-surface-variant">iBT</span>
+            </button>
+            <button onclick="selectExam('toeic')" id="btn-toeic" class="exam-btn border-2 border-outline-variant rounded-xl p-5 text-center hover:border-secondary transition-all group">
+              <span class="material-symbols-outlined text-3xl text-on-surface-variant group-hover:text-secondary transition-colors block mb-2">work</span>
+              <span class="font-bold text-primary block text-sm">TOEIC</span>
+              <span class="text-xs text-on-surface-variant">Listening & Reading</span>
+            </button>
+          </div>
+
+          <!-- Thông tin bài test -->
+          <div class="bg-white rounded-xl border border-outline-variant/50 shadow-sm p-6 mb-8">
+            <h3 class="font-bold text-primary mb-4 text-sm">Thông tin bài test xếp loại</h3>
+            <div class="grid grid-cols-2 gap-4 mb-4">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 bg-surface-low rounded-lg flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-secondary text-lg">help_outline</span>
+                </div>
+                <div>
+                  <p class="text-xs font-semibold text-primary">20 câu hỏi</p>
+                  <p class="text-xs text-on-surface-variant">Trắc nghiệm 4 đáp án</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 bg-surface-low rounded-lg flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-secondary text-lg">schedule</span>
+                </div>
+                <div>
+                  <p class="text-xs font-semibold text-primary">15–20 phút</p>
+                  <p class="text-xs text-on-surface-variant">Không giới hạn thời gian</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 bg-surface-low rounded-lg flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-secondary text-lg">layers</span>
+                </div>
+                <div>
+                  <p class="text-xs font-semibold text-primary">Đa kỹ năng</p>
+                  <p class="text-xs text-on-surface-variant">Ngữ pháp, từ vựng, đọc hiểu</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 bg-surface-low rounded-lg flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-secondary text-lg">bolt</span>
+                </div>
+                <div>
+                  <p class="text-xs font-semibold text-primary">Kết quả tức thì</p>
+                  <p class="text-xs text-on-surface-variant">Band tham khảo và khóa học gợi ý</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button id="start-btn" onclick="startPlacementTest()" disabled
+            class="w-full bg-accent text-white font-bold py-4 rounded-xl hover:opacity-90 transition-opacity text-sm disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-2">
+            <span class="material-symbols-outlined">play_arrow</span>
+            <span id="start-label">Bắt đầu bài test xếp loại</span>
+          </button>
+          <p id="select-hint" class="text-center text-xs text-on-surface-variant mt-2">Vui lòng chọn kỳ thi trước khi bắt đầu</p>
+          <p id="start-error" class="hidden text-center text-xs text-red-600 mt-2"></p>
+        </div>
+      </section>
+    </div>
+
+    <div id="screen-test" class="hidden">
+      <div class="max-w-2xl mx-auto px-4 md:px-0 py-10">
+
+        <!-- Progress bar -->
+        <div class="bg-white rounded-xl border border-outline-variant/50 shadow-sm p-5 mb-6">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-semibold text-on-surface-variant uppercase tracking-wider" id="test-label">IELTS · Câu 1 / 20</span>
+            <span class="text-xs font-semibold text-primary" id="progress-pct">0%</span>
+          </div>
+          <div class="h-2 bg-surface-low rounded-full overflow-hidden">
+            <div id="progress-bar" class="h-full bg-secondary rounded-full transition-all duration-300" style="width:0%"></div>
+          </div>
+        </div>
+
+        <!-- Question card -->
+        <div class="bg-white rounded-xl border border-outline-variant/50 shadow-sm p-8 mb-6">
+          <p class="text-xs font-bold uppercase tracking-widest text-secondary mb-3" id="q-category">Ngữ pháp</p>
+          <h2 class="text-base font-semibold text-primary mb-6" id="q-text">Loading...</h2>
+          <div id="q-options" class="space-y-3"></div>
+        </div>
+
+        <!-- Nav buttons -->
+        <div class="flex items-center justify-between">
+          <button onclick="prevQuestion()" id="btn-prev" class="px-5 py-2.5 border border-outline-variant text-on-surface-variant font-semibold rounded-lg hover:bg-surface-low transition-colors text-sm disabled:opacity-40" disabled>
+            ← Câu trước
+          </button>
+          <span class="text-xs text-on-surface-variant" id="q-counter">1 / 20</span>
+          <button onclick="nextQuestion()" id="btn-next" class="px-5 py-2.5 bg-primary text-white font-semibold rounded-lg hover:opacity-90 transition-opacity text-sm">
+            Câu tiếp →
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="screen-result" class="hidden">
+      <div class="max-w-2xl mx-auto px-4 md:px-0 py-10 space-y-6">
+        <div class="bg-white rounded-2xl border border-outline-variant/50 shadow-lg p-8 text-center">
+          <span class="material-symbols-outlined text-5xl text-accent block mb-3">emoji_events</span>
+          <h2 class="text-2xl font-bold text-primary mb-1">Kết quả xếp loại</h2>
+          <p class="text-xs text-on-surface-variant mb-6" id="result-exam-label">IELTS</p>
+
+          <div class="grid sm:grid-cols-2 gap-4 mb-6 text-left">
+            <div class="bg-surface-low rounded-xl p-5 text-center">
+              <p class="text-xs font-semibold uppercase tracking-wider text-on-surface-variant mb-1">Số câu đúng</p>
+              <p class="text-4xl font-bold text-primary" id="result-score"></p>
+              <p class="text-xs text-on-surface-variant mt-1" id="result-pct"></p>
+            </div>
+            <div class="bg-primary rounded-xl p-5">
+              <p class="text-xs font-bold uppercase tracking-wider text-blue-200 mb-1">Band tham khảo</p>
+              <p class="text-2xl font-bold text-white" id="result-band"></p>
+              <p class="text-xs text-blue-200 mt-1" id="result-band-desc"></p>
+              <span id="result-level" class="inline-block mt-2 px-2 py-0.5 rounded-full bg-white/15 text-white text-[11px] font-semibold"></span>
+            </div>
+          </div>
+
+          <div class="text-left mb-6">
+            <p class="text-xs font-bold uppercase tracking-wider text-on-surface-variant mb-3">Phân tích theo kỹ năng</p>
+            <div class="space-y-2" id="skill-breakdown"></div>
+          </div>
+
+          <!-- Đã lưu / cần đăng nhập để lưu -->
+          <div id="save-status" class="hidden mb-6 rounded-xl px-4 py-3 text-sm text-left flex items-center gap-3"></div>
+
+          <button onclick="retakeTest()" class="w-full border border-outline-variant text-on-surface-variant font-semibold py-3 rounded-xl hover:bg-surface-low transition-colors text-sm">
+            Làm lại bài test
+          </button>
+        </div>
+
+        <!-- Khóa học gợi ý -->
+        <div class="bg-white rounded-2xl border border-outline-variant/50 shadow-sm p-6">
+          <div class="flex items-center justify-between gap-3 mb-4">
+            <div>
+              <h3 class="font-bold text-primary">Khóa học gợi ý cho bạn</h3>
+              <p class="text-xs text-on-surface-variant mt-0.5" id="suggest-hint"></p>
+            </div>
+            <a id="result-course-link" href="/pages/courses.html" class="text-xs font-semibold text-secondary hover:underline shrink-0">Xem tất cả</a>
+          </div>
+          <div id="course-suggestions" class="space-y-3"></div>
+        </div>
+      </div>
+    </div>
+{% endblock %}
+{% block footer %}{% with footer_margin='' %}{% include "partials/footer.html" %}{% endwith %}{% endblock %}
+{% block page_scripts %}<script src="{{ asset('/static/js/pages/placement-test.js') }}"></script>{% endblock %}

@@ -134,4 +134,5 @@ def variants(text="Mẫu") -> dict[str, list[dict]]:
                       views.tests_view([], "")],
         "practice": [{"user": user, **views.tests_view(exam_tests(text), "")}, {"user": None, **views.tests_view(exam_tests(text, False), "TOEIC")},
                      views.tests_view([], "")],
+        "placement-test": [{"last": None}, {"user": user, "last": {**results(text)[1][0], "label": text}}],
     }

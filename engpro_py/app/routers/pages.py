@@ -137,3 +137,10 @@ async def mock_test(request: Request, exam: str = ""):
 @router.api_route("/pages/practice.html", methods=GET)
 async def practice(request: Request, exam: str = ""):
     return await _test_list(request, "practice", "luyen_de", exam)
+
+
+@router.api_route("/pages/placement-test.html", methods=GET)
+async def placement_test(request: Request):
+    user = await current_user(request)
+    done = await placement_data(user["id"]) if user and user["role"] == "user" else []
+    return await render(request, "pages/placement-test.html", user=user, last=done[0] if done else None)
