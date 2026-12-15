@@ -197,10 +197,8 @@ async def admin_writing_detail(request: Request, id: str):
 
 
 # ── Đề viết cho học viên ─────────────────────────────────────
-@router.get("/api/writing/prompts")
-async def prompts(request: Request):
+async def prompts_data(viewer: dict | None) -> dict:
     """Đề đang mở, kèm số lần nộp và điểm cao nhất của người đang đăng nhập."""
-    viewer = session.get(request).user
     mine_cols = """, (SELECT COUNT(*) FROM writing_submissions s WHERE s.prompt_id=p.id AND s.user_id=? AND s.status='graded') AS my_submissions,
                  (SELECT MAX(s.overall_score) FROM writing_submissions s WHERE s.prompt_id=p.id AND s.user_id=? AND s.status='graded') AS my_best,
                  (SELECT s.id FROM writing_submissions s WHERE s.prompt_id=p.id AND s.user_id=? ORDER BY s.created_at DESC, s.id DESC LIMIT 1) AS my_latest_id"""
@@ -216,7 +214,12 @@ async def prompts(request: Request):
         status = r.pop("status")
         t = WRITING_TASKS[r["task_type"]]
         out.append({**r, "mine": status == "personal", "exam": t["exam"], "task_label": t["label"], "scale_max": t["scaleMax"]})
-    return ok({"enabled": ai.is_configured(), "prompts": out})
+    return {"enabled": ai.is_configured(), "prompts": out}
+
+
+@router.get("/api/writing/prompts")
+async def prompts(request: Request):
+    return ok(await prompts_data(session.get(request).user))
 
 
 def can_see_prompt(prompt: dict, viewer: dict | None) -> bool:
@@ -225,22 +228,27 @@ def can_see_prompt(prompt: dict, viewer: dict | None) -> bool:
             or (prompt["status"] == "personal" and viewer is not None and prompt["created_by"] == viewer.get("id")))
 
 
-@router.get("/api/writing/prompts/{id}")
-async def prompt_detail(request: Request, id: str):
-    viewer = session.get(request).user
+async def prompt_data(viewer: dict | None, id: str) -> dict | None:
+    """Một đề viết kèm các lần đã viết của người đang đăng nhập."""
     if not is_id(id):
-        return err("Không tìm thấy đề", 404)
+        return None
     p = await db.query_one("SELECT id, task_type, title, prompt_text, min_words, time_minutes, status, created_by FROM writing_prompts WHERE id=?", [id])
     if not p or not can_see_prompt(p, viewer):
-        return err("Không tìm thấy đề", 404)
+        return None
     task = WRITING_TASKS[p["task_type"]]
     history = []
     if viewer:
         history = await db.query(
             """SELECT id, word_count, status, overall_score, scale_max, created_at FROM writing_submissions
                WHERE prompt_id=? AND user_id=? ORDER BY created_at DESC LIMIT 20""", [p["id"], viewer["id"]])
-    return ok({"prompt": {**p, "exam": task["exam"], "task_label": task["label"], "scale_max": task["scaleMax"], "criteria": task["criteria"]},
-               "history": history, "enabled": ai.is_configured()})
+    return {"prompt": {**p, "exam": task["exam"], "task_label": task["label"], "scale_max": task["scaleMax"], "criteria": task["criteria"]},
+            "history": history, "enabled": ai.is_configured()}
+
+
+@router.get("/api/writing/prompts/{id}")
+async def prompt_detail(request: Request, id: str):
+    data = await prompt_data(session.get(request).user, id)
+    return ok(data) if data else err("Không tìm thấy đề", 404)
 
 
 # ── Chấm bài ─────────────────────────────────────────────────
@@ -635,15 +643,18 @@ async def regrade(request: Request, id: str):
     return ok(view)
 
 
-@router.get("/api/user/writing")
-async def my_writing(request: Request):
-    user = security.role_required(request, "user")
+async def my_writing_data(user_id: int) -> list:
     rows = await db.query(
         """SELECT s.id, s.prompt_id, s.word_count, s.status, s.overall_score, s.scale_max, s.created_at,
                   p.title AS prompt_title, p.task_type, (p.status = 'personal') AS mine
            FROM writing_submissions s JOIN writing_prompts p ON p.id=s.prompt_id WHERE s.user_id=? ORDER BY s.created_at DESC LIMIT 200""",
-        [user["id"]])
-    return ok([{**r, "task_label": WRITING_TASKS[r["task_type"]]["label"], "exam": WRITING_TASKS[r["task_type"]]["exam"]} for r in rows])
+        [user_id])
+    return [{**r, "task_label": WRITING_TASKS[r["task_type"]]["label"], "exam": WRITING_TASKS[r["task_type"]]["exam"]} for r in rows]
+
+
+@router.get("/api/user/writing")
+async def my_writing(request: Request):
+    return ok(await my_writing_data(security.role_required(request, "user")["id"]))
 
 
 @router.get("/api/user/writing/{id}")

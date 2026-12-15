@@ -377,10 +377,8 @@ async def delete_category(request: Request, id: str):
 
 
 # ── Test thử & luyện đề ──────────────────────────────────────
-@router.get("/api/public/admin-tests")
-async def public_admin_tests(request: Request, type: str | None = None):
+async def admin_tests_data(viewer: dict | None, type: str | None = None) -> list:
     """Đề đang công khai và đã có câu hỏi; đã đăng nhập thì kèm lượt đã làm và điểm."""
-    viewer = session.get(request).user
     p = [viewer["id"], viewer["id"]] if viewer else []
     mine_cols = """, my.attempts_used, my.best_score, my.last_score, my.last_passed, my.last_submitted_at,
                      EXISTS (SELECT 1 FROM test_attempts a WHERE a.admin_test_id=t.id AND a.user_id=? AND a.submitted_at IS NULL
@@ -410,7 +408,12 @@ async def public_admin_tests(request: Request, type: str | None = None):
     if viewer:
         rows = [{**r, "in_progress": bool(r["in_progress"]),
                  "last_passed": None if r["last_passed"] is None else bool(r["last_passed"])} for r in rows]
-    return ok(rows)
+    return rows
+
+
+@router.get("/api/public/admin-tests")
+async def public_admin_tests(request: Request, type: str | None = None):
+    return ok(await admin_tests_data(session.get(request).user, type))
 
 
 def admin_test_status_input(value, fallback):

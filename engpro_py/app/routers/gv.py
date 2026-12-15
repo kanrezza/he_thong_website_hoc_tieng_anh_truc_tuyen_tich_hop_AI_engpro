@@ -554,15 +554,20 @@ async def delete_feedback(request: Request, id: str):
     return ok()
 
 
+async def feedback_data(user_id: int, course_id) -> list:
+    """Nhận xét của giảng viên cho một học viên trong khóa."""
+    return await db.query(
+        """SELECT tf.id, tf.lecture_id, tf.content, tf.updated_at, u.name AS teacher_name
+           FROM teacher_feedback tf JOIN users u ON u.id = tf.teacher_id
+           WHERE tf.course_id=? AND tf.student_id=? ORDER BY tf.lecture_id""", [course_id, user_id])
+
+
 @router.get("/api/user/courses/{id}/feedback")
 async def my_feedback(request: Request, id: str):
     user = session.get(request).user
     if not user:
         return err("Chưa đăng nhập", 401)
-    return ok(await db.query(
-        """SELECT tf.id, tf.lecture_id, tf.content, tf.updated_at, u.name AS teacher_name
-           FROM teacher_feedback tf JOIN users u ON u.id = tf.teacher_id
-           WHERE tf.course_id=? AND tf.student_id=? ORDER BY tf.lecture_id""", [id, user["id"]]))
+    return ok(await feedback_data(user["id"], id))
 
 
 # ── Học viên ─────────────────────────────────────────────────
