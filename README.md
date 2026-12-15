@@ -6,8 +6,8 @@
 
 Nền tảng học và luyện thi IELTS · TOEFL · TOEIC cho học viên, giảng viên và quản trị viên
 
-![Node.js](https://img.shields.io/badge/Node.js-20.19%2B%20%7C%2022.9%2B-339933?logo=node.js&logoColor=white)
-![Express](https://img.shields.io/badge/Express-4-000000?logo=express&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white)
 ![Google Gemini](https://img.shields.io/badge/AI-Google%20Gemini-8E75B2?logo=googlegemini&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/UI-Tailwind%20CSS-06B6D4?logo=tailwindcss&logoColor=white)
@@ -85,25 +85,29 @@ Giao diện có tiếng Việt và tiếng Anh, đổi ở chân trang hoặc tr
 
 | Tầng | Công nghệ |
 |---|---|
-| Máy chủ | Node.js `^20.19.0` hoặc `>=22.9.0`, Express 4 |
-| Cơ sở dữ liệu | PostgreSQL 16 (`pg`), phiên đăng nhập lưu trong CSDL (`connect-pg-simple`) |
-| AI | Google Gemini qua `@google/genai` |
-| Email | `nodemailer` (Gmail SMTP) |
+| Máy chủ | Python 3.13, FastAPI, Uvicorn (quản lý bằng [uv](https://docs.astral.sh/uv/)), mã nguồn trong `engpro_py/` |
+| Cơ sở dữ liệu | PostgreSQL 16 (`psycopg` 3), phiên đăng nhập lưu trong CSDL |
+| AI | Google Gemini qua `google-genai` |
+| Email | `aiosmtplib` (Gmail SMTP) |
 | Thanh toán | VNPay (sandbox) |
-| Bảo mật | `bcrypt`, `otpauth` (2FA), `express-session` |
-| Xử lý tệp | `multer`, `xlsx`, `mammoth`, `pdf-parse` |
-| Giao diện | HTML, Tailwind CSS, JavaScript thuần |
+| Bảo mật | `bcrypt`, `pyotp` (2FA) |
+| Xử lý tệp | `python-calamine`, `openpyxl`, `mammoth`, `pypdf` |
+| Giao diện | Jinja2 dựng ở máy chủ (đang chuyển dần từ HTML tĩnh), Tailwind CSS, JavaScript thuần |
+| Kiểm thử | `pytest`; bộ E2E và rà tĩnh viết bằng Node.js |
+
+> [!NOTE]
+> Máy chủ đã chuyển từ Node.js/Express sang Python. API giữ nguyên từng byte nên giao diện không đổi, phiên đăng nhập cũ vẫn dùng được. Bản Node cũ vẫn để trong thư mục gốc (`server.js`...) và trên nhánh `node-backend` để đối chiếu hoặc quay lại, xem [Quay lại bản Node](#quay-lại-bản-node).
 
 ---
 
 ## Bắt đầu nhanh
 
-> Yêu cầu: **Git**, **Node.js** đúng phiên bản ở trên và **Docker** đang chạy.
+> Yêu cầu: **Git**, **[uv](https://docs.astral.sh/uv/getting-started/installation/)** và **Docker** đang chạy. uv tự tải Python 3.13 nếu máy chưa có.
 
 ```bash
 git clone https://github.com/kanrezza/he_thong_website_hoc_tieng_anh_truc_tuyen_tich_hop_AI_engpro.git engpro
 cd engpro
-npm ci
+uv sync --project engpro_py
 
 # Tạo PostgreSQL 16 và nạp dữ liệu bàn giao
 docker run -d --name engpro-postgres -e POSTGRES_PASSWORD=matkhau -e POSTGRES_DB=engpro -p 127.0.0.1:5433:5432 -v engpro-pgdata:/var/lib/postgresql/data postgres:16
@@ -112,7 +116,7 @@ docker exec engpro-postgres psql -U postgres -d engpro -v ON_ERROR_STOP=1 -f /tm
 
 # Cấu hình rồi chạy
 cp .env.example .env      # sửa PGPORT=5433, PGPASSWORD=matkhau, thêm SESSION_SECRET
-npm start
+cd engpro_py && uv run python -m app
 ```
 
 Mở <http://localhost:8080> và đăng nhập bằng một trong các [tài khoản dùng thử](#tài-khoản-dùng-thử-và-hướng-dẫn-chấm).
@@ -127,7 +131,7 @@ Mở <http://localhost:8080> và đăng nhập bằng một trong các [tài kho
 
 | Thành phần | Vai trò |
 |---|---|
-| Mã nguồn và thư viện Node.js | Chạy website và xử lý nghiệp vụ |
+| Mã nguồn và thư viện Python (`engpro_py/`) | Chạy website và xử lý nghiệp vụ |
 | `db/engpro-demo.sql` | Bản sao lưu đầy đủ: cấu trúc bảng, tài khoản, khóa học, bài giảng, tài liệu, đề và hoạt động học tập |
 | `uploads/` | Video, tài liệu, ảnh và tệp đính kèm mà CSDL tham chiếu |
 
@@ -136,13 +140,17 @@ Mở <http://localhost:8080> và đăng nhập bằng một trong các [tài kho
 
 ### Bước 1. Tải mã nguồn và cài thư viện
 
+Cài uv một lần (macOS / Linux: `curl -LsSf https://astral.sh/uv/install.sh | sh`, Windows: `powershell -c "irm https://astral.sh/uv/install.ps1 | iex"`), rồi:
+
 ```bash
 git clone https://github.com/kanrezza/he_thong_website_hoc_tieng_anh_truc_tuyen_tich_hop_AI_engpro.git engpro
 cd engpro
-npm ci
+uv sync --project engpro_py
 ```
 
-Nếu tải bằng **Code → Download ZIP**, giải nén toàn bộ rồi mở Terminal trong thư mục có `package.json` và chạy `npm ci`.
+Nếu tải bằng **Code → Download ZIP**, giải nén toàn bộ rồi mở Terminal trong thư mục có `package.json` và chạy lệnh `uv sync` ở trên.
+
+Node.js chỉ cần khi chạy bộ kiểm thử E2E, `npm run demo` hoặc bản Node cũ: cài Node.js `^20.19.0` hoặc `>=22.9.0` rồi chạy `npm ci`.
 
 Không đổi tên hay di chuyển tệp trong `uploads/`: đường dẫn học liệu đã được lưu trong CSDL. Tệp nghe Listening (nếu có) nằm ở `uploads/audio/`; bản sao lưu hiện tại chưa có tệp nghe.
 
@@ -205,7 +213,7 @@ APP_URL=http://localhost:8080
 Tạo khóa phiên đăng nhập và thêm vào `.env` dưới dạng `SESSION_SECRET=<chuỗi vừa tạo>`:
 
 ```bash
-node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
+uv run --project engpro_py python -c "import secrets; print(secrets.token_hex(48))"
 ```
 
 > [!NOTE]
@@ -214,20 +222,23 @@ node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
 ### Bước 5. Khởi động
 
 ```bash
-npm start          # chạy bình thường
-npm run dev        # tự khởi động lại khi sửa mã nguồn
+cd engpro_py
+uv run python -m app            # chạy bình thường
+uv run python -m app --reload   # tự khởi động lại khi sửa mã nguồn
 ```
 
-Mở <http://localhost:8080>. Website phải được mở qua máy chủ; mở trực tiếp `index.html` bằng `file://` sẽ không có API và CSDL.
+Máy có npm thì dùng tắt `npm start` / `npm run dev` ở thư mục gốc, hai lệnh này gọi đúng các lệnh trên. Máy chủ tự đọc `.env` ở thư mục gốc; biến đã đặt sẵn trong môi trường được ưu tiên hơn giá trị trong tệp.
+
+Mở <http://localhost:8080>. Website phải được mở qua máy chủ; mở trực tiếp tệp HTML bằng `file://` sẽ không có API và CSDL.
 
 ### Những lần chạy sau
 
 ```bash
 docker start engpro-postgres
-npm start
+cd engpro_py && uv run python -m app
 ```
 
-Không cần chạy lại `docker run`, không nạp lại SQL và không tạo lại `.env`. Nếu `package-lock.json` thay đổi, chạy `npm ci` trước.
+Không cần chạy lại `docker run`, không nạp lại SQL và không tạo lại `.env`. `uv run` tự cài thêm thư viện khi `engpro_py/uv.lock` thay đổi. Trên macOS có thể bấm đúp `Chay_EngPro.command` ở thư mục đồ án để làm cả hai bước (cổng 8081).
 
 ### Máy đã có PostgreSQL hoặc container cũ
 
@@ -324,8 +335,8 @@ Dự án có bộ kiểm thử đơn vị, rà tĩnh giao diện và kiểm th�
 ### Kiểm thử không cần CSDL
 
 ```bash
-node tests/ai-unit.js        # cơ chế model dự phòng, thử lại, hàng đợi AI (Gemini giả, không gọi mạng)
-node tests/static-audit.js   # lỗi cú pháp JS, liên kết hỏng, gọi API không tồn tại, id phần tử không có
+cd engpro_py && uv run pytest   # đơn vị: model dự phòng, thử lại, hàng đợi AI (Gemini giả), chữ ký VNPay, đọc file câu hỏi...
+node tests/static-audit.js      # lỗi cú pháp JS, liên kết hỏng, gọi API không tồn tại, id phần tử không có
 ```
 
 ### Kiểm thử E2E
@@ -350,12 +361,12 @@ Chạy tất cả:
 for t in e2e-core e2e-security e2e-regression e2e-notifications e2e-password e2e-pending e2e-contact e2e-ai-off e2e-ai; do echo "== $t"; tests/run-suite.sh $t.js; done
 ```
 
-Runner tự khởi tạo lại schema, chạy máy chủ thử ở cổng `8099` và tự đặt cấu hình riêng cho từng bộ (VNPay thử nghiệm, AI giả lập), nên không cần truyền thêm biến môi trường. Kết quả chi tiết lưu ở `tests/out-<tên bộ>.log`.
+Runner tự khởi tạo lại schema, chạy máy chủ Python thử ở cổng `8099` và tự đặt cấu hình riêng cho từng bộ (VNPay thử nghiệm, AI giả lập), nên không cần truyền thêm biến môi trường. Thêm `SERVER=node` để chạy cùng bộ với bản Node cũ (`AUDIT_SERVER=node` với `static-audit.js`). Kết quả chi tiết lưu ở `tests/out-<tên bộ>.log`.
 
 | Bộ kiểm thử | Phạm vi | Số ca |
 |---|---|---:|
-| `ai-unit.js` | Đổi model dự phòng, thử lại, xoay vòng khóa, hàng đợi AI | 22 |
-| `static-audit.js` | Rà tĩnh 22 trang, 14 tệp JS, 206 route | — |
+| `engpro_py/tests` (pytest) | Đổi model dự phòng, thử lại, xoay vòng khóa, hàng đợi AI; ép kiểu kiểu JS, chữ ký VNPay, đọc file câu hỏi, phiên, CSDL; trang Jinja2 ở mọi trạng thái | 86 |
+| `static-audit.js` | Rà tĩnh 23 trang, 26 tệp JS, 203 route | — |
 | `e2e-core.js` | Luồng chính: tài khoản, soạn khóa, duyệt, đăng ký, học, làm bài, kết quả, phân quyền | 58 |
 | `e2e-security.js` | Dò mật khẩu, 2FA, phiên, phân quyền, SQL injection, tệp độc hại, chữ ký VNPay | 31 |
 | `e2e-regression.js` | Hồi quy: hạn mức chấm Writing, băm bcrypt khi đổi mật khẩu | 8 |
@@ -365,7 +376,20 @@ Runner tự khởi tạo lại schema, chạy máy chủ thử ở cổng `8099`
 | `e2e-contact.js` | Form liên hệ và phản hồi | 15 |
 | `e2e-ai-off.js` | Hành vi khi chưa bật AI | 6 |
 | `e2e-ai.js` | Toàn bộ tính năng AI với dữ liệu mẫu | 103 |
-| **Tổng** | | **286** |
+| **Tổng** | | **350** |
+
+### Quay lại bản Node
+
+Bản Node vẫn chạy được trên cùng CSDL và cùng phiên đăng nhập:
+
+Nhánh `node-backend` giữ nguyên mã nguồn ngay trước khi chuyển sang Python, đủ cả máy chủ lẫn giao diện. Mở nhánh này ở một thư mục riêng:
+
+```bash
+git worktree add ../engpro-node node-backend
+cd ../engpro-node && cp ../engpro/.env . && npm ci && npm run dev   # thay ../engpro bằng tên thư mục dự án
+```
+
+Trên nhánh chính, `npm run start:node` chỉ còn dùng để đối chiếu API: các trang đã chuyển sang Jinja2 (trang chủ, đăng nhập, khóa học, hồ sơ...) không còn tệp HTML để bản Node phục vụ.
 
 ---
 
@@ -373,20 +397,21 @@ Runner tự khởi tạo lại schema, chạy máy chủ thử ở cổng `8099`
 
 ```text
 engpro/
-├── server.js            # Máy chủ Express và toàn bộ API
-├── db.js                # Kết nối PostgreSQL
-├── ai.js                # Gọi Gemini: model dự phòng, hàng đợi, xoay vòng khóa
-├── mailer.js            # Mẫu email
-├── vnpay.js             # Tạo và xác thực liên kết thanh toán VNPay
-├── index.html           # Trang chủ
-├── pages/               # Các trang giao diện
+├── engpro_py/           # Máy chủ Python (FastAPI), xem engpro_py/README.md
+│   ├── app/             # main.py, các router API, AI, VNPay, email, CSDL
+│   │   ├── templates/   # Trang Jinja2: layouts, partials, pages
+│   │   └── static/      # CSS Tailwind build sẵn, JavaScript riêng của từng trang
+│   ├── tests/           # pytest
+│   └── tools/           # bảng route, xuất prompt AI từ bản Node
+├── server.js, db.js, ai.js, mailer.js, vnpay.js   # Bản Node cũ, giữ để đối chiếu (SERVER=node)
+├── pages/               # Các trang HTML chưa chuyển sang Jinja2
 ├── js/                  # JavaScript dùng chung, gồm i18n.js và từ điển i18n-en.js
 ├── data/                # Ngân hàng câu hỏi test xếp loại
 ├── db/
 │   ├── engpro.sql       # Cấu trúc CSDL và dữ liệu mẫu ban đầu
 │   ├── engpro-demo.sql  # Bản sao lưu đầy đủ dữ liệu bàn giao
 │   └── eer.png          # Sơ đồ quan hệ thực thể
-├── scripts/             # Script tạo / xóa dữ liệu demo
+├── scripts/             # Script tạo / xóa dữ liệu demo (Node.js)
 ├── tests/               # Kiểm thử đơn vị, rà tĩnh và E2E
 └── uploads/             # Video, tài liệu, ảnh đại diện, CV, audio
 ```
@@ -416,7 +441,8 @@ engpro/
 | Nạp SQL báo bảng đã tồn tại hoặc trùng khóa | Database đã có dữ liệu; khôi phục sang database mới |
 | Nạp SQL báo không hiểu `\restrict` / `\unrestrict` | `psql` quá cũ; dùng PostgreSQL 16.14 trở lên (`docker pull postgres:16`) |
 | Cổng `5433` đã bị dùng | Tạo container với `-p 127.0.0.1:5434:5432` và đặt `PGPORT=5434` |
-| `npm start` báo không hỗ trợ đọc `.env` | Kiểm tra `node -v`, dùng đúng phiên bản Node.js rồi chạy lại `npm ci` |
+| `uv: command not found` | Cài uv theo bước 1 rồi mở lại Terminal |
+| Máy chủ báo `Không kết nối được PostgreSQL` | Container chưa chạy (`docker start engpro-postgres`) hoặc sai `PG*` trong `.env`; máy chủ vẫn mở và tự kết nối lại khi CSDL sẵn sàng |
 | Nút AI bị ẩn hoặc báo chưa bật | Chưa cấu hình `GEMINI_API_KEY`; hoặc đặt `AI_PROVIDER=mock` để thử bằng dữ liệu mẫu |
 
 ---
