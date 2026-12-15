@@ -1,0 +1,130 @@
+{# Kết quả một bài viết. writing-task.js nạp lại khối này trong lúc chờ AI chấm. #}
+{% set s = submission %}
+{% set max = s.scale_max %}
+{% set box = 'bg-white rounded-2xl border border-outline-variant/40' %}
+<section id="result-box" class="space-y-5" data-id="{{ s.id }}" data-status="{{ s.status }}">
+  {% if s.status != 'graded' %}
+  <div class="{{ box }} p-6 text-center">
+    {% if s.status == 'grading' %}<span class="material-symbols-outlined text-4xl text-secondary animate-spin block mb-2" aria-hidden="true">progress_activity</span>{% endif %}
+    <p class="font-bold text-primary">{{ 'Bài viết chưa được chấm' if s.status == 'failed' else 'Trợ lý AI đang chấm bài của bạn' }}</p>
+    <p class="text-sm text-on-surface-variant mt-1">{{ 'Thường mất 15 đến 60 giây. Bạn cứ đóng trang cũng được, chấm xong hệ thống báo qua chuông thông báo.' if s.status == 'grading' else s.error or 'Vui lòng thử lại sau ít phút.' }}</p>
+    <p id="regrade-error" class="hidden mt-3 text-sm text-error"></p>
+    {% if s.status == 'failed' %}<button type="button" id="btn-regrade" class="mt-4 px-5 py-2.5 bg-primary text-white text-sm font-semibold rounded-xl hover:opacity-90 disabled:opacity-40">Chấm lại</button>{% endif %}
+  </div>
+  <div class="{{ box }} p-5"><h2 class="text-sm font-bold text-primary mb-2">Bài viết của bạn</h2>
+    <p class="text-[15px] leading-relaxed whitespace-pre-line">{{ s.essay }}</p></div>
+  {% else %}
+  {% set r = s.result %}
+  <div class="bg-white rounded-2xl border border-secondary/30 p-5 md:p-6 shadow-sm">
+    <div class="flex flex-wrap items-center gap-5">
+      <div class="text-center">
+        <p class="text-xs text-on-surface-variant">{{ 'Band ước tính' if s.exam == 'IELTS' else 'Điểm ước tính' }}</p>
+        <p class="text-5xl font-bold text-primary">{{ s.overall_score|score(max) }}<span class="text-xl text-on-surface-variant font-semibold">/{{ max }}</span></p>
+      </div>
+      <div class="flex-1 min-w-[14rem]">
+        <p class="text-sm text-on-surface whitespace-pre-line">{{ r.overall_comment }}</p>
+        <p class="text-xs text-on-surface-variant mt-2">{{ s.word_count }} từ · nộp lúc {{ s.created_at|vn_time('full') }}</p>
+      </div>
+    </div>
+    <div class="grid sm:grid-cols-2 gap-4 mt-5">
+      {% for c in r.criteria %}
+      <div class="rounded-xl border border-outline-variant/40 p-4">
+        <div class="flex items-baseline justify-between gap-2 mb-1.5">
+          <p class="text-sm font-semibold text-on-surface">{{ c.name }}</p>
+          <p class="text-sm font-bold text-primary tabular-nums">{{ c.score|score(max) }}</p>
+        </div>
+        <div class="h-2 rounded-full bg-surface-low overflow-hidden" role="meter" aria-valuemin="0" aria-valuemax="{{ max }}" aria-valuenow="{{ c.score }}"><div class="h-full rounded-full bg-secondary" style="width:{{ (c.score / max * 100)|js_round }}%"></div></div>
+        <p class="text-sm text-on-surface-variant mt-2">{{ c.comment }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="grid md:grid-cols-2 gap-4">
+    {% for title, items, card, head, icon, color in [
+      ('Điểm mạnh', r.strengths, 'bg-green-50/60 border-green-200', 'text-green-800', 'check_circle', 'text-green-600'),
+      ('Cần cải thiện', r.improvements, 'bg-amber-50/60 border-amber-200', 'text-amber-900', 'tips_and_updates', 'text-amber-600')] %}
+    <div class="rounded-2xl border p-4 {{ card }}">
+      <h2 class="text-sm font-bold mb-2 {{ head }}">{{ title }}</h2>
+      <ul class="space-y-1.5 text-sm">
+        {% for t in items %}<li class="flex gap-2"><span class="material-symbols-outlined text-lg {{ color }} shrink-0" aria-hidden="true">{{ icon }}</span>{{ t }}</li>{% else %}<li class="text-on-surface-variant">Chưa có.</li>{% endfor %}
+      </ul>
+    </div>
+    {% endfor %}
+  </div>
+  {% if r.corrections %}
+  <div class="{{ box }} p-5">
+    <h2 class="text-sm font-bold text-primary mb-3">Sửa lỗi trong bài</h2>
+    <ol class="space-y-3">
+      {% for c in r.corrections %}
+      <li class="text-sm">
+        <p><span class="font-bold text-on-surface-variant mr-1">{{ loop.index }}.</span><span class="line-through text-error">{{ c.original }}</span></p>
+        <p class="mt-0.5 text-green-700 font-semibold">{{ c.corrected }}</p>
+        <p class="mt-0.5 text-on-surface-variant">{{ c.explanation }}</p>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+  {% endif %}
+  {% if r.sample_paragraph %}
+  <div class="{{ box }} p-5">
+    <h2 class="text-sm font-bold text-primary mb-2">Đoạn văn mẫu viết lại</h2>
+    <p class="text-[15px] leading-relaxed whitespace-pre-line text-on-surface">{{ r.sample_paragraph }}</p>
+  </div>
+  {% endif %}
+
+  {# Tính trung thực: trùng lặp đo bằng thuật toán, dấu hiệu AI chỉ để tham khảo #}
+  {% if s.integrity %}
+  {% set it = s.integrity %}
+  {% set levels = {'thap': ('Thấp', 'bg-green-50 text-green-700 border-green-200'), 'vua': ('Vừa', 'bg-amber-50 text-amber-800 border-amber-200'), 'cao': ('Cao', 'bg-red-50 text-error border-red-200')} %}
+  {% set similar = levels.get(it.similarity_level, levels.thap) %}
+  {% set ai = levels.get(it.ai_likelihood, levels.thap) %}
+  <div class="{{ box }} p-5">
+    <h2 class="text-sm font-bold text-primary mb-3 flex items-center gap-1.5">
+      <span class="material-symbols-outlined text-base text-secondary" aria-hidden="true">verified_user</span>Kiểm tra tính trung thực
+    </h2>
+    <div class="grid sm:grid-cols-2 gap-3">
+      <div class="rounded-xl border p-3 {{ similar[1] }}">
+        <p class="text-xs font-bold uppercase tracking-wider">Trùng lặp: {{ similar[0] }}</p>
+        {% if it.matches %}
+        <ul class="mt-2 space-y-1 text-sm text-on-surface">
+          {% for m in it.matches %}
+          <li class="flex items-start gap-2">
+            <span class="font-bold tabular-nums {{ 'text-error' if m.percent >= 40 else 'text-amber-700' }}">{{ m.percent }}%</span>
+            <span>{{ m.label }}</span>
+          </li>
+          {% endfor %}
+        </ul>
+        {% else %}
+        <p class="mt-1 text-sm text-on-surface">Không thấy đoạn trùng với đề bài hay bài viết khác trong hệ thống.</p>
+        {% endif %}
+        {% if it.web.checked %}
+        <p class="mt-2 text-xs text-on-surface-variant">{{ 'Tra cứu web thấy câu trùng:' if it.web.found else 'Đã tra cứu web, không thấy câu trùng nguyên văn.' }}</p>
+        {% else %}
+        <p class="mt-2 text-xs text-on-surface-variant">Chưa tra cứu web: {{ it.web.reason or 'không khả dụng' }}.</p>
+        {% endif %}
+        {% if it.web.found %}
+        <ul class="mt-1 space-y-1 text-xs">
+          {% for f in it.web.found %}<li><span class="italic">"{{ f.quote }}"</span> <span class="text-on-surface-variant">— {{ f.source }}</span></li>{% endfor %}
+        </ul>
+        {% endif %}
+      </div>
+      <div class="rounded-xl border p-3 {{ ai[1] }}">
+        <p class="text-xs font-bold uppercase tracking-wider">Dấu hiệu dùng AI: {{ ai[0] }}</p>
+        {% if it.ai_signals %}<ul class="mt-2 space-y-1 text-sm text-on-surface list-disc pl-4">{% for x in it.ai_signals %}<li>{{ x }}</li>{% endfor %}</ul>{% endif %}
+        {% if it.note %}<p class="mt-2 text-sm text-on-surface">{{ it.note }}</p>{% endif %}
+      </div>
+    </div>
+    <p class="mt-3 text-[11px] text-on-surface-variant">Phần trùng lặp được đo bằng cách so từng cụm 8 từ với đề bài và các bài trong hệ thống. Dấu hiệu dùng AI chỉ để tham khảo, không có công cụ nào kết luận chắc chắn một bài do AI viết.</p>
+  </div>
+  {% endif %}
+
+  <div class="{{ box }} p-5">
+    <h2 class="text-sm font-bold text-primary mb-2">Bài viết của bạn</h2>
+    <p class="text-[15px] leading-relaxed whitespace-pre-line text-on-surface">{% for text, n in s.essay_parts %}{% if n %}<mark class="bg-red-100 text-on-surface rounded px-0.5" title="Lỗi {{ n }}">{{ text }}</mark>{% else %}{{ text }}{% endif %}{% endfor %}</p>
+  </div>
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <p class="text-xs text-on-surface-variant max-w-xl">Điểm và nhận xét do AI (Google Gemini) chấm theo mô tả tiêu chí công khai của kỳ thi, chỉ để tham khảo, không thay thế điểm thi chính thức.</p>
+    <a href="/pages/writing-task.html?id={{ s.prompt_id }}" class="px-4 py-2 border border-secondary text-secondary text-sm font-semibold rounded-xl hover:bg-blue-50">Viết lại đề này</a>
+  </div>
+  {% endif %}
+</section>

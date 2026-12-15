@@ -105,6 +105,33 @@ def exam_tests(text="Đề thử", viewer=True) -> list[dict]:
                 zip(mine, ("IELTS", "TOEFL", "TOEIC", None), ("easy", "medium", "hard", None), (20, 0, 10, None)), 1)]
 
 
+def writing_prompts(text="Đề viết", viewer=True) -> dict:
+    """Hai đề của trung tâm và một đề học viên tự tạo chưa viết bài nào."""
+    rows = [{"id": i, "task_type": "ielts_task2", "title": text, "prompt_text": text * 40, "min_words": 250, "time_minutes": 40, "created_at": NOW,
+             "mine": i == 3, "exam": exam, "task_label": exam + " Writing", "scale_max": scale,
+             **({"my_submissions": n, "my_best": 6.5 if n else None, "my_latest_id": latest} if viewer else {})}
+            for i, exam, scale, n, latest in ((1, "IELTS", 9, 2, 5), (2, "TOEIC", 5, 0, 6), (3, "IELTS", 9, 0, None))]
+    return {"enabled": viewer, "prompts": rows if viewer else rows[:2]}
+
+
+def my_writing(text="Đề viết") -> list[dict]:
+    return [{"id": i, "prompt_id": 4, "word_count": 260, "status": status, "overall_score": 6 if status == "graded" else None, "scale_max": 9,
+             "created_at": NOW - timedelta(days=i), "prompt_title": text, "task_type": "ielts_task2", "mine": True, "task_label": "IELTS Writing Task 2",
+             "exam": "IELTS"} for i, status in enumerate(["graded", "failed", "grading", "graded", "graded", "graded"], 1)]
+
+
+def submission(text="Bài viết", status="graded") -> dict:
+    done = status == "graded"
+    result = {"overall_comment": text, "criteria": [{"name": "Task Response", "score": 6, "comment": text}], "strengths": [text], "improvements": [],
+              "corrections": [{"original": text, "corrected": text, "explanation": text}], "sample_paragraph": text}
+    integrity = {"similarity_level": "vua", "ai_likelihood": "cao", "matches": [{"percent": 45, "label": text}],
+                 "web": {"checked": True, "found": [{"quote": text, "source": text}]}, "ai_signals": [text], "note": text}
+    return {"id": 1, "prompt_id": 2, "prompt_title": text, "task_type": "ielts_task2", "prompt_text": text, "min_words": 250, "essay": f"A {text} B",
+            "word_count": 260, "status": status, "error": text if status == "failed" else None, "overall_score": 6 if done else None,
+            "scale_max": 9 if done else None, "created_at": NOW, "task_label": "IELTS Writing Task 2", "exam": "IELTS",
+            "result": result if done else None, "integrity": integrity if done else None}
+
+
 def variants(text="Mẫu") -> dict[str, list[dict]]:
     """{tên template: [ngữ cảnh...]}. Ngữ cảnh không có `user` thì dựng cho cả khách lẫn học viên."""
     payment = {"course_id": 1, "course_title": text, "amount": 1490000, "txn_ref": "T1", "transaction_no": "1", "message": None}
@@ -113,6 +140,12 @@ def variants(text="Mẫu") -> dict[str, list[dict]]:
     def detail(me=None, staff=False, stars=0, **over):
         return {**views.course_view(course_detail(text, me, **over)), "reviews": reviews(text, staff), "stars_filter": stars}
 
+    task = {"error": None, "submission": None, "history": [], "enabled": True}
+    prompt = {**writing_prompts(text)["prompts"][0], "criteria": [text]}
+
+    def graded(status):
+        found = submission(text, status)
+        return {**task, "user": user, "p": {**found, "title": text, "time_minutes": None, "criteria": None}, "submission": views.submission_view(found)}
     return {
         "home": [{"stats": None, "reviews": []},
                  {"stats": {"courses": 1, "practice_tests": 2},
@@ -135,4 +168,8 @@ def variants(text="Mẫu") -> dict[str, list[dict]]:
         "practice": [{"user": user, **views.tests_view(exam_tests(text), "")}, {"user": None, **views.tests_view(exam_tests(text, False), "TOEIC")},
                      views.tests_view([], "")],
         "placement-test": [{"last": None}, {"user": user, "last": {**results(text)[1][0], "label": text}}],
+        "writing": [{"user": user, **views.writing_view(writing_prompts(text), my_writing(text))}, {"user": None, **views.writing_view(writing_prompts(text, False), [])},
+                    views.writing_view({"enabled": False, "prompts": []}, [])],
+        "writing-task": [{**task, "p": prompt}, {**task, "enabled": False, "p": prompt, "history": my_writing(text)}, {**task, "error": text},
+                         graded("graded"), graded("grading"), graded("failed")],
     }

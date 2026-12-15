@@ -53,7 +53,8 @@ def course_json(course) -> dict:
 
 
 templates.env.globals["asset"] = asset
-templates.env.filters.update(vnd=vnd, price=price, vn_time=vn_time, js_round=js_round, duration=views.duration, course_json=course_json)
+templates.env.filters.update(vnd=vnd, price=price, vn_time=vn_time, js_round=js_round, duration=views.duration, course_json=course_json,
+                             score=views.score_text)
 
 
 async def current_user(request: Request) -> dict | None:

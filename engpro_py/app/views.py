@@ -191,3 +191,42 @@ def tests_view(tests: list, exam: str) -> dict:
     exam = exam if count.get(exam) else "all"
     return {"tests": rows, "exam": exam, "shown": count.get(exam, len(rows)),
             "exams": [("all", len(rows)), *((e, n) for e, n in count.items() if n)]}
+
+
+# ── Luyện viết ───────────────────────────────────────────────
+def score_text(value, scale_max) -> str:
+    """Band IELTS luôn có một chữ số lẻ ("6.0"), thang khác thì bỏ số 0 thừa ("4")."""
+    if value is None:
+        return "–"
+    return f"{float(value):.1f}" if float(scale_max) == 9 else f"{float(value):g}"
+
+
+def writing_view(data: dict, submissions: list) -> dict:
+    prompts = [p for p in data["prompts"] if not p["mine"]]
+    # Bài viết theo đề tự tạo, và cả đề tự tạo chưa viết bài nào để quay lại viết hoặc xóa
+    history = [{**s, "title": s["prompt_title"]} for s in submissions if s["mine"]]
+    history += [{"id": None, "prompt_id": p["id"], "title": p["title"], "task_label": p["task_label"], "created_at": p["created_at"]}
+                for p in data["prompts"] if p["mine"] and not p.get("my_latest_id")]
+    return {"enabled": data["enabled"], "prompts": prompts, "history": sorted(history, key=lambda r: r["created_at"], reverse=True),
+            "exams": ["all", *(e for e in ("IELTS", "TOEFL", "TOEIC") if any(p["exam"] == e for p in prompts))]}
+
+
+def essay_parts(essay: str, corrections: list) -> list[tuple[str, int | None]]:
+    """Cắt bài viết thành từng đoạn [(chữ, số thứ tự lỗi hoặc None)] để tô các chỗ AI sửa; lỗi chồng lên nhau thì giữ lỗi đầu."""
+    ranges: list[tuple[int, int, int]] = []
+    for n, c in enumerate(corrections, 1):
+        start = essay.find(c["original"]) if c["original"] else -1
+        end = start + len(c["original"])
+        if start >= 0 and not any(start < e and end > s for s, e, _ in ranges):
+            ranges.append((start, end, n))
+    parts, at = [], 0
+    for start, end, n in sorted(ranges):
+        parts += [(essay[at:start], None), (essay[start:end], n)]
+        at = end
+    return [p for p in [*parts, (essay[at:], None)] if p[0]]
+
+
+def submission_view(s: dict) -> dict:
+    result = s["result"] or {}
+    return {**s, "scale_max": int(s["scale_max"] or (9 if s["exam"] == "IELTS" else 5)),
+            "essay_parts": essay_parts(s["essay"], result.get("corrections") or [])}

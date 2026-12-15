@@ -1,0 +1,181 @@
+{% extends "layouts/site.html" %}
+{% block title %}Luyện Viết – EngPro{% endblock %}
+{% set badges = {'IELTS': 'text-primary bg-blue-50', 'TOEFL': 'text-white bg-accent', 'TOEIC': 'text-white bg-secondary'} %}
+{% block content %}
+    <section class="bg-primary-container py-12">
+      <div class="max-w-container mx-auto px-4 md:px-16">
+        <p class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-blue-200 mb-2">
+          <span class="material-symbols-outlined text-base" aria-hidden="true">auto_awesome</span>Chấm bằng trợ lý AI
+        </p>
+        <h1 class="text-3xl md:text-4xl font-bold text-white mb-2">Luyện Viết</h1>
+        <p class="text-blue-200 text-sm max-w-2xl">Viết bài theo đề IELTS, TOEFL, TOEIC và nhận điểm theo từng tiêu chí chấm của kỳ thi, kèm nhận xét, câu sửa lỗi và đoạn văn mẫu viết lại. Điểm do AI chấm chỉ để tham khảo.</p>
+      </div>
+    </section>
+
+    <section class="max-w-container mx-auto px-4 md:px-16 py-8 space-y-8">
+      {% if not enabled %}
+      <p id="ai-off" class="bg-amber-50 border border-amber-200 text-amber-900 text-sm rounded-xl px-4 py-3">
+        Trung tâm chưa bật trợ lý AI nên tạm thời chưa chấm được bài viết. Bạn vẫn xem được đề và các bài đã chấm trước đây.
+      </p>
+      {% endif %}
+
+      <div>
+        <div class="flex flex-wrap items-end justify-between gap-3 mb-4">
+          <h2 class="text-lg font-bold text-primary">Đề luyện viết</h2>
+          <div class="flex flex-wrap items-center gap-3">
+            <label for="prompt-search" class="sr-only">Tìm đề</label>
+            <div class="relative">
+              <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-base" aria-hidden="true">search</span>
+              <input id="prompt-search" type="search" placeholder="Tìm theo tên hoặc nội dung đề"
+                class="w-64 max-w-full pl-9 pr-3 py-1.5 text-sm border border-outline-variant rounded-full bg-white focus:outline-none focus:border-secondary" />
+            </div>
+            <div id="exam-tabs" class="flex flex-wrap gap-2" role="tablist" aria-label="Lọc theo kỳ thi">
+              {% for key in exams if exams|length > 2 %}
+              <button type="button" role="tab" aria-selected="{{ 'true' if loop.first else 'false' }}" data-exam="{{ key }}"
+                class="px-4 py-1.5 rounded-full text-sm font-semibold bg-white border border-outline-variant text-on-surface-variant hover:border-secondary aria-selected:bg-primary aria-selected:text-white aria-selected:border-0">
+                {{ 'Tất cả' if key == 'all' else key }}</button>
+              {% endfor %}
+            </div>
+            {% if user and user.role == 'user' %}
+            <button type="button" id="btn-my-prompt" onclick="openMyPrompt()"
+              class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-secondary text-white text-sm font-semibold hover:opacity-90">
+              <span class="material-symbols-outlined text-base" aria-hidden="true">add</span>Viết theo đề của tôi
+            </button>
+            {% endif %}
+          </div>
+        </div>
+        <div id="prompt-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {% for p in prompts %}
+          <div data-exam-card="{{ p.exam }}" data-text="{{ p.title }} {{ p.prompt_text }} {{ p.task_label }}" class="bg-white rounded-2xl border border-outline-variant/50 shadow-sm hover:shadow-md hover:border-secondary transition flex flex-col">
+            <a href="/pages/writing-task.html?id={{ p.id }}" class="p-5 pb-3 flex flex-col flex-1">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="text-xs font-bold px-2 py-0.5 rounded {{ badges.get(p.exam, 'bg-gray-100') }}">{{ p.exam }}</span>
+                <span class="text-xs text-on-surface-variant">{{ p.task_label }}</span>
+              </div>
+              <h3 class="font-bold text-primary">{{ p.title }}</h3>
+              <p class="text-sm text-on-surface-variant mt-1 mb-3 whitespace-pre-line">{{ p.prompt_text[:177] ~ '...' if p.prompt_text|length > 180 else p.prompt_text }}</p>
+              <p class="mt-auto flex flex-wrap gap-x-3 gap-y-1 text-xs text-on-surface-variant">
+                <span>Tối thiểu {{ p.min_words }} từ</span>
+                {% if p.time_minutes %}<span>Gợi ý {{ p.time_minutes }} phút</span>{% endif %}
+                <span>Thang {{ p.scale_max }}</span>
+              </p>
+            </a>
+            {% if p.get('my_latest_id') %}
+            <div class="mx-5 mb-5 flex flex-wrap items-center justify-between gap-2 text-xs bg-surface-low rounded-lg px-3 py-2">
+              <span>{% if p.my_submissions %}Đã viết {{ p.my_submissions }} lần · cao nhất <strong>{{ p.my_best|score(p.scale_max) }}/{{ p.scale_max }}</strong>{% else %}Đã nộp, đang chờ chấm{% endif %}</span>
+              <a href="/pages/writing-task.html?submission={{ p.my_latest_id }}" class="font-semibold text-secondary hover:underline">Xem bài cũ</a>
+            </div>
+            {% else %}
+            <div class="pb-2"></div>
+            {% endif %}
+          </div>
+          {% endfor %}
+          <p id="no-prompt" class="{{ 'hidden ' if prompts else '' }}col-span-full text-center py-12 text-sm text-on-surface-variant">{{ 'Không tìm thấy đề nào khớp với từ khóa. Thử từ khác hoặc bỏ bớt bộ lọc.' if prompts else 'Chưa có đề luyện viết nào. Vui lòng quay lại sau.' }}</p>
+        </div>
+      </div>
+
+      <div id="history-box"{% if not history %} class="hidden"{% endif %}>
+        <h2 class="text-lg font-bold text-primary">Bài viết của tôi</h2>
+        <p class="text-xs text-on-surface-variant mt-0.5 mb-4">Các đề bạn tự tạo và bài đã viết theo những đề đó. Bài viết theo đề của trung tâm xem ngay trên thẻ đề ở trên.</p>
+        <div class="bg-white rounded-2xl border border-outline-variant/40 overflow-x-auto">
+          <table class="w-full text-sm min-w-[560px]">
+            <thead class="bg-surface-low text-xs text-on-surface-variant uppercase tracking-wide">
+              <tr>
+                <th class="px-5 py-2.5 text-left font-semibold">Đề</th>
+                <th class="px-4 py-2.5 text-right font-semibold">Số từ</th>
+                <th class="px-4 py-2.5 text-right font-semibold">Điểm</th>
+                <th class="px-4 py-2.5 text-left font-semibold">Ngày nộp</th>
+                <th class="px-4 py-2.5"></th>
+              </tr>
+            </thead>
+            <tbody id="history" class="divide-y divide-outline-variant/20">
+              {% for r in history %}
+              <tr{% if loop.index > 5 %} class="hidden"{% endif %}>
+                <td class="px-5 py-3"><p class="font-semibold text-on-surface">{{ r.title }}</p><p class="text-xs text-on-surface-variant">{{ r.task_label }}</p></td>
+                {% if r.id is none %}{# đề tự tạo nhưng chưa viết bài nào #}
+                <td class="px-4 py-3 text-right text-on-surface-variant">–</td>
+                <td class="px-4 py-3 text-right text-xs text-on-surface-variant">Chưa viết</td>
+                {% else %}
+                <td class="px-4 py-3 text-right tabular-nums">{{ r.word_count }}</td>
+                <td class="px-4 py-3 text-right tabular-nums font-semibold">{% if r.status == 'graded' %}{{ r.overall_score|score(r.scale_max) }}/{{ r.scale_max|int }}{% elif r.status == 'failed' %}<span class="text-xs text-error">Chưa chấm được</span>{% else %}<span class="text-xs text-on-surface-variant">Đang chấm</span>{% endif %}</td>
+                {% endif %}
+                <td class="px-4 py-3 text-on-surface-variant whitespace-nowrap">{{ r.created_at|vn_time('short_date') }}</td>
+                <td class="px-4 py-3 text-right whitespace-nowrap">
+                  {% if r.id is none %}
+                  <a href="/pages/writing-task.html?id={{ r.prompt_id }}" class="text-secondary text-xs font-semibold hover:underline">Viết ngay</a>
+                  <button type="button" data-delete-prompt="{{ r.prompt_id }}" class="ml-3 text-error text-xs font-semibold hover:underline">Xóa</button>
+                  {% else %}
+                  <a href="/pages/writing-task.html?submission={{ r.id }}" class="text-secondary text-xs font-semibold hover:underline">Xem</a>
+                  <a href="/pages/writing-task.html?id={{ r.prompt_id }}" class="ml-3 text-on-surface-variant text-xs font-semibold hover:underline">Viết lại</a>
+                  {% endif %}
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        <div class="text-center mt-3">
+          <button type="button" id="history-more" onclick="toggleHistory()"
+            class="hidden px-4 py-2 text-sm font-semibold text-secondary border border-secondary rounded-full hover:bg-blue-50"></button>
+        </div>
+      </div>
+    </section>
+{% endblock %}
+{% block footer %}{% with footer_margin='' %}{% include "partials/footer.html" %}{% endwith %}
+
+{# Học viên tự nhập đề của mình #}
+<div id="modal-my-prompt" class="hidden fixed inset-0 z-[60] bg-black/50 flex items-end sm:items-center justify-center p-0 sm:p-4">
+  <div class="bg-white w-full sm:max-w-xl sm:rounded-2xl rounded-t-2xl shadow-2xl max-h-[92vh] overflow-y-auto"
+    role="dialog" aria-modal="true" aria-labelledby="mp-title">
+    <div class="flex items-start justify-between gap-3 px-5 py-4 border-b border-outline-variant/30">
+      <div>
+        <h3 id="mp-title" class="font-bold text-primary">Viết theo đề của tôi</h3>
+        <p class="text-xs text-on-surface-variant mt-0.5">Dán đề từ sách hoặc đề thi thử, chọn đúng dạng bài để AI chấm theo tiêu chí của dạng đó.</p>
+      </div>
+      <button type="button" onclick="closeMyPrompt()" class="p-1.5 hover:bg-surface-low rounded-lg" aria-label="Đóng">
+        <span class="material-symbols-outlined text-on-surface-variant">close</span>
+      </button>
+    </div>
+    <div class="px-5 py-4 space-y-4">
+      <div>
+        <label for="mp-task" class="block text-xs font-semibold text-on-surface uppercase tracking-wider mb-1.5">Dạng bài</label>
+        <select id="mp-task" class="w-full px-3 py-2.5 text-sm border border-outline-variant rounded-xl bg-white focus:outline-none focus:border-secondary">
+          <option value="ielts_task2">IELTS Writing Task 2</option>
+          <option value="ielts_task1">IELTS Academic Writing Task 1</option>
+          <option value="toefl_discussion">TOEFL Academic Discussion</option>
+          <option value="toeic_opinion">TOEIC Opinion Essay</option>
+        </select>
+      </div>
+      <div>
+        <label for="mp-title-input" class="block text-xs font-semibold text-on-surface uppercase tracking-wider mb-1.5">Tên đề để bạn dễ nhớ</label>
+        <input id="mp-title-input" type="text" maxlength="200" placeholder="VD: Đề Cam 18 Test 2"
+          class="w-full px-4 py-2.5 text-sm border border-outline-variant rounded-xl focus:outline-none focus:border-secondary" />
+      </div>
+      <div>
+        <label for="mp-text" class="block text-xs font-semibold text-on-surface uppercase tracking-wider mb-1.5">Nội dung đề</label>
+        <textarea id="mp-text" rows="6" maxlength="5000" placeholder="Dán nguyên đề bài vào đây, tối thiểu 20 ký tự."
+          class="w-full px-4 py-2.5 text-sm leading-relaxed border border-outline-variant rounded-xl focus:outline-none focus:border-secondary resize-y"></textarea>
+        <p class="text-xs text-on-surface-variant mt-1">Với đề Task 1 có biểu đồ, hãy mô tả số liệu bằng chữ vì AI chấm dựa trên phần đề này.</p>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <div>
+          <label for="mp-words" class="block text-xs font-semibold text-on-surface uppercase tracking-wider mb-1.5">Số từ tối thiểu</label>
+          <input id="mp-words" type="number" min="20" max="1000"
+            class="w-full px-4 py-2.5 text-sm border border-outline-variant rounded-xl focus:outline-none focus:border-secondary" />
+        </div>
+        <div>
+          <label for="mp-minutes" class="block text-xs font-semibold text-on-surface uppercase tracking-wider mb-1.5">Thời gian gợi ý (phút)</label>
+          <input id="mp-minutes" type="number" min="0" max="180"
+            class="w-full px-4 py-2.5 text-sm border border-outline-variant rounded-xl focus:outline-none focus:border-secondary" />
+        </div>
+      </div>
+      <p id="mp-error" class="hidden text-sm text-error bg-red-50 rounded-xl px-3 py-2"></p>
+    </div>
+    <div class="flex gap-3 px-5 py-4 border-t border-outline-variant/30">
+      <button type="button" onclick="closeMyPrompt()" class="flex-1 border border-outline-variant text-on-surface-variant font-semibold py-2.5 rounded-xl hover:bg-surface-low text-sm">Hủy</button>
+      <button type="button" id="mp-save" onclick="saveMyPrompt()" class="flex-1 bg-secondary text-white font-semibold py-2.5 rounded-xl hover:opacity-90 text-sm disabled:opacity-50">Tạo đề và viết ngay</button>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block page_scripts %}<script src="{{ asset('/static/js/pages/writing.js') }}"></script>{% endblock %}

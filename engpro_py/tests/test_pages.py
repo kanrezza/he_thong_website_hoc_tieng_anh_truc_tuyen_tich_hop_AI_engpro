@@ -167,3 +167,22 @@ def test_test_lists_filter_and_guest_links(client, monkeypatch):
     assert "Hiển thị 4 / 4 bộ đề" in html and "Đã dùng hết lượt" in html and "Làm tiếp" in html
     assert "flex-col hidden" not in html
     assert "Hiển thị 1 / 4 bộ đề" in client.get("/pages/practice.html?exam=TOEIC").text
+
+
+def test_writing_task_route(client, monkeypatch):
+    async def prompt_data(user, id):
+        return {"prompt": {**page_samples.writing_prompts()["prompts"][0], "criteria": ["Task Response"]}, "history": [], "enabled": True} if id == "1" else None
+
+    async def submission_view(id, user_id):
+        return page_samples.submission(status="grading") if id == "1" else None
+    monkeypatch.setattr(pages, "prompt_data", prompt_data)
+    monkeypatch.setattr(pages, "writing_submission_view", submission_view)
+    assert 'id="essay"' in client.get("/pages/writing-task.html?id=1").text
+    assert client.get("/pages/writing-task.html?id=2").status_code == 404
+    assert client.get("/pages/writing-task.html?submission=1", follow_redirects=False).status_code == 302
+    client.user = {**STUDENT, "role": "gv"}
+    assert client.get("/pages/writing-task.html?submission=1").status_code == 403
+    client.user = STUDENT
+    html = client.get("/pages/writing-task.html?submission=1").text
+    assert 'data-status="grading"' in html and 'id="essay"' not in html
+    assert client.get("/pages/writing-task.html?submission=2").status_code == 404

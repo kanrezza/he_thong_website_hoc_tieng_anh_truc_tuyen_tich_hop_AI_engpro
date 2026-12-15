@@ -8,7 +8,7 @@ from urllib.parse import quote
 from fastapi import APIRouter, Request
 from fastapi.responses import RedirectResponse
 
-from .. import views, vnpay
+from .. import ai, views, vnpay
 from ..templating import current_user, render
 from .account import profile_data
 from .admin import admin_tests_data
@@ -16,7 +16,7 @@ from .learning import enrollments_data
 from .payments import find_payment
 from .public import course_data, courses_data, home_data, parse_stars, reviews_data
 from .results import learning_data, placement_data, results_data
-
+from .writing import is_id, my_writing_data, prompt_data, prompts_data, writing_submission_view
 
 router = APIRouter(include_in_schema=False)
 GET = ["GET", "HEAD"]
@@ -144,3 +144,33 @@ async def placement_test(request: Request):
     user = await current_user(request)
     done = await placement_data(user["id"]) if user and user["role"] == "user" else []
     return await render(request, "pages/placement-test.html", user=user, last=done[0] if done else None)
+
+
+# ── Luyện viết ───────────────────────────────────────────────
+@router.api_route("/pages/writing.html", methods=GET)
+async def writing(request: Request):
+    user = await current_user(request)
+    mine = await my_writing_data(user["id"]) if user and user["role"] == "user" else []
+    return await render(request, "pages/writing.html", user=user, active="writing", **views.writing_view(await prompts_data(user), mine))
+
+
+@router.api_route("/pages/writing-task.html", methods=GET)
+async def writing_task(request: Request, id: str = "", submission: str = ""):
+    """Viết bài theo một đề (?id=) hoặc xem điểm một bài đã nộp (?submission=)."""
+    user = await current_user(request)
+    ctx = {"user": user, "active": "writing", "error": None, "submission": None, "history": [], "enabled": ai.is_configured()}
+    if submission:
+        if not user:
+            return _to_login(request)
+        if user["role"] != "user":
+            return await render(request, "pages/writing-task.html", status_code=403,
+                                **{**ctx, "error": "Đăng nhập bằng tài khoản học viên để xem bài viết."})
+        found = await writing_submission_view(submission, user["id"]) if is_id(submission) else None
+        if not found:
+            return await render(request, "pages/writing-task.html", status_code=404, **{**ctx, "error": "Không tìm thấy bài viết"})
+        prompt = {**found, "title": found["prompt_title"], "time_minutes": None, "criteria": None}
+        return await render(request, "pages/writing-task.html", **{**ctx, "p": prompt, "submission": views.submission_view(found)})
+    data = await prompt_data(user, id)
+    if not data:
+        return await render(request, "pages/writing-task.html", status_code=404, **{**ctx, "error": "Không tìm thấy đề"})
+    return await render(request, "pages/writing-task.html", **{**ctx, "p": data["prompt"], "history": data["history"]})

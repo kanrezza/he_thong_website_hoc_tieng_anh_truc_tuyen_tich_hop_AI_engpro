@@ -77,3 +77,21 @@ def test_tests_view_states():
     assert [t["exhausted"] for t in view["tests"]] == [False, False, False, True]
     assert doing["duration_text"] == "Không giới hạn giờ"
     assert views.tests_view(page_samples.exam_tests(viewer=False), "LA")["shown"] == 4
+
+
+def test_score_text():
+    assert [views.score_text(*a) for a in ((6, 9), (6.5, 9), (4, 5), (3.5, 5), (None, 9))] == ["6.0", "6.5", "4", "3.5", "–"]
+
+
+def test_writing_history_mixes_unwritten_prompts():
+    view = views.writing_view(page_samples.writing_prompts(), page_samples.my_writing())
+    assert [p["id"] for p in view["prompts"]] == [1, 2] and view["exams"] == ["all", "IELTS", "TOEIC"]
+    assert [r["id"] for r in view["history"]] == [None, 1, 2, 3, 4, 5, 6]
+
+
+def test_essay_parts_marks_corrections_without_overlap():
+    essay = "I goes to school and he go home"
+    fixes = [{"original": x} for x in ("he go", "I goes to", "goes", "không có", "")]
+    assert views.essay_parts(essay, fixes) == [("I goes to", 2), (" school and ", None), ("he go", 1), (" home", None)]
+    assert "".join(text for text, _ in views.essay_parts(essay, fixes)) == essay
+    assert views.essay_parts("", fixes) == []
