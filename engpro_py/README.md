@@ -14,7 +14,7 @@ Giai đoạn 5 (giao diện Jinja2) đang làm, chuyển từng nhóm trang; tra
 |---|---|---|
 | 1 | home, help, contact, login, register, forgot-password, payment-result | ✅ |
 | 2 | courses, course-detail, my-learning, purchases, profile, results | ✅ |
-| 3 | course-learn, test-take, placement-test, mock-test, practice, writing, writing-task | |
+| 3 | course-learn, test-take, placement-test, mock-test, practice, writing, writing-task | ✅ |
 | 4 | dashboard-gv, dashboard-admin | |
 
 ## Chạy
@@ -45,7 +45,7 @@ Kiểm thử AI dùng `AI_PROVIDER=mock` (`run-suite.sh` tự đặt), không g�
 
 - `app/templates/layouts/`: `base.html` (phần `<head>`), `site.html` (có thanh điều hướng, chân trang), `auth.html` (đăng nhập, đăng ký). Trang nằm ở `templates/pages/`, đăng ký trong `app/routers/pages.py`, URL giữ dạng `/pages/x.html`.
 - `render()` trong `app/templating.py` tự truyền `user`. Template tự escape; không dùng `|safe` với dữ liệu người dùng. Gõ sai tên biến sẽ báo lỗi ngay.
-- Nội dung chỉ đọc dựng ở máy chủ: route lấy dữ liệu bằng các hàm `*_data()` dùng chung với API, `app/views.py` đổi sang dạng hiển thị. JavaScript chỉ lo phần tương tác; sau khi lưu thì gọi `refreshParts([id...])` (`static/js/site.js`) để nạp lại đúng khối vừa đổi.
+- Nội dung chỉ đọc dựng ở máy chủ: route lấy dữ liệu bằng các hàm `*_data()` dùng chung với API, `app/views.py` đổi sang dạng hiển thị. JavaScript chỉ lo phần tương tác, cần dữ liệu thì đọc từ thẻ `<script type="application/json">` do template nhúng bằng `|tojson` (cùng định dạng với API); sau khi lưu thì gọi `refreshParts([id...])` (`static/js/refresh-parts.js`) để nạp lại đúng khối vừa đổi.
 - Trang mới cần dữ liệu mẫu trong `tools/page_samples.py`; pytest và `static-audit.js` dùng mẫu này để rà mọi trạng thái.
 - File tĩnh luôn gọi qua `{{ asset('/static/...') }}` để có mã phiên bản theo nội dung. JS riêng của trang nằm ở `app/static/js/pages/`.
 - Thêm hoặc đổi lớp Tailwind thì build lại CSS (không cần Node):

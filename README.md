@@ -365,8 +365,8 @@ Runner tự khởi tạo lại schema, chạy máy chủ Python thử ở cổng
 
 | Bộ kiểm thử | Phạm vi | Số ca |
 |---|---|---:|
-| `engpro_py/tests` (pytest) | Đổi model dự phòng, thử lại, xoay vòng khóa, hàng đợi AI; ép kiểu kiểu JS, chữ ký VNPay, đọc file câu hỏi, phiên, CSDL; trang Jinja2 ở mọi trạng thái | 86 |
-| `static-audit.js` | Rà tĩnh 23 trang, 26 tệp JS, 203 route | — |
+| `engpro_py/tests` (pytest) | Đổi model dự phòng, thử lại, xoay vòng khóa, hàng đợi AI; ép kiểu kiểu JS, chữ ký VNPay, đọc file câu hỏi, phiên, CSDL; trang Jinja2 ở mọi trạng thái | 109 |
+| `static-audit.js` | Rà tĩnh 23 trang, 34 tệp JS, 210 route | — |
 | `e2e-core.js` | Luồng chính: tài khoản, soạn khóa, duyệt, đăng ký, học, làm bài, kết quả, phân quyền | 58 |
 | `e2e-security.js` | Dò mật khẩu, 2FA, phiên, phân quyền, SQL injection, tệp độc hại, chữ ký VNPay | 31 |
 | `e2e-regression.js` | Hồi quy: hạn mức chấm Writing, băm bcrypt khi đổi mật khẩu | 8 |
@@ -376,7 +376,7 @@ Runner tự khởi tạo lại schema, chạy máy chủ Python thử ở cổng
 | `e2e-contact.js` | Form liên hệ và phản hồi | 15 |
 | `e2e-ai-off.js` | Hành vi khi chưa bật AI | 6 |
 | `e2e-ai.js` | Toàn bộ tính năng AI với dữ liệu mẫu | 103 |
-| **Tổng** | | **350** |
+| **Tổng** | | **373** |
 
 ### Quay lại bản Node
 
@@ -389,7 +389,7 @@ git worktree add ../engpro-node node-backend
 cd ../engpro-node && cp ../engpro/.env . && npm ci && npm run dev   # thay ../engpro bằng tên thư mục dự án
 ```
 
-Trên nhánh chính, `npm run start:node` chỉ còn dùng để đối chiếu API: các trang đã chuyển sang Jinja2 (trang chủ, đăng nhập, khóa học, hồ sơ...) không còn tệp HTML để bản Node phục vụ.
+Trên nhánh chính, `npm run start:node` chỉ còn dùng để đối chiếu API: các trang đã chuyển sang Jinja2 (tất cả trừ hai bảng điều khiển) không còn tệp HTML để bản Node phục vụ.
 
 ---
 
@@ -404,7 +404,7 @@ engpro/
 │   ├── tests/           # pytest
 │   └── tools/           # bảng route, xuất prompt AI từ bản Node
 ├── server.js, db.js, ai.js, mailer.js, vnpay.js   # Bản Node cũ, giữ để đối chiếu (SERVER=node)
-├── pages/               # Các trang HTML chưa chuyển sang Jinja2
+├── pages/               # Hai bảng điều khiển chưa chuyển sang Jinja2
 ├── js/                  # JavaScript dùng chung, gồm i18n.js và từ điển i18n-en.js
 ├── data/                # Ngân hàng câu hỏi test xếp loại
 ├── db/

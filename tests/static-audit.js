@@ -73,9 +73,9 @@ for (const f of pages) {
     if (!fs.existsSync(path.join(ROOT, target))) problems.push(`${f}: file không tồn tại: ${m[1]}`);
   }
   // getElementById tới id không có: tìm id trong HTML, trong chuỗi mẫu của JS và id do JS gán
-  const ids = new Set([...html.matchAll(/\bid=["'`]([^"'`$]+)["'`]/g)].map(m => m[1]));
+  const ids = new Set([...(html + allCode).matchAll(/\bid=["'`]([^"'`$]+)["'`]/g)].map(m => m[1]));
   for (const m of allCode.matchAll(/\.id\s*=\s*['"`]([^'"`]+)['"`]/g)) ids.add(m[1]);
-  const idPrefixes = [...html.matchAll(/\bid=["'`]([^"'`$]*)\$\{/g)].map(m => m[1]);
+  const idPrefixes = [...(html + allCode).matchAll(/\bid=["'`]([^"'`$]*)\$\{/g)].map(m => m[1]);
   for (const m of allCode.matchAll(/getElementById\(\s*['"]([^'"]+)['"]\s*\)/g)) {
     if (!ids.has(m[1]) && !idPrefixes.some(p => p && m[1].startsWith(p))) problems.push(`${f}: getElementById('${m[1]}') không có phần tử nào mang id này`);
   }
