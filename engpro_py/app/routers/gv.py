@@ -639,18 +639,26 @@ async def list_results(request: Request):
 
 
 # ── Thống kê ─────────────────────────────────────────────────
-@router.get("/api/gv/stats")
-async def gv_stats(request: Request):
-    user = security.role_required(request, "gv")
+async def gv_stats_data(user_id: int) -> dict:
+    """Số học viên, số khóa và tiến độ trung bình từng khóa của một giảng viên."""
     total = await db.query_one(
         """SELECT COUNT(DISTINCT e.user_id) AS total_students, (SELECT COUNT(*) FROM courses WHERE teacher_id = ?) AS total_courses
            FROM enrollments e JOIN courses c ON c.id = e.course_id
-           WHERE c.teacher_id = ? AND e.status IN ('active','completed')""", [user["id"], user["id"]])
+           WHERE c.teacher_id = ? AND e.status IN ('active','completed')""", [user_id, user_id])
     per_course = await db.query(
         """SELECT c.id, c.title, c.status, COUNT(DISTINCT e.user_id) AS student_count, ROUND(AVG(e.progress_percent),1) AS avg_progress
            FROM courses c LEFT JOIN enrollments e ON e.course_id = c.id AND e.status IN ('active','completed')
-           WHERE c.teacher_id = ? GROUP BY c.id, c.title, c.status ORDER BY student_count DESC, c.created_at DESC""", [user["id"]])
-    return ok({"total_students": total["total_students"] or 0, "total_courses": total["total_courses"] or 0, "per_course": per_course})
+           WHERE c.teacher_id = ? GROUP BY c.id, c.title, c.status ORDER BY student_count DESC, c.created_at DESC""", [user_id])
+    return {"total_students": total["total_students"] or 0, "total_courses": total["total_courses"] or 0, "per_course": per_course}
+
+
+async def gv_lecture_count(user_id: int) -> int:
+    return (await db.query_one("SELECT COUNT(*) AS n FROM lectures l JOIN courses c ON c.id=l.course_id WHERE c.teacher_id=?", [user_id]))["n"]
+
+
+@router.get("/api/gv/stats")
+async def gv_stats(request: Request):
+    return ok(await gv_stats_data(security.role_required(request, "gv")["id"]))
 
 
 @router.get("/api/gv/courses/{id}/student-progress")
