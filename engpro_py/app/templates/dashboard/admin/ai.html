@@ -1,0 +1,22 @@
+{# TRỢ LÝ AI #}
+<div id="section-ai" data-title="Trợ lý AI" class="section">
+  <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
+    <div>
+      <h2 class="font-bold text-primary">Trợ lý AI</h2>
+      <p class="text-xs text-on-surface-variant mt-0.5">Số lượt học viên và giảng viên đã dùng AI trong 30 ngày qua. Mỗi người có giới hạn lượt theo ngày, quản trị viên thì không.</p>
+    </div>
+    <div class="flex flex-col items-end gap-1">
+      <span id="ai-state" class="px-3 py-1 rounded-full text-xs font-semibold bg-surface-low text-on-surface-variant">Đang tải...</span>
+      <span id="ai-total" class="text-xs text-on-surface-variant"></span>
+    </div>
+  </div>
+  <p id="ai-off-hint" class="hidden mb-4 text-sm bg-amber-50 border border-amber-200 text-amber-900 rounded-xl px-4 py-3">
+    Chưa bật AI. Lấy khóa tại aistudio.google.com/apikey, thêm <code class="font-mono">GEMINI_API_KEY=...</code> vào file .env rồi chạy lại máy chủ.
+  </p>
+  <div id="ai-feature-grid" class="grid sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-5 gap-4 mb-4"></div>
+  <div id="ai-errors" class="hidden bg-white rounded-2xl border border-outline-variant/40 p-4 mb-8">
+    <h3 class="text-sm font-bold text-primary mb-2">Lỗi gần đây</h3>
+    <ul id="ai-errors-list" class="divide-y divide-outline-variant/20 text-sm"></ul>
+  </div>
+
+</div>

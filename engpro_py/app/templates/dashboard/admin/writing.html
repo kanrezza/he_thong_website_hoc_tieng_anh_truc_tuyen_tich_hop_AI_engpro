@@ -1,0 +1,52 @@
+{# ĐỀ WRITING #}
+<div id="section-writing" data-title="Quản lý đề Writing" class="section">
+  <div class="mb-4">
+    <h2 class="font-bold text-primary">Bài viết cần xem lại</h2>
+    <p class="text-xs text-on-surface-variant mt-0.5">Bài viết trùng với bài khác hoặc có dấu hiệu dùng AI từ mức vừa trở lên. Chỉ để tham khảo, không phải kết luận.</p>
+  </div>
+  <div class="bg-white rounded-2xl border border-outline-variant/40 overflow-x-auto">
+    <table class="w-full text-sm min-w-[760px]">
+      <thead class="bg-surface-low text-on-surface-variant text-xs uppercase tracking-wider whitespace-nowrap">
+        <tr>
+          <th class="px-5 py-3 text-left font-semibold">Học viên</th>
+          <th class="px-4 py-3 text-left font-semibold">Đề</th>
+          <th class="px-4 py-3 text-left font-semibold">Trùng lặp</th>
+          <th class="px-4 py-3 text-left font-semibold">Dấu hiệu AI</th>
+          <th class="px-4 py-3 text-left font-semibold">Ngày nộp</th>
+          <th class="px-4 py-3 text-left font-semibold"></th>
+        </tr>
+      </thead>
+      <tbody id="wf-tbody" class="divide-y divide-outline-variant/20">
+        <tr><td colspan="6" class="px-5 py-8 text-center text-sm text-on-surface-variant">Đang tải...</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="flex flex-wrap items-center justify-between gap-3 mb-4 mt-8">
+    <div>
+      <h2 class="font-bold text-primary">Danh sách đề Writing</h2>
+      <p id="wp-count" class="text-xs text-on-surface-variant mt-0.5">0 đề</p>
+    </div>
+    <button onclick="openWritingPromptModal()"
+      class="flex items-center gap-2 bg-secondary text-white text-sm font-semibold px-4 py-2 rounded-xl hover:opacity-90">
+      <span class="material-symbols-outlined text-base">add</span> Thêm đề Writing
+    </button>
+  </div>
+  <div class="bg-white rounded-2xl border border-outline-variant/40 overflow-x-auto">
+    <table class="w-full text-sm min-w-[820px]">
+      <thead class="bg-surface-low text-on-surface-variant text-xs uppercase tracking-wider whitespace-nowrap">
+        <tr>
+          <th class="px-5 py-3 text-left font-semibold">Tên đề</th>
+          <th class="px-4 py-3 text-left font-semibold">Dạng bài</th>
+          <th class="px-4 py-3 text-left font-semibold">Yêu cầu</th>
+          <th class="px-4 py-3 text-left font-semibold">Bài đã chấm</th>
+          <th class="px-4 py-3 text-left font-semibold">Trạng thái</th>
+          <th class="px-4 py-3 text-left font-semibold">Thao tác</th>
+        </tr>
+      </thead>
+      <tbody id="wp-tbody" class="divide-y divide-outline-variant/20">
+        <tr><td colspan="6" class="px-5 py-10 text-center text-sm text-on-surface-variant">Đang tải...</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>

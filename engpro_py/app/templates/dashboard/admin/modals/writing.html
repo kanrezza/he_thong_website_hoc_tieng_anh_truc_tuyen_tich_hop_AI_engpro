@@ -1,0 +1,77 @@
+{# Modal: Xem bài viết cần xem lại #}
+<div id="modal-writing-flag" class="hidden fixed inset-0 bg-black/40 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+  <div class="bg-white rounded-2xl shadow-2xl w-full max-w-3xl max-h-full overflow-y-auto p-6" role="dialog" aria-modal="true" aria-labelledby="wf-title">
+    <div class="flex items-start justify-between gap-3 mb-4">
+      <div>
+        <h3 class="font-bold text-primary" id="wf-title">Bài viết</h3>
+        <p class="text-xs text-on-surface-variant" id="wf-sub"></p>
+      </div>
+      <button onclick="closeModal('modal-writing-flag')" class="p-1.5 hover:bg-surface-low rounded-lg" aria-label="Đóng">
+        <span class="material-symbols-outlined text-on-surface-variant">close</span>
+      </button>
+    </div>
+    <div id="wf-body" class="space-y-4 text-sm"></div>
+  </div>
+</div>
+
+{# Modal: Thêm/Sửa đề Writing #}
+<div id="modal-writing-prompt" class="hidden fixed inset-0 bg-black/40 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+  <div class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-full overflow-y-auto p-6" role="dialog" aria-modal="true" aria-labelledby="wp-modal-title">
+    <div class="flex items-center justify-between mb-5">
+      <h3 class="font-bold text-primary" id="wp-modal-title">Thêm đề Writing</h3>
+      <button onclick="closeModal('modal-writing-prompt')" class="p-1.5 hover:bg-surface-low rounded-lg" aria-label="Đóng">
+        <span class="material-symbols-outlined text-on-surface-variant">close</span>
+      </button>
+    </div>
+    <input type="hidden" id="wp-id" value="" />
+    <div class="space-y-4">
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div>
+          <label for="wp-task" class="block text-xs font-semibold text-on-surface uppercase tracking-wider mb-1.5">Dạng bài <span class="text-error">*</span></label>
+          <select id="wp-task" class="w-full px-3 py-2.5 text-sm border border-outline-variant rounded-xl focus:outline-none focus:border-secondary bg-white">
+            <option value="ielts_task2">IELTS Writing Task 2</option>
+            <option value="ielts_task1">IELTS Academic Writing Task 1</option>
+            <option value="toefl_discussion">TOEFL Academic Discussion</option>
+            <option value="toeic_opinion">TOEIC Opinion Essay</option>
+          </select>
+        </div>
+        <div>
+          <label for="wp-status" class="block text-xs font-semibold text-on-surface uppercase tracking-wider mb-1.5">Trạng thái</label>
+          <select id="wp-status" class="w-full px-3 py-2.5 text-sm border border-outline-variant rounded-xl focus:outline-none focus:border-secondary bg-white">
+            <option value="active">Công khai</option>
+            <option value="draft">Nháp</option>
+          </select>
+        </div>
+      </div>
+      <div>
+        <label for="wp-title" class="block text-xs font-semibold text-on-surface uppercase tracking-wider mb-1.5">Tên đề <span class="text-error">*</span></label>
+        <input id="wp-title" type="text" maxlength="200" placeholder="VD: Working from home"
+          class="w-full px-4 py-2.5 text-sm border border-outline-variant rounded-xl focus:outline-none focus:border-secondary" />
+      </div>
+      <div>
+        <label for="wp-text" class="block text-xs font-semibold text-on-surface uppercase tracking-wider mb-1.5">Nội dung đề (tiếng Anh) <span class="text-error">*</span></label>
+        <textarea id="wp-text" rows="7" maxlength="5000"
+          placeholder="VD: Some people believe that working from home is more productive than working in an office. To what extent do you agree or disagree?"
+          class="w-full px-4 py-2.5 text-sm leading-relaxed border border-outline-variant rounded-xl focus:outline-none focus:border-secondary resize-y"></textarea>
+        <p class="text-xs text-on-surface-variant mt-1">Với Task 1, mô tả rõ số liệu của biểu đồ bằng chữ vì AI chấm dựa trên nội dung đề này.</p>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <div>
+          <label for="wp-min-words" class="block text-xs font-semibold text-on-surface uppercase tracking-wider mb-1.5">Số từ tối thiểu</label>
+          <input id="wp-min-words" type="number" min="20" max="1000"
+            class="w-full px-4 py-2.5 text-sm border border-outline-variant rounded-xl focus:outline-none focus:border-secondary" />
+        </div>
+        <div>
+          <label for="wp-minutes" class="block text-xs font-semibold text-on-surface uppercase tracking-wider mb-1.5">Thời gian gợi ý (phút)</label>
+          <input id="wp-minutes" type="number" min="0" max="180"
+            class="w-full px-4 py-2.5 text-sm border border-outline-variant rounded-xl focus:outline-none focus:border-secondary" />
+        </div>
+      </div>
+      <p id="wp-error" class="hidden text-sm text-error bg-red-50 rounded-xl px-3 py-2"></p>
+    </div>
+    <div class="flex gap-3 mt-6">
+      <button onclick="closeModal('modal-writing-prompt')" class="flex-1 border border-outline-variant text-on-surface-variant font-semibold py-2.5 rounded-xl hover:bg-surface-low text-sm">Hủy</button>
+      <button id="wp-save" onclick="saveWritingPrompt()" class="flex-1 bg-secondary text-white font-semibold py-2.5 rounded-xl hover:opacity-90 text-sm disabled:opacity-50">Lưu đề</button>
+    </div>
+  </div>
+</div>

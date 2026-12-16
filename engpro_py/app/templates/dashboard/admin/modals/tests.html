@@ -1,0 +1,123 @@
+{# Modal: Tạo/Sửa admin test #}
+<div id="modal-admin-test" class="hidden fixed inset-0 bg-black/40 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+  <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg p-6">
+    <div class="flex items-center justify-between mb-5">
+      <h3 class="font-bold text-primary" id="admin-test-modal-title">Thêm test thử</h3>
+      <button onclick="closeModal('modal-admin-test')" class="p-1.5 hover:bg-surface-low rounded-lg">
+        <span class="material-symbols-outlined text-on-surface-variant">close</span>
+      </button>
+    </div>
+    <input type="hidden" id="admin-test-id" value="" />
+    <input type="hidden" id="admin-test-type" value="" />
+    <div class="space-y-4">
+      <div>
+        <label class="block text-xs font-semibold text-on-surface uppercase tracking-wider mb-1.5">Tên bài <span class="text-error">*</span></label>
+        <input id="at-title" type="text" placeholder="VD: IELTS Listening – Test thử miễn phí"
+          class="w-full px-4 py-2.5 text-sm border border-outline-variant rounded-xl focus:outline-none focus:border-secondary" />
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <div>
+          <label class="block text-xs font-semibold text-on-surface uppercase tracking-wider mb-1.5">Danh mục</label>
+          <select id="at-category" class="w-full px-3 py-2.5 text-sm border border-outline-variant rounded-xl focus:outline-none focus:border-secondary bg-white">
+            <option value="">-- Tất cả --</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-on-surface uppercase tracking-wider mb-1.5">Trạng thái</label>
+          <select id="at-status" class="w-full px-3 py-2.5 text-sm border border-outline-variant rounded-xl focus:outline-none focus:border-secondary bg-white">
+            <option value="active">Công khai</option>
+            <option value="draft">Nháp</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <div>
+          <label class="block text-xs font-semibold text-on-surface uppercase tracking-wider mb-1.5">Kỹ năng</label>
+          <select id="at-skill" class="w-full px-3 py-2.5 text-sm border border-outline-variant rounded-xl focus:outline-none focus:border-secondary bg-white">
+            <option value="">-- Không phân loại --</option>
+            <option value="listening">Listening</option>
+            <option value="reading">Reading</option>
+            <option value="writing">Writing</option>
+            <option value="speaking">Speaking</option>
+            <option value="full">Full Test</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-on-surface uppercase tracking-wider mb-1.5">Độ khó</label>
+          <select id="at-difficulty" class="w-full px-3 py-2.5 text-sm border border-outline-variant rounded-xl focus:outline-none focus:border-secondary bg-white">
+            <option value="">-- Không phân loại --</option>
+            <option value="easy">Dễ</option>
+            <option value="medium">Trung bình</option>
+            <option value="hard">Khó</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div>
+          <label for="at-duration" class="block text-xs font-semibold text-on-surface uppercase tracking-wider mb-1.5">Thời gian (phút)</label>
+          <input id="at-duration" type="number" value="60" min="0" max="300" class="w-full px-3 py-2.5 text-sm border border-outline-variant rounded-xl focus:outline-none focus:border-secondary" />
+          <p class="text-[11px] text-on-surface-variant mt-1">0 = không giới hạn</p>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-on-surface uppercase tracking-wider mb-1.5">Số câu hỏi</label>
+          <input id="at-num-q" type="number" value="30" min="1"
+            class="w-full px-3 py-2.5 text-sm border border-outline-variant rounded-xl focus:outline-none focus:border-secondary" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-on-surface uppercase tracking-wider mb-1.5">Điểm đạt (%)</label>
+          <input id="at-pass" type="number" value="60" min="0" max="100"
+            class="w-full px-3 py-2.5 text-sm border border-outline-variant rounded-xl focus:outline-none focus:border-secondary" />
+        </div>
+      </div>
+      <div class="grid sm:grid-cols-[8rem_minmax(0,1fr)] gap-3 items-start">
+        <div>
+          <label for="at-max-attempts" class="block text-xs font-semibold text-on-surface uppercase tracking-wider mb-1.5">Số lượt làm</label>
+          <input id="at-max-attempts" type="number" value="0" min="0" max="20" class="w-full px-3 py-2.5 text-sm border border-outline-variant rounded-xl focus:outline-none focus:border-secondary" />
+          <p class="text-[11px] text-on-surface-variant mt-1">0 = không giới hạn</p>
+        </div>
+        <div class="space-y-2 bg-surface-low rounded-xl px-4 py-3 text-sm">
+          <label class="flex items-center gap-2 cursor-pointer"><input id="at-shuffle-q" type="checkbox" class="rounded accent-secondary" />Xáo thứ tự câu hỏi lẻ</label>
+          <label class="flex items-center gap-2 cursor-pointer"><input id="at-shuffle-o" type="checkbox" class="rounded accent-secondary" />Xáo thứ tự đáp án trắc nghiệm</label>
+        </div>
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-on-surface uppercase tracking-wider mb-1.5">Mô tả</label>
+        <textarea id="at-desc" rows="3" placeholder="Mô tả ngắn về bài kiểm tra..."
+          class="w-full px-4 py-2.5 text-sm border border-outline-variant rounded-xl focus:outline-none focus:border-secondary resize-none"></textarea>
+      </div>
+      <div id="at-err" class="hidden text-xs text-error bg-red-50 px-3 py-2 rounded-xl"></div>
+    </div>
+    <div class="flex gap-3 mt-6">
+      <button onclick="closeModal('modal-admin-test')" class="flex-1 py-2.5 border border-outline-variant text-sm font-semibold rounded-xl hover:bg-surface-low">Hủy</button>
+      <button id="btn-save-admin-test" onclick="saveAdminTest()" class="flex-1 py-2.5 bg-secondary text-white text-sm font-semibold rounded-xl hover:opacity-90">Lưu</button>
+    </div>
+  </div>
+</div>
+
+{# Modal soạn đề (Admin): phần nghe, phần đọc, câu hỏi; nhập nhiều câu hỏi lẻ nằm trong js/test-editor.js #}
+<div id="modal-admin-questions" class="hidden fixed inset-0 bg-black/40 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+  <div class="bg-white rounded-2xl shadow-2xl w-full max-w-3xl flex flex-col" style="max-height:92vh">
+    {# Header #}
+    <div class="flex items-center justify-between px-6 py-4 border-b border-outline-variant/30 shrink-0">
+      <div>
+        <h3 class="font-bold text-primary" id="aqmodal-title">Câu hỏi</h3>
+        <p class="text-xs text-on-surface-variant mt-0.5" id="aqmodal-count">0 câu</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="clearAdminQuestions()" class="px-3 py-1.5 text-xs font-semibold text-error border border-red-200 rounded-lg hover:bg-red-50">
+          Xóa toàn bộ đề
+        </button>
+        <button onclick="closeAdminQModal()" class="p-1.5 hover:bg-surface-low rounded-lg">
+          <span class="material-symbols-outlined text-on-surface-variant">close</span>
+        </button>
+      </div>
+    </div>
+
+    {# Các phần & câu hỏi #}
+    <div class="flex-grow overflow-y-auto px-6 py-4 space-y-3" id="aqmodal-list"></div>
+
+    {# Form thêm câu hỏi #}
+    <div class="border-t border-outline-variant/30 px-6 py-4 shrink-0 bg-surface-low/60" id="aqmodal-form"></div>
+
+  </div>
+</div>

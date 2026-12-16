@@ -1,0 +1,31 @@
+{# Danh sách đề. Gọi với key (test-thu | luyen-de), type (loại đề trong CSDL), label, title #}
+<div id="section-{{ key }}" data-title="{{ title }}" class="section">
+  <div class="flex items-center justify-between mb-5">
+    <div>
+      <h2 class="font-bold text-primary">{{ title }}</h2>
+      <p id="{{ key }}-count" class="text-xs text-on-surface-variant mt-0.5">0 bài</p>
+    </div>
+    <button onclick="openAdminTestModal('{{ type }}')"
+      class="flex items-center gap-2 bg-secondary text-white text-sm font-semibold px-4 py-2 rounded-xl hover:opacity-90">
+      <span class="material-symbols-outlined text-base">add</span> Thêm {{ label|lower }}
+    </button>
+  </div>
+  <div class="bg-white rounded-2xl border border-outline-variant/40 overflow-x-auto">
+    <table class="w-full text-sm min-w-[640px]">
+      <thead class="bg-surface-low text-on-surface-variant text-xs uppercase tracking-wider">
+        <tr>
+          <th class="px-5 py-3 text-left font-semibold">Tên bài</th>
+          <th class="px-4 py-3 text-left font-semibold">Danh mục</th>
+          <th class="px-4 py-3 text-left font-semibold">Thời gian</th>
+          <th class="px-4 py-3 text-left font-semibold">Số câu</th>
+          <th class="px-4 py-3 text-left font-semibold">Lượt làm</th>
+          <th class="px-4 py-3 text-left font-semibold">Trạng thái</th>
+          <th class="px-4 py-3 text-left font-semibold">Thao tác</th>
+        </tr>
+      </thead>
+      <tbody id="{{ key }}-tbody" class="divide-y divide-outline-variant/20">
+        <tr><td colspan="7" class="px-5 py-10 text-center text-sm text-on-surface-variant">Đang tải...</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
