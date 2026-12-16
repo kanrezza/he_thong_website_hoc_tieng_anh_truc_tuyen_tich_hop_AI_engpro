@@ -8,7 +8,7 @@ Bản viết lại của máy chủ EngPro bằng **FastAPI + psycopg 3**, dùng
 
 Giai đoạn 4 đã xong: máy chủ Python là mặc định (`npm start`, `Chay_EngPro.command`, `Mo_demo_EngPro.command`, `tests/run-suite.sh`, `static-audit.js`). Đã chạy thử với bản sao dữ liệu demo theo cả 3 vai trò: 91/93 phản hồi GET giống hệt Node, 2 chỗ còn lại là `server_now` lệch 1 ms và `/api/health` chỉ có ở bản Python. Bản Node giữ trên nhánh `node-backend` và chạy được bằng `SERVER=node`, `npm run dev:node`.
 
-Giai đoạn 5 (giao diện Jinja2): mọi trang đã chuyển, thư mục `pages/` cũ đã xóa. Còn lại là kiểm thử giao diện bằng Playwright cho luồng chính.
+Giai đoạn 5 (giao diện Jinja2): mọi trang đã chuyển, thư mục `pages/` cũ đã xóa. Luồng chính của học viên có test giao diện bằng Playwright (`tests_ui/`).
 
 | Nhóm | Trang | |
 |---|---|---|
@@ -33,6 +33,7 @@ uv run python -m app --reload    # đọc ../.env, cổng theo PORT (mặc đị
 
 ```bash
 uv run pytest                                   # unit test Python
+uv run pytest tests_ui                          # test giao diện trên trình duyệt; HEADED=1 để xem, test hỏng thì ảnh ở tests_ui/out
 ../tests/run-suite.sh e2e-core.js               # E2E với máy chủ Python; SERVER=node để chạy với bản Node
 node ../tests/static-audit.js                   # lời gọi API của giao diện chưa có route Python
 uv run python tools/route_map.py                # cập nhật bảng tiến độ docs/ROUTES.md

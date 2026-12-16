@@ -361,11 +361,18 @@ Chạy tất cả:
 for t in e2e-core e2e-security e2e-regression e2e-notifications e2e-password e2e-pending e2e-contact e2e-ai-off e2e-ai; do echo "== $t"; tests/run-suite.sh $t.js; done
 ```
 
+Test giao diện bằng Playwright dùng cùng container, tự tạo CSDL `engpro_ui` và tự bật máy chủ riêng (cần Google Chrome, hoặc chạy `uv run playwright install chromium`):
+
+```bash
+cd engpro_py && uv run pytest tests_ui
+```
+
 Runner tự khởi tạo lại schema, chạy máy chủ Python thử ở cổng `8099` và tự đặt cấu hình riêng cho từng bộ (VNPay thử nghiệm, AI giả lập), nên không cần truyền thêm biến môi trường. Thêm `SERVER=node` để chạy cùng bộ với bản Node cũ (`AUDIT_SERVER=node` với `static-audit.js`). Kết quả chi tiết lưu ở `tests/out-<tên bộ>.log`.
 
 | Bộ kiểm thử | Phạm vi | Số ca |
 |---|---|---:|
 | `engpro_py/tests` (pytest) | Đổi model dự phòng, thử lại, xoay vòng khóa, hàng đợi AI; ép kiểu kiểu JS, chữ ký VNPay, đọc file câu hỏi, phiên, CSDL; trang Jinja2 ở mọi trạng thái | 120 |
+| `engpro_py/tests_ui` (Playwright) | Luồng học viên trên trình duyệt thật: đăng ký, ghi danh, học, làm bài, kết quả, test xếp loại, Writing, giao diện điện thoại | 14 |
 | `static-audit.js` | Rà tĩnh 23 trang, 61 tệp JS, 212 route | — |
 | `e2e-core.js` | Luồng chính: tài khoản, soạn khóa, duyệt, đăng ký, học, làm bài, kết quả, phân quyền | 58 |
 | `e2e-security.js` | Dò mật khẩu, 2FA, phiên, phân quyền, SQL injection, tệp độc hại, chữ ký VNPay | 31 |
@@ -376,7 +383,7 @@ Runner tự khởi tạo lại schema, chạy máy chủ Python thử ở cổng
 | `e2e-contact.js` | Form liên hệ và phản hồi | 15 |
 | `e2e-ai-off.js` | Hành vi khi chưa bật AI | 6 |
 | `e2e-ai.js` | Toàn bộ tính năng AI với dữ liệu mẫu | 103 |
-| **Tổng** | | **384** |
+| **Tổng** | | **398** |
 
 ### Quay lại bản Node
 
@@ -402,6 +409,7 @@ engpro/
 │   │   ├── templates/   # Trang Jinja2: layouts, partials, pages, dashboard
 │   │   └── static/      # CSS Tailwind build sẵn, JavaScript riêng của từng trang
 │   ├── tests/           # pytest
+│   ├── tests_ui/        # Test giao diện bằng Playwright
 │   └── tools/           # bảng route, xuất prompt AI từ bản Node
 ├── server.js, db.js, ai.js, mailer.js, vnpay.js   # Bản Node cũ, giữ để đối chiếu (SERVER=node)
 ├── js/                  # JavaScript dùng chung, gồm i18n.js và từ điển i18n-en.js
