@@ -92,15 +92,38 @@ Giao diện có tiếng Việt và tiếng Anh, đổi ở chân trang hoặc tr
 | Thanh toán | VNPay (sandbox) |
 | Bảo mật | `bcrypt`, `pyotp` (2FA) |
 | Xử lý tệp | `python-calamine`, `openpyxl`, `mammoth`, `pypdf` |
-| Giao diện | Jinja2 dựng ở máy chủ (đang chuyển dần từ HTML tĩnh), Tailwind CSS, JavaScript thuần |
-| Kiểm thử | `pytest`; bộ E2E và rà tĩnh viết bằng Node.js |
+| Giao diện | Jinja2 dựng ở máy chủ, Tailwind CSS, JavaScript thuần; bản dịch gettext (`babel`) |
+| Triển khai | Docker, Docker Compose |
+| Kiểm thử | `pytest`, Playwright; bộ E2E và rà tĩnh viết bằng Node.js |
 
 > [!NOTE]
-> Máy chủ đã chuyển từ Node.js/Express sang Python. API giữ nguyên từng byte nên giao diện không đổi, phiên đăng nhập cũ vẫn dùng được. Bản Node cũ vẫn để trong thư mục gốc (`server.js`...) và trên nhánh `node-backend` để đối chiếu hoặc quay lại, xem [Quay lại bản Node](#quay-lại-bản-node).
+> Máy chủ đã chuyển từ Node.js/Express sang Python. API và giao diện giữ nguyên, phiên đăng nhập cũ vẫn dùng được. Bản Node cũ vẫn để trong thư mục gốc (`server.js`...) và trên nhánh `node-backend` để đối chiếu hoặc quay lại, xem [Quay lại bản Node](#quay-lại-bản-node).
 
 ---
 
 ## Bắt đầu nhanh
+
+### Cách 1. Docker Compose
+
+> Yêu cầu: **Git** và **Docker** đang chạy. Không cần cài Python hay PostgreSQL.
+
+```bash
+git clone https://github.com/kanrezza/he_thong_website_hoc_tieng_anh_truc_tuyen_tich_hop_AI_engpro.git engpro
+cd engpro
+docker compose up --build
+```
+
+Mở <http://localhost:8080> khi thấy dòng `EngPro (Python) đã sẵn sàng`. Dữ liệu bàn giao được nạp tự động ở lần chạy đầu và giữ lại giữa các lần chạy, tách biệt với PostgreSQL có sẵn trên máy.
+
+| Việc cần làm | Lệnh |
+|---|---|
+| Chạy nền / dừng | `docker compose up -d` / `docker compose down` |
+| Đổi cổng (khi 8080 bận) | `COMPOSE_PORT=8090 docker compose up` |
+| Làm lại từ dữ liệu ban đầu (**xóa** dữ liệu đã nhập) | `docker compose down -v` |
+
+Muốn bật AI, email hay VNPay thì tạo `.env` như mục [Cấu hình](#cấu-hình); phần kết nối CSDL trong `.env` được bỏ qua khi chạy bằng Compose.
+
+### Cách 2. Chạy trực tiếp bằng uv
 
 > Yêu cầu: **Git**, **[uv](https://docs.astral.sh/uv/getting-started/installation/)** và **Docker** đang chạy. uv tự tải Python 3.13 nếu máy chưa có.
 
@@ -150,7 +173,7 @@ uv sync --project engpro_py
 
 Nếu tải bằng **Code → Download ZIP**, giải nén toàn bộ rồi mở Terminal trong thư mục có `package.json` và chạy lệnh `uv sync` ở trên.
 
-Node.js chỉ cần khi chạy bộ kiểm thử E2E, `npm run demo` hoặc bản Node cũ: cài Node.js `^20.19.0` hoặc `>=22.9.0` rồi chạy `npm ci`.
+Node.js chỉ cần khi chạy bộ kiểm thử E2E, rà tĩnh hoặc bản Node cũ: cài Node.js `^20.19.0` hoặc `>=22.9.0` rồi chạy `npm ci`.
 
 Không đổi tên hay di chuyển tệp trong `uploads/`: đường dẫn học liệu đã được lưu trong CSDL. Tệp nghe Listening (nếu có) nằm ở `uploads/audio/`; bản sao lưu hiện tại chưa có tệp nghe.
 
@@ -266,8 +289,8 @@ Bản dump được xuất bằng `pg_dump 16.14`, cần `psql` 16 đã cập nh
 Chỉ dùng khi muốn tự tạo nội dung từ đầu: nạp `db/engpro.sql` vào database trống thay cho `db/engpro-demo.sql`. Sau đó có thể sinh dữ liệu demo gồm 5 khóa học IELTS/TOEIC/TOEFL (mỗi khóa 3 bài giảng kèm video, tài liệu, bài kiểm tra) cùng 6 đề test thử và luyện đề. Script không tạo tài khoản mới mà dùng các giảng viên có sẵn.
 
 ```bash
-npm run demo -- --video duong-dan/video.mp4 --doc duong-dan/tai-lieu.docx --teacher email-giang-vien@gmail.com
-npm run demo -- --remove      # xóa toàn bộ dữ liệu demo, kể cả tệp đã chép vào uploads/
+uv run --project engpro_py python engpro_py/tools/demo.py --video duong-dan/video.mp4 --doc duong-dan/tai-lieu.docx --teacher email-giang-vien@gmail.com
+uv run --project engpro_py python engpro_py/tools/demo.py --remove      # xóa toàn bộ dữ liệu demo, kể cả tệp đã chép vào uploads/
 ```
 
 Tùy chọn `--ielts-teacher <email>` đổi giảng viên đứng tên khóa IELTS (mặc định `hoang@gmail.com`).
@@ -371,9 +394,9 @@ Runner tự khởi tạo lại schema, chạy máy chủ Python thử ở cổng
 
 | Bộ kiểm thử | Phạm vi | Số ca |
 |---|---|---:|
-| `engpro_py/tests` (pytest) | Đổi model dự phòng, thử lại, xoay vòng khóa, hàng đợi AI; ép kiểu kiểu JS, chữ ký VNPay, đọc file câu hỏi, phiên, CSDL; trang Jinja2 ở mọi trạng thái | 120 |
-| `engpro_py/tests_ui` (Playwright) | Luồng học viên trên trình duyệt thật: đăng ký, ghi danh, học, làm bài, kết quả, test xếp loại, Writing, giao diện điện thoại | 14 |
-| `static-audit.js` | Rà tĩnh 23 trang, 61 tệp JS, 212 route | — |
+| `engpro_py/tests` (pytest) | Đổi model dự phòng, thử lại, xoay vòng khóa, hàng đợi AI; ép kiểu kiểu JS, chữ ký VNPay, đọc file câu hỏi, phiên, CSDL; trang Jinja2 ở mọi trạng thái; bản dịch tiếng Anh | 141 |
+| `engpro_py/tests_ui` (Playwright) | Luồng học viên trên trình duyệt thật: đăng ký, ghi danh, học, làm bài, kết quả, test xếp loại, Writing, đổi ngôn ngữ, giao diện điện thoại | 18 |
+| `static-audit.js` | Rà tĩnh 23 trang, 60 tệp JS, 213 route | — |
 | `e2e-core.js` | Luồng chính: tài khoản, soạn khóa, duyệt, đăng ký, học, làm bài, kết quả, phân quyền | 58 |
 | `e2e-security.js` | Dò mật khẩu, 2FA, phiên, phân quyền, SQL injection, tệp độc hại, chữ ký VNPay | 31 |
 | `e2e-regression.js` | Hồi quy: hạn mức chấm Writing, băm bcrypt khi đổi mật khẩu | 8 |
@@ -383,13 +406,11 @@ Runner tự khởi tạo lại schema, chạy máy chủ Python thử ở cổng
 | `e2e-contact.js` | Form liên hệ và phản hồi | 15 |
 | `e2e-ai-off.js` | Hành vi khi chưa bật AI | 6 |
 | `e2e-ai.js` | Toàn bộ tính năng AI với dữ liệu mẫu | 103 |
-| **Tổng** | | **398** |
+| **Tổng** | | **423** |
 
 ### Quay lại bản Node
 
-Bản Node vẫn chạy được trên cùng CSDL và cùng phiên đăng nhập:
-
-Nhánh `node-backend` giữ nguyên mã nguồn ngay trước khi chuyển sang Python, đủ cả máy chủ lẫn giao diện. Mở nhánh này ở một thư mục riêng:
+Bản Node vẫn chạy được trên cùng CSDL và cùng phiên đăng nhập. Nhánh `node-backend` giữ nguyên mã nguồn ngay trước khi chuyển sang Python, đủ cả máy chủ lẫn giao diện. Mở nhánh này ở một thư mục riêng:
 
 ```bash
 git worktree add ../engpro-node node-backend
@@ -407,20 +428,22 @@ engpro/
 ├── engpro_py/           # Máy chủ Python (FastAPI), xem engpro_py/README.md
 │   ├── app/             # main.py, các router API, AI, VNPay, email, CSDL
 │   │   ├── templates/   # Trang Jinja2: layouts, partials, pages, dashboard
+│   │   ├── locale/      # Bản dịch tiếng Anh (gettext)
 │   │   └── static/      # CSS Tailwind build sẵn, JavaScript riêng của từng trang
 │   ├── tests/           # pytest
 │   ├── tests_ui/        # Test giao diện bằng Playwright
-│   └── tools/           # bảng route, xuất prompt AI từ bản Node
+│   └── tools/           # Dữ liệu demo, build CSS, tìm chữ chưa dịch, bảng route
 ├── server.js, db.js, ai.js, mailer.js, vnpay.js   # Bản Node cũ, giữ để đối chiếu (SERVER=node)
-├── js/                  # JavaScript dùng chung, gồm i18n.js và từ điển i18n-en.js
+├── js/                  # JavaScript dùng chung cho nhiều trang
 ├── data/                # Ngân hàng câu hỏi test xếp loại
 ├── db/
 │   ├── engpro.sql       # Cấu trúc CSDL và dữ liệu mẫu ban đầu
 │   ├── engpro-demo.sql  # Bản sao lưu đầy đủ dữ liệu bàn giao
 │   └── eer.png          # Sơ đồ quan hệ thực thể
-├── scripts/             # Script tạo / xóa dữ liệu demo (Node.js)
-├── tests/               # Kiểm thử đơn vị, rà tĩnh và E2E
-└── uploads/             # Video, tài liệu, ảnh đại diện, CV, audio
+├── tests/               # Rà tĩnh và E2E (Node.js)
+├── uploads/             # Video, tài liệu, ảnh đại diện, CV, audio
+├── Dockerfile           # Image máy chủ Python
+└── docker-compose.yml   # Máy chủ + PostgreSQL có sẵn dữ liệu bàn giao
 ```
 
 ---
@@ -468,7 +491,15 @@ Lệnh ghi ra tệp tạm và chỉ thay bản cũ khi `pg_dump` thành công; d
 
 ### Đa ngôn ngữ
 
-Các trang viết bằng tiếng Việt; `js/i18n.js` thay chữ bằng bản dịch trong `js/i18n-en.js` khi trang hiển thị. Lựa chọn được lưu trên trình duyệt và trong cột `users.ui_language`; ngôn ngữ trả lời của AI lưu riêng ở `users.ai_language` (mặc định tiếng Anh). Để tìm chữ chưa dịch: bật English rồi gõ `EngProI18n.missing()` trong Console của trình duyệt.
+Template và JavaScript viết bằng tiếng Việt; bản dịch tiếng Anh nằm trong một tệp gettext duy nhất, [`messages.po`](engpro_py/app/locale/en/LC_MESSAGES/messages.po) (mở được bằng Poedit). Máy chủ dịch sẵn trang trước khi gửi (`app/i18n.py`), trình duyệt dịch phần chữ do JavaScript thêm vào sau (`static/js/i18n.js`).
+
+Lựa chọn lưu trong cookie `engpro_lang` và cột `users.ui_language`; ngôn ngữ trả lời của AI lưu riêng ở `users.ai_language` (mặc định tiếng Anh). Tìm chữ chưa dịch:
+
+```bash
+cd engpro_py && uv run python tools/i18n_missing.py
+```
+
+Với chữ do JavaScript thêm vào: bật English rồi gõ `EngProI18n.missing()` trong Console của trình duyệt.
 
 ---
 

@@ -1,21 +1,6 @@
-# EngPro – bản Python (đang chuyển đổi)
+# EngPro – máy chủ Python
 
-Bản viết lại của máy chủ EngPro bằng **FastAPI + psycopg 3**, dùng chung CSDL PostgreSQL, `js/` và `uploads/` với bản Node ở thư mục cha. API phải giữ **giống hệt** bản Node; 264 ca kiểm thử E2E trong `../tests/` là thước đo.
-
-## Tiến độ
-
-Đã chuyển đủ 190/190 route (xem [docs/ROUTES.md](docs/ROUTES.md)). Máy chủ Python qua toàn bộ 264 ca E2E: `e2e-core` 58, `e2e-ai` 103, `e2e-security` 31, `e2e-notifications` 23, `e2e-contact` 15, `e2e-password` 15, `e2e-regression` 8, `e2e-ai-off` 6, `e2e-pending` 5; `static-audit` sạch. `tests/ai-unit.js` đã chuyển thành `tests/test_ai.py`.
-
-Giai đoạn 4 đã xong: máy chủ Python là mặc định (`npm start`, `Chay_EngPro.command`, `Mo_demo_EngPro.command`, `tests/run-suite.sh`, `static-audit.js`). Đã chạy thử với bản sao dữ liệu demo theo cả 3 vai trò: 91/93 phản hồi GET giống hệt Node, 2 chỗ còn lại là `server_now` lệch 1 ms và `/api/health` chỉ có ở bản Python. Bản Node giữ trên nhánh `node-backend` và chạy được bằng `SERVER=node`, `npm run dev:node`.
-
-Giai đoạn 5 (giao diện Jinja2): mọi trang đã chuyển, thư mục `pages/` cũ đã xóa. Luồng chính của học viên có test giao diện bằng Playwright (`tests_ui/`).
-
-| Nhóm | Trang | |
-|---|---|---|
-| 1 | home, help, contact, login, register, forgot-password, payment-result | ✅ |
-| 2 | courses, course-detail, my-learning, purchases, profile, results | ✅ |
-| 3 | course-learn, test-take, placement-test, mock-test, practice, writing, writing-task | ✅ |
-| 4 | dashboard-gv, dashboard-admin | ✅ |
+Máy chủ và giao diện EngPro viết bằng **FastAPI, psycopg 3 và Jinja2**, dùng CSDL PostgreSQL, `js/` và `uploads/` ở thư mục cha. Chuyển từ bản Node.js/Express; việc chuyển đã xong cả máy chủ lẫn giao diện. API phải giữ **giống hệt** bản Node: 264 ca kiểm thử E2E trong `../tests/` là thước đo.
 
 ## Chạy
 
@@ -27,7 +12,7 @@ uv sync
 uv run python -m app --reload    # đọc ../.env, cổng theo PORT (mặc định 8080)
 ```
 
-Ứng dụng không tự đọc `.env`; tệp được nạp qua `--env-file` (giống `node --env-file` của bản cũ).
+`python -m app` nạp `../.env` nếu có; biến đã đặt sẵn trong môi trường được ưu tiên hơn. Chạy bằng Docker: xem `../docker-compose.yml`.
 
 ## Kiểm thử
 
@@ -56,7 +41,12 @@ Kiểm thử AI dùng `AI_PROVIDER=mock` (`run-suite.sh` tự đặt), không g�
 uv run python tools/build_css.py            # --watch: tự build khi sửa; --check: báo nếu app.css đã cũ
 ```
 
-- Trang mới có dữ liệu riêng thì thêm các trạng thái của nó vào `VARIANTS` trong `tools/render_pages.py` để `static-audit` rà đủ.
+### Bản dịch tiếng Anh
+
+- Template và JavaScript viết tiếng Việt. Thêm chữ mới thì thêm `msgid`/`msgstr` vào `app/locale/en/LC_MESSAGES/messages.po`; pytest báo lỗi nếu trang còn chữ chưa dịch (`uv run python tools/i18n_missing.py` để xem danh sách). Hai bảng điều khiển chỉ có tiếng Việt.
+- `{0}` trong `msgid` khớp một con số, `{*0}` khớp đoạn chữ bất kỳ. `msgctxt "block"` dùng cho câu có thẻ con cần đổi trật tự từ: các đoạn chữ nối bằng ` | `.
+- Tên người, bài viết, tin nhắn... đặt trong thẻ có `translate="no"` để giữ nguyên.
+- `app/i18n.py` (máy chủ) và `static/js/i18n.js` (chữ do JavaScript thêm) phải khớp chữ theo cùng một cách; `tests_ui/test_language.py` so hai bên trên mọi trang.
 
 ## Quy ước
 
@@ -64,7 +54,7 @@ uv run python tools/build_css.py            # --watch: tự build khi sửa; --c
 - Route ghi **đủ đường dẫn** (`@router.get("/api/gv/courses/{id}")`), không dùng `prefix` của `APIRouter`. Danh sách route lấy từ chính ứng dụng qua `tools/list_routes.py` (static-audit và `route_map.py` dùng chung), nên route đăng ký bằng vòng lặp (`router.add_api_route`) vẫn được tính.
 - Kiểm tra dữ liệu gửi lên giữ đúng cách ép kiểu của JS (`Number()`, `String()`, `||`): dùng [app/jsutil.py](app/jsutil.py) và `js_round` thay cho `round()` của Python.
 - Mỗi nhóm trong [docs/ROUTES.md](docs/ROUTES.md) là một file trong `app/routers/`.
-- Câu lệnh, schema và bảng tĩnh của trợ lý AI nằm ở `app/data/ai_prompts.json`, xuất nguyên văn từ `server.js` bằng `tools/export_ai_prompts.js`. Đừng sửa tay file JSON này khi bản Node vẫn còn dùng.
+- Câu lệnh, schema và bảng tĩnh của trợ lý AI nằm ở `app/data/ai_prompts.json`, xuất nguyên văn từ `server.js` bản Node bằng `tools/export_ai_prompts.js`. Đừng sửa tay file JSON này khi bản Node vẫn còn dùng.
 - Đọc file Excel dùng `python-calamine`, lấy giá trị thô của ô. SheetJS bên Node lấy chữ đã định dạng, nên ô ngày tháng hoặc phần trăm có thể hiện khác nhau; chữ, số và True/False giống hệt.
 
 ## Cấu trúc
@@ -88,11 +78,14 @@ engpro_py/
 │   ├── data/placement.json  # Đề xếp trình độ (xuất từ ../data/placement.js)
 │   ├── data/ai_prompts.json # Prompt và schema AI (xuất từ ../server.js)
 │   ├── templating.py # Jinja2, asset(), render()
+│   ├── i18n.py       # Chọn ngôn ngữ, dịch trang sang tiếng Anh
+│   ├── locale/       # Bản dịch gettext (messages.po)
 │   ├── templates/    # layouts, partials, pages
 │   ├── static/       # css/app.css (build sẵn), js/
 │   └── routers/      # pages (HTML), auth, account, public, admin, gv, test_content, learning, results, ai, writing, payments, ...
 ├── tests/            # pytest
+├── tests_ui/         # Test giao diện bằng Playwright
 ├── tailwind/         # Cấu hình và CSS nguồn của Tailwind
-├── tools/            # build_css.py, render_pages.py, route_map.py, list_routes.py, export_ai_prompts.js
+├── tools/            # demo.py (dữ liệu demo), build_css.py, i18n_missing.py, render_pages.py, route_map.py, list_routes.py, export_ai_prompts.js
 └── docs/ROUTES.md    # Bảng 190 route và tiến độ chuyển
 ```
