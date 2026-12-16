@@ -1,0 +1,52 @@
+{# GIẢNG VIÊN #}
+<div id="section-teachers" data-title="Quản lý giảng viên" class="section">
+  <div class="bg-white rounded-2xl border border-outline-variant/40 overflow-x-auto">
+    <div class="flex flex-wrap items-center justify-between gap-3 px-5 py-4 border-b border-outline-variant/30">
+      <div>
+        <h2 class="font-bold text-primary text-sm">Danh sách giảng viên</h2>
+        <p id="teacher-count" class="text-xs text-on-surface-variant mt-0.5">0 giảng viên</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <div class="relative">
+          <span class="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm">search</span>
+          <input id="teacher-search" type="text" placeholder="Tìm giảng viên..." oninput="filterTeachers()"
+            class="text-xs border border-outline-variant rounded-lg pl-8 pr-3 py-2 w-44 focus:border-secondary outline-none" />
+        </div>
+        <select id="teacher-specialty-filter" onchange="filterTeachers()" aria-label="Lọc theo chuyên môn" class="text-xs border border-outline-variant rounded-lg px-3 py-2 focus:border-secondary outline-none">
+          <option value="">Tất cả chuyên môn</option><option>IELTS</option><option>TOEFL</option><option>TOEIC</option>
+        </select>
+        <button onclick="openAddTeacher()" class="bg-primary text-white text-xs font-semibold px-3 py-2 rounded-lg hover:opacity-90 flex items-center gap-1">
+          <span class="material-symbols-outlined text-sm">add</span> Thêm GV
+        </button>
+      </div>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="w-full text-xs min-w-[760px]">
+        <thead class="bg-surface-low text-on-surface-variant uppercase tracking-wider">
+          <tr>
+            <th class="px-5 py-3 text-left font-semibold">Giảng viên</th>
+            <th class="px-4 py-3 text-left font-semibold">Chuyên môn</th>
+            <th class="px-4 py-3 text-left font-semibold">Trạng thái</th>
+            <th class="px-4 py-3 text-left font-semibold">CV</th>
+            <th class="px-4 py-3 text-left font-semibold">Ngày đăng ký</th>
+            <th class="px-4 py-3 text-left font-semibold">Thao tác</th>
+          </tr>
+        </thead>
+        <tbody id="teacher-tbody" class="divide-y divide-outline-variant/20">
+          <tr><td colspan="6" class="px-5 py-12 text-center text-sm text-on-surface-variant">
+            <span class="material-symbols-outlined text-3xl text-outline-variant block mb-2">group</span>
+            Chưa có giảng viên nào.
+          </td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="px-5 py-3 border-t border-outline-variant/20 flex items-center justify-between text-xs text-on-surface-variant">
+      <span id="teachers-footer-count">Hiển thị 0 / 0 giảng viên</span>
+      <div class="flex items-center gap-1">
+        <button class="px-2.5 py-1 rounded-lg border border-outline-variant hover:bg-surface-low disabled:opacity-40" disabled>Trước</button>
+        <button class="px-2.5 py-1 rounded-lg bg-primary text-white">1</button>
+        <button class="px-2.5 py-1 rounded-lg border border-outline-variant hover:bg-surface-low disabled:opacity-40" disabled>Sau</button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,29 @@
+{# DANH MỤC MÔN #}
+<div id="section-categories" data-title="Danh mục môn học" class="section">
+  <div class="bg-white rounded-2xl border border-outline-variant/40 overflow-x-auto">
+    <div class="flex flex-wrap items-center justify-between gap-3 px-5 py-4 border-b border-outline-variant/30">
+      <div><h2 class="font-bold text-primary text-sm">Danh mục môn học</h2><p id="cat-count" class="text-xs text-on-surface-variant mt-0.5">0 danh mục</p></div>
+      <button onclick="openModal('modal-add-cat')" class="bg-primary text-white text-xs font-semibold px-3 py-2 rounded-lg hover:opacity-90 flex items-center gap-1">
+        <span class="material-symbols-outlined text-sm">add</span> Thêm môn
+      </button>
+    </div>
+    <table class="w-full text-xs min-w-[760px]">
+      <thead class="bg-surface-low text-on-surface-variant uppercase tracking-wider">
+        <tr>
+          <th class="px-5 py-3 text-left font-semibold">#</th>
+          <th class="px-4 py-3 text-left font-semibold">Tên môn</th>
+          <th class="px-4 py-3 text-left font-semibold">Loại chứng chỉ</th>
+          <th class="px-4 py-3 text-left font-semibold">Số khóa học</th>
+          <th class="px-4 py-3 text-left font-semibold">Học viên</th>
+          <th class="px-4 py-3 text-left font-semibold">Thao tác</th>
+        </tr>
+      </thead>
+      <tbody id="cat-tbody" class="divide-y divide-outline-variant/20">
+        <tr><td colspan="6" class="px-5 py-12 text-center text-sm text-on-surface-variant">
+          <span class="material-symbols-outlined text-3xl text-outline-variant block mb-2">category</span>
+          Chưa có danh mục nào. Nhấn <strong>+ Thêm môn</strong> để bắt đầu.
+        </td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
