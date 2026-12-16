@@ -7,12 +7,11 @@ const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 // Chạy một công cụ trong engpro_py/tools và lấy phần in ra
 const pyTool = name => require('child_process').execFileSync('uv', ['run', '--project', path.join(ROOT, 'engpro_py'), 'python',
   path.join(ROOT, 'engpro_py', 'tools', name)], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'], maxBuffer: 64 * 1024 * 1024 });
-// Trang đã chuyển sang Jinja2 (engpro_py/app/templates/pages) được dựng thành HTML; trang chưa chuyển đọc thẳng từ pages/
+// Mỗi trang Jinja2 (engpro_py/app/templates/pages) được dựng thành HTML bằng dữ liệu mẫu
 const rendered = JSON.parse(pyTool('render_pages.py'));
-const staticPages = fs.readdirSync(path.join(ROOT, 'pages')).filter(f => f.endsWith('.html')).map(f => 'pages/' + f);
-const pages = [...Object.keys(rendered), ...staticPages.filter(f => !rendered[f])];
+const pages = Object.keys(rendered);
 const STATIC = 'engpro_py/app/static/';
-const jsFiles = ['js/', STATIC + 'js/', STATIC + 'js/pages/']
+const jsFiles = ['js/', ...['', 'pages/', 'dashboard-gv/', 'dashboard-admin/'].map(d => STATIC + 'js/' + d)]
   .flatMap(dir => fs.readdirSync(path.join(ROOT, dir)).filter(f => f.endsWith('.js')).map(f => dir + f));
 // Đổi đường dẫn trong trang f thành đường dẫn file tính từ thư mục gốc dự án
 const resolveUrl = (f, url) => (url.startsWith('/static/') ? STATIC + url.slice('/static/'.length)
@@ -52,7 +51,7 @@ function checkApiCalls(code, where) {
 }
 
 for (const f of pages) {
-  const html = rendered[f] || read(f);
+  const html = rendered[f];
   const scripts = [...html.matchAll(/<script\b(?![^>]*\b(?:src=|type="application\/json"))[^>]*>([\s\S]*?)<\/script>/g)].map(m => m[1]);
   scripts.forEach((code, i) => checkJsSyntax(code, `${f} (script ${i + 1})`));
   // Trang Jinja2 để JS riêng ở file ngoài: gộp vào để kiểm tra getElementById
