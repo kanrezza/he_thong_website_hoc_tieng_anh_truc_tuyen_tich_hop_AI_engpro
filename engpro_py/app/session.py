@@ -107,8 +107,6 @@ async def save(request: Request, response) -> None:
         if session.sid and not session.destroyed:  # phiên đã có nhưng giờ rỗng: xóa khỏi kho
             await db.query("DELETE FROM user_sessions WHERE sid=?", [session.sid])
         return
-    if not session.sid:
-        session.sid = secrets.token_urlsafe(24)
     secure = request.url.scheme == "https"
     expires = datetime.now(timezone.utc) + timedelta(milliseconds=MAX_AGE_MS)
     sess = dict(session)
@@ -117,11 +115,19 @@ async def save(request: Request, response) -> None:
         "expires": expires.strftime("%Y-%m-%dT%H:%M:%S.") + f"{expires.microsecond // 1000:03d}Z",
         "secure": secure, "httpOnly": True, "path": "/", "sameSite": "lax",
     }
-    await db.query(
-        """INSERT INTO user_sessions (sid, sess, expire) VALUES (?, ?::json, NOW() + INTERVAL '1 day')
-           ON CONFLICT (sid) DO UPDATE SET sess=EXCLUDED.sess, expire=EXCLUDED.expire""",
-        [session.sid, json.dumps(sess, default=str, ensure_ascii=False)],
-    )
+    data = json.dumps(sess, default=str, ensure_ascii=False)
+    if not session.sid:
+        session.sid = secrets.token_urlsafe(24)
+        await db.query("INSERT INTO user_sessions (sid, sess, expire) VALUES (?, ?::json, NOW() + INTERVAL '1 day')", [session.sid, data])
+    else:
+        # Phiên đã có thì chỉ UPDATE: nếu một yêu cầu khác vừa đăng xuất (xóa phiên) trong lúc yêu cầu này đang chạy,
+        # không được ghi lại làm phiên sống dậy.
+        if session.modified:
+            res = await db.query("UPDATE user_sessions SET sess=?::json, expire=NOW() + INTERVAL '1 day' WHERE sid=?", [data, session.sid])
+        else:
+            res = await db.query("UPDATE user_sessions SET expire=NOW() + INTERVAL '1 day' WHERE sid=?", [session.sid])
+        if not res.affected_rows:
+            return
     response.set_cookie(
         COOKIE_NAME, quote(sign(session.sid), safe=""), max_age=MAX_AGE_MS // 1000,
         expires=expires, path="/", httponly=True, samesite="lax", secure=secure,
