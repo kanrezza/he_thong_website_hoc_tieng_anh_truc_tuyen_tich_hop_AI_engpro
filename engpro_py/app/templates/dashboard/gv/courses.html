@@ -1,0 +1,26 @@
+{# KHÓA HỌC CỦA TÔI #}
+<div id="section-courses" data-title="Khóa học của tôi" class="section">
+  <div class="bg-blue-50 border border-secondary/20 rounded-2xl px-4 py-3 mb-5 flex items-start gap-3 text-sm text-on-surface">
+    <span class="material-symbols-outlined text-secondary shrink-0">route</span>
+    <p><strong>Quy trình:</strong> tạo bản nháp, soạn đủ bài giảng, tài liệu và bài kiểm tra, rồi bấm <strong>Gửi duyệt</strong>.
+      Admin xem toàn bộ nội dung trước khi công khai; nếu cần sửa, admin ghi lý do để bạn chỉnh và gửi lại.</p>
+  </div>
+  <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+    <p id="gv-courses-count" class="text-sm text-on-surface-variant">0 khóa học</p>
+    <button onclick="openModal('modal-course')"
+      class="flex items-center gap-2 px-4 py-2.5 bg-secondary text-white rounded-xl text-sm font-semibold hover:opacity-90 transition-opacity">
+      <span class="material-symbols-outlined text-base">add</span> Tạo khóa học mới
+    </button>
+  </div>
+  <div id="gv-courses-list">
+    <div class="bg-white rounded-2xl border border-outline-variant/40 p-12 flex flex-col items-center justify-center text-center">
+      <span class="material-symbols-outlined text-5xl text-outline-variant mb-4">menu_book</span>
+      <h3 class="font-bold text-primary text-base mb-1">Chưa có khóa học nào</h3>
+      <p class="text-sm text-on-surface-variant mb-5 max-w-sm">Tạo khóa học đầu tiên của bạn. Sau khi Admin phê duyệt, học sinh sẽ có thể đăng ký.</p>
+      <button onclick="openModal('modal-course')"
+        class="flex items-center gap-2 px-5 py-2.5 bg-secondary text-white rounded-xl text-sm font-semibold hover:opacity-90 transition-opacity">
+        <span class="material-symbols-outlined text-base">add</span> Tạo khóa học mới
+      </button>
+    </div>
+  </div>
+</div>

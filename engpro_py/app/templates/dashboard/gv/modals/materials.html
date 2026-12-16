@@ -1,0 +1,43 @@
+{# Modal: Tải tài liệu #}
+<div id="modal-material" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+  <div class="absolute inset-0 bg-black/40 backdrop-blur-sm" onclick="closeModal('modal-material')"></div>
+  <div class="relative bg-white rounded-2xl shadow-2xl w-full max-w-lg p-6">
+    <div class="flex items-center justify-between mb-5">
+      <h2 class="text-base font-bold text-primary">Tải tài liệu lên</h2>
+      <button onclick="closeModal('modal-material')" class="p-1.5 hover:bg-surface-low rounded-lg transition-colors">
+        <span class="material-symbols-outlined text-on-surface-variant">close</span>
+      </button>
+    </div>
+    <div class="space-y-4">
+      {# Drop zone #}
+      <label id="mat-dropzone" class="block border-2 border-dashed border-outline-variant/60 rounded-2xl p-8 text-center cursor-pointer hover:border-secondary hover:bg-blue-50/30 transition-all">
+        <span class="material-symbols-outlined text-4xl text-outline-variant mb-2 block">cloud_upload</span>
+        <p id="mat-filename" class="text-sm font-semibold text-on-surface mb-1">Nhấn để chọn tệp</p>
+        <p class="text-xs text-on-surface-variant">PDF, Word, Excel, PowerPoint · Tối đa 20MB</p>
+        <input id="mat-file" type="file" class="hidden" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx" onchange="document.getElementById('mat-filename').textContent = this.files[0]?.name || 'Nhấn để chọn tệp'" />
+      </label>
+      <div>
+        <label class="block text-xs font-semibold text-on-surface uppercase tracking-wider mb-1.5">Khóa học liên kết <span class="text-error">*</span></label>
+        <select id="material-course-select" onchange="loadLectureOptions('material')" class="w-full px-3 py-2.5 text-sm border border-outline-variant rounded-xl focus:outline-none focus:border-secondary bg-white">
+          <option value="">-- Chọn khóa học --</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-on-surface uppercase tracking-wider mb-1.5">Bài giảng liên kết <span class="text-error">*</span></label>
+        <select id="material-lecture-select" class="w-full px-3 py-2.5 text-sm border border-outline-variant rounded-xl focus:outline-none focus:border-secondary bg-white">
+          <option value="">-- Chọn khóa học trước --</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-on-surface uppercase tracking-wider mb-1.5">Mô tả tài liệu (tuỳ chọn)</label>
+        <input id="mat-desc" type="text" placeholder="Ví dụ: Danh sách từ vựng Unit 1–3"
+          class="w-full px-4 py-2.5 text-sm border border-outline-variant rounded-xl focus:outline-none focus:border-secondary" />
+      </div>
+      <div id="mat-err" class="hidden text-xs text-error bg-red-50 px-3 py-2 rounded-xl"></div>
+    </div>
+    <div class="flex gap-3 mt-6">
+      <button onclick="closeModal('modal-material')" class="flex-1 py-2.5 border border-outline-variant text-sm font-semibold rounded-xl hover:bg-surface-low transition-colors">Hủy</button>
+      <button id="btn-submit-material" onclick="submitGVMaterial()" class="flex-1 py-2.5 bg-secondary text-white text-sm font-semibold rounded-xl hover:opacity-90 transition-opacity">Tải lên</button>
+    </div>
+  </div>
+</div>
