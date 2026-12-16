@@ -1,0 +1,12 @@
+# Chỉ đưa vào image những gì máy chủ cần; .env và mã Node cũ không lọt vào
+*
+!js
+!uploads
+!engpro_py
+engpro_py/.venv
+engpro_py/tests
+engpro_py/tests_ui
+**/__pycache__
+**/.pytest_cache
+**/.DS_Store
+**/*.env

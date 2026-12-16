@@ -1,14 +1,13 @@
 """Cấu hình đọc từ biến môi trường.
 
-Giống bản Node: ứng dụng KHÔNG tự đọc tệp .env. Khi chạy tay, uvicorn nạp .env bằng
-`--env-file ../.env`; khi chạy bộ kiểm thử, run-suite.sh truyền biến trực tiếp. Nhờ vậy
-cấu hình thật (SMTP, khóa Gemini...) không lọt vào lần chạy kiểm thử.
+Module này KHÔNG đọc tệp .env: `python -m app` nạp ../.env (app/__main__.py), Docker Compose truyền qua env_file,
+còn run-suite.sh truyền biến trực tiếp. Nhờ vậy cấu hình thật (SMTP, khóa Gemini...) không lọt vào lần chạy kiểm thử.
 """
 import os
 import sys
 from pathlib import Path
 
-# Thư mục gốc dự án (chứa pages/, js/, uploads/, db/)
+# Thư mục gốc dự án (chứa js/, uploads/, db/)
 ROOT = Path(__file__).resolve().parents[2]
 
 IS_PRODUCTION = os.environ.get("NODE_ENV") == "production" or os.environ.get("APP_ENV") == "production"
