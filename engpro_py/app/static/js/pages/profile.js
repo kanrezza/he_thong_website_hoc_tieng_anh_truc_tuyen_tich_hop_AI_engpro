@@ -210,7 +210,7 @@ async function toggleReminders() {
   } catch { setSwitch(el, !on); }
 }
 
-// Ngôn ngữ giao diện: sang English thì dịch ngay, về tiếng Việt thì tải lại trang; lưu cả vào tài khoản
+// Ngôn ngữ giao diện: lưu vào trình duyệt và tài khoản, rồi tải lại trang bằng ngôn ngữ mới
 function saveUiLanguage() {
   window.EngProI18n?.setLang(document.getElementById('ui-language').value);
 }

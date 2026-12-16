@@ -4,11 +4,11 @@ import sys
 import traceback
 from contextlib import asynccontextmanager, suppress
 
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, Request, Response
 from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.staticfiles import StaticFiles
 
-from . import config, db, security, session
+from . import config, db, i18n, security, session
 from .http import HTTPError, err, ok
 from .templating import STATIC_DIR
 from .exams import finalize_expired_attempts
@@ -119,6 +119,12 @@ app.add_middleware(GZipMiddleware, minimum_size=1024)
 for module in (auth, account, contact, admin_enrollments, public, notifications, admin, gv, test_content, learning, results,
                payments, ai, writing, pages):
     app.include_router(module.router)
+
+
+@app.get("/i18n/en.js")
+async def i18n_en():
+    """Bản dịch tiếng Anh cho static/js/i18n.js; địa chỉ kèm ?v= theo nội dung nên trình duyệt giữ lâu được."""
+    return Response(i18n.translator().client_js, media_type="text/javascript", headers={"Cache-Control": "public, max-age=31536000, immutable"})
 
 
 @app.get("/api/health")

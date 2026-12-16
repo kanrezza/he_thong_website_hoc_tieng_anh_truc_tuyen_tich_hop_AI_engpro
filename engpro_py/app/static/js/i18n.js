@@ -1,32 +1,41 @@
 /**
- * EngPro – Chuyển ngôn ngữ giao diện (tiếng Việt / English)
+ * EngPro – Ngôn ngữ giao diện trên trình duyệt (tiếng Việt / English)
  *
- * Các trang viết sẵn bằng tiếng Việt. Khi người dùng chọn English, file này thay chữ tiếng Việt
- * trên trang bằng bản dịch trong js/i18n-en.js, kể cả chữ do JavaScript thêm vào sau (danh sách
- * khóa học, thông báo, hộp thoại alert/confirm...). Chuyển về tiếng Việt thì tải lại trang.
+ * Máy chủ đã dịch sẵn phần nó dựng (app/i18n.py, bản dịch gettext trong app/locale). File này dịch chữ do JavaScript
+ * thêm vào sau (danh sách, thông báo, hộp thoại alert/confirm...) bằng cùng bản dịch đó, nạp từ /i18n/en.js khi trang
+ * ở chế độ English, và lo nút đổi ngôn ngữ. Cách khớp chữ phải giống hệt app/i18n.py.
  *
- * Cách dùng: đặt hai thẻ script ĐỒNG BỘ trong <head> để dịch trước khi trang hiện ra
- *   <script src="../js/i18n-en.js"></script>
- *   <script src="../js/i18n.js"></script>
  * Chỗ nào cần nút đổi ngôn ngữ thì thêm <div data-lang-switch></div>; chân trang (footer) tự có sẵn.
  * Phần tử có translate="no" (tên người, bài viết, tin nhắn...) được giữ nguyên.
  *
- * Ngôn ngữ lưu trong localStorage của trình duyệt. Người đã đăng nhập thì lưu thêm vào tài khoản
+ * Lựa chọn lưu trong cookie engpro_lang để máy chủ biết. Người đã đăng nhập thì lưu thêm vào tài khoản
  * (cột users.ui_language) để đăng nhập máy khác vẫn giữ. Ngôn ngữ trợ lý AI trả lời là cài đặt riêng
  * (users.ai_language), chỉnh trong Cài đặt tài khoản.
  */
 (function () {
-  const STORAGE_KEY = 'engpro_lang';
+  const COOKIE = 'engpro_lang';
   const VI = /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i;
   const SKIP_TAGS = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'TEXTAREA', 'CODE', 'PRE', 'svg', 'SVG', 'IFRAME']);
   const ATTRS = ['placeholder', 'title', 'aria-label', 'alt'];
 
-  let stored = null;
-  try { stored = localStorage.getItem(STORAGE_KEY); } catch {}
+  const lang = document.documentElement.lang === 'en' ? 'en' : 'vi';   // do máy chủ quyết định
   // Trang chưa có bản dịch (bảng điều khiển giảng viên, admin) đặt <html data-i18n="off"> để luôn hiện tiếng Việt
   const pageOff = document.documentElement.dataset.i18n === 'off';
-  let lang = stored === 'en' && !pageOff ? 'en' : 'vi';
-  document.documentElement.lang = lang;
+
+  let stored = document.cookie.match(/(?:^|; )engpro_lang=(vi|en)(?:;|$)/)?.[1] || null;
+  const remember = next => {
+    stored = next;
+    document.cookie = `${COOKIE}=${next}; path=/; max-age=31536000; samesite=lax`;
+  };
+  // Bản trước lưu lựa chọn trong localStorage: chuyển sang cookie một lần
+  try {
+    const old = localStorage.getItem(COOKIE);
+    if (old) localStorage.removeItem(COOKIE);
+    if (!stored && (old === 'vi' || old === 'en')) {
+      remember(old);
+      if (old !== lang && !pageOff) location.reload();
+    }
+  } catch {}
 
   // ── Từ điển ─────────────────────────────────────────────────
   // text:   'chữ tiếng Việt' → 'English'. Khóa có {0}, {1}... là mẫu cho chữ ghép số liệu, ví dụ '{0} phút' → '{0} min'.
@@ -66,6 +75,11 @@
         const value = m[p.order.indexOf(Number(n)) + 1] ?? '';
         return TEXT.has(norm(value)) ? TEXT.get(norm(value)) : (translate(value) ?? value);
       });
+    }
+    if (key.includes(' · ')) {   // dòng ghép nhiều thông tin: dịch từng phần
+      const parts = key.split(' · ');
+      const done = parts.map(translate);
+      if (done.some(d => d !== null)) return parts.map((p, i) => done[i] ?? p).join(' · ');
     }
     return null;
   }
@@ -211,28 +225,17 @@
     }).catch(() => {});
   }
 
-  async function setLang(next, { persist = true } = {}) {
+  async function setLang(next) {
     if (next !== 'vi' && next !== 'en') return;
-    try { localStorage.setItem(STORAGE_KEY, next); } catch {}
-    stored = next;
-    if (persist) await saveToAccount(next);   // chưa đăng nhập thì máy chủ trả 401, bỏ qua
-    if (next === lang) return;
-    if (next === 'en') {   // dịch ngay trên trang, không cần tải lại
-      lang = 'en';
-      document.documentElement.lang = 'en';
-      renderSwitchers();
-      startTranslating();
-    } else {
-      location.reload();   // chữ gốc tiếng Việt chỉ lấy lại được bằng cách tải lại trang
-    }
+    remember(next);
+    await saveToAccount(next);   // chưa đăng nhập thì máy chủ trả 401, bỏ qua
+    if (next !== lang) location.reload();   // máy chủ trả về trang bằng ngôn ngữ mới
   }
 
-  // Gọi sau khi biết người dùng đã đăng nhập (truyền users.ui_language). Máy này chưa từng chọn ngôn ngữ
-  // thì theo tài khoản; đã chọn rồi thì ghi lựa chọn đó vào tài khoản.
+  // Gọi sau khi biết người dùng đã đăng nhập (truyền users.ui_language). Máy này chưa từng chọn ngôn ngữ thì máy chủ
+  // đã theo tài khoản; đã chọn rồi thì ghi lựa chọn đó vào tài khoản.
   function syncAccount(accountLang) {
-    if (accountLang !== 'vi' && accountLang !== 'en') return;
-    if (stored === null) { if (accountLang === 'en') setLang('en', { persist: false }); }
-    else if (stored !== accountLang) saveToAccount(stored);
+    if (stored && stored !== accountLang) saveToAccount(stored);
   }
 
   // ── Nút đổi ngôn ngữ ────────────────────────────────────────
@@ -273,7 +276,7 @@
   window.EngProI18n = {
     get lang() { return lang; },
     setLang, syncAccount, translate: text => (lang === 'en' ? translate(text) ?? text : text),
-    // Dò chữ tiếng Việt còn sót trên trang (dùng khi bổ sung từ điển): trả về các đoạn và các câu nhiều đoạn chưa dịch
+    // Dò chữ tiếng Việt còn sót trên trang (dùng khi bổ sung bản dịch): trả về các đoạn và các câu nhiều đoạn chưa dịch
     missing() {
       const texts = new Set();
       const blocks = new Set();

@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="vi"{% block html_attrs %}{% endblock %}>
+<html lang="{{ lang }}"{% block html_attrs %}{% endblock %}>
 <head>
   <meta charset="UTF-8" />
-  {# Chuyển ngôn ngữ giao diện: phải nạp đồng bộ trước khi trang hiện ra #}
-  <script src="{{ asset('/js/i18n-en.js') }}"></script>
-  <script src="{{ asset('/js/i18n.js') }}"></script>
+  {# Dịch chữ do JavaScript thêm vào: phải nạp đồng bộ trước các script của trang #}
+  {% if lang == 'en' %}
+  <script src="/i18n/en.js?v={{ i18n_version() }}"></script>
+  {% endif %}
+  <script src="{{ asset('/static/js/i18n.js') }}"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{% block title %}EngPro{% endblock %}</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
