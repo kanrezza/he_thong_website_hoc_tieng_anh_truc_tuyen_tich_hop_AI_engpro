@@ -1,0 +1,81 @@
+{# Modal: Tạo bài kiểm tra #}
+<div id="modal-test" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+  <div class="absolute inset-0 bg-black/40 backdrop-blur-sm" onclick="closeModal('modal-test')"></div>
+  <div class="relative bg-white rounded-2xl shadow-2xl w-full max-w-lg p-6">
+    <div class="flex items-center justify-between mb-5">
+      <h2 class="text-base font-bold text-primary" id="test-modal-title">Tạo bài kiểm tra</h2>
+      <button onclick="closeModal('modal-test')" class="p-1.5 hover:bg-surface-low rounded-lg transition-colors">
+        <span class="material-symbols-outlined text-on-surface-variant">close</span>
+      </button>
+    </div>
+    <div class="space-y-4">
+      <div>
+        <label class="block text-xs font-semibold text-on-surface uppercase tracking-wider mb-1.5">Tên bài kiểm tra <span class="text-error">*</span></label>
+        <input id="test-title" type="text" placeholder="Ví dụ: Unit 3 – Grammar Quiz"
+          class="w-full px-4 py-2.5 text-sm border border-outline-variant rounded-xl focus:outline-none focus:border-secondary" />
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-on-surface uppercase tracking-wider mb-1.5">Khóa học <span class="text-error">*</span></label>
+        <select id="test-course-select" onchange="loadLectureOptions('test')" class="w-full px-3 py-2.5 text-sm border border-outline-variant rounded-xl focus:outline-none focus:border-secondary bg-white">
+          <option value="">-- Chọn khóa học --</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-on-surface uppercase tracking-wider mb-1.5">Bài giảng liên kết <span class="text-error">*</span></label>
+        <select id="test-lecture-select" class="w-full px-3 py-2.5 text-sm border border-outline-variant rounded-xl focus:outline-none focus:border-secondary bg-white">
+          <option value="">-- Chọn khóa học trước --</option>
+        </select>
+      </div>
+      <input id="test-edit-id" type="hidden" value="" />
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div>
+          <label for="test-duration" class="block text-xs font-semibold text-on-surface uppercase tracking-wider mb-1.5">Thời gian (phút)</label>
+          <input id="test-duration" type="number" value="30" min="0" max="300" class="w-full px-4 py-2.5 text-sm border border-outline-variant rounded-xl focus:outline-none focus:border-secondary" />
+          <p class="text-[11px] text-on-surface-variant mt-1">0 = không giới hạn</p>
+        </div>
+        <div>
+          <label for="test-max-attempts" class="block text-xs font-semibold text-on-surface uppercase tracking-wider mb-1.5">Số lượt làm</label>
+          <input id="test-max-attempts" type="number" value="0" min="0" max="20" class="w-full px-4 py-2.5 text-sm border border-outline-variant rounded-xl focus:outline-none focus:border-secondary" />
+          <p class="text-[11px] text-on-surface-variant mt-1">0 = không giới hạn</p>
+        </div>
+        <div>
+          <label for="test-pass" class="block text-xs font-semibold text-on-surface uppercase tracking-wider mb-1.5">Điểm đạt (%)</label>
+          <input id="test-pass" type="number" value="60" min="0" max="100" class="w-full px-4 py-2.5 text-sm border border-outline-variant rounded-xl focus:outline-none focus:border-secondary" />
+        </div>
+      </div>
+      <div class="space-y-2 bg-surface-low rounded-xl px-4 py-3">
+        <label class="flex items-start gap-2 text-sm cursor-pointer">
+          <input id="test-shuffle-q" type="checkbox" class="mt-0.5 rounded accent-secondary" />
+          <span>Xáo thứ tự câu hỏi lẻ cho mỗi lượt làm <span class="block text-xs text-on-surface-variant">Câu trong phần nghe/đọc giữ nguyên thứ tự vì hướng dẫn thường ghi số câu.</span></span>
+        </label>
+        <label class="flex items-start gap-2 text-sm cursor-pointer">
+          <input id="test-shuffle-o" type="checkbox" class="mt-0.5 rounded accent-secondary" />
+          <span>Xáo thứ tự đáp án trắc nghiệm <span class="block text-xs text-on-surface-variant">Không nên bật nếu có đáp án kiểu "Cả A và B".</span></span>
+        </label>
+      </div>
+      <div id="test-err" class="hidden text-xs text-error bg-red-50 px-3 py-2 rounded-xl"></div>
+    </div>
+    <div class="flex gap-3 mt-6">
+      <button onclick="closeModal('modal-test')" class="flex-1 py-2.5 border border-outline-variant text-sm font-semibold rounded-xl hover:bg-surface-low transition-colors">Hủy</button>
+      <button id="btn-submit-test" onclick="submitGVTest()" class="flex-1 py-2.5 bg-secondary text-white text-sm font-semibold rounded-xl hover:opacity-90 transition-opacity">Tạo bài kiểm tra</button>
+    </div>
+  </div>
+</div>
+
+{# Modal soạn đề (GV): phần nghe, phần đọc, câu hỏi — nội dung do js/test-editor.js render #}
+<div id="modal-questions" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+  <div class="absolute inset-0 bg-black/40 backdrop-blur-sm" onclick="closeQuestionsModal()"></div>
+  <div class="relative bg-white rounded-2xl shadow-2xl w-full max-w-3xl flex flex-col" style="max-height:92vh">
+    <div class="flex items-center justify-between px-6 py-4 border-b border-outline-variant/30 shrink-0">
+      <div>
+        <h3 class="font-bold text-primary" id="qmodal-title">Câu hỏi bài kiểm tra</h3>
+        <p class="text-xs text-on-surface-variant mt-0.5" id="qmodal-count">0 câu</p>
+      </div>
+      <button onclick="closeQuestionsModal()" class="p-1.5 hover:bg-surface-low rounded-lg">
+        <span class="material-symbols-outlined text-on-surface-variant">close</span>
+      </button>
+    </div>
+    <div class="flex-grow overflow-y-auto px-6 py-4 space-y-3" id="qmodal-list"></div>
+    <div class="border-t border-outline-variant/30 px-6 py-4 shrink-0 bg-surface-low/60" id="qmodal-form"></div>
+  </div>
+</div>
