@@ -8,7 +8,7 @@
     "dev": "cd engpro_py && uv run python -m app --reload",
     "start:node": "node --env-file-if-exists=.env server.js",
     "dev:node": "node --watch --env-file-if-exists=.env server.js",
-    "demo": "node --env-file-if-exists=.env scripts/seed-demo.js"
+    "demo": "uv run --project engpro_py python engpro_py/tools/demo.py"
   },
   "engines": {
     "node": "^20.19.0 || >=22.9.0"
