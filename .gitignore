@@ -14,3 +14,4 @@ Bao_cao_va_minh_chung/
 __pycache__/
 *.pyc
 .pytest_cache/
+engpro_py/tests_ui/out/
