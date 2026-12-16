@@ -1,6 +1,6 @@
 # EngPro – bản Python (đang chuyển đổi)
 
-Bản viết lại của máy chủ EngPro bằng **FastAPI + psycopg 3**, dùng chung CSDL PostgreSQL, `pages/`, `js/` và `uploads/` với bản Node ở thư mục cha. API phải giữ **giống hệt** bản Node; 264 ca kiểm thử E2E trong `../tests/` là thước đo.
+Bản viết lại của máy chủ EngPro bằng **FastAPI + psycopg 3**, dùng chung CSDL PostgreSQL, `js/` và `uploads/` với bản Node ở thư mục cha. API phải giữ **giống hệt** bản Node; 264 ca kiểm thử E2E trong `../tests/` là thước đo.
 
 ## Tiến độ
 
@@ -8,14 +8,14 @@ Bản viết lại của máy chủ EngPro bằng **FastAPI + psycopg 3**, dùng
 
 Giai đoạn 4 đã xong: máy chủ Python là mặc định (`npm start`, `Chay_EngPro.command`, `Mo_demo_EngPro.command`, `tests/run-suite.sh`, `static-audit.js`). Đã chạy thử với bản sao dữ liệu demo theo cả 3 vai trò: 91/93 phản hồi GET giống hệt Node, 2 chỗ còn lại là `server_now` lệch 1 ms và `/api/health` chỉ có ở bản Python. Bản Node giữ trên nhánh `node-backend` và chạy được bằng `SERVER=node`, `npm run dev:node`.
 
-Giai đoạn 5 (giao diện Jinja2) đang làm, chuyển từng nhóm trang; trang chuyển xong thì xóa file HTML cũ:
+Giai đoạn 5 (giao diện Jinja2): mọi trang đã chuyển, thư mục `pages/` cũ đã xóa. Còn lại là kiểm thử giao diện bằng Playwright cho luồng chính.
 
 | Nhóm | Trang | |
 |---|---|---|
 | 1 | home, help, contact, login, register, forgot-password, payment-result | ✅ |
 | 2 | courses, course-detail, my-learning, purchases, profile, results | ✅ |
 | 3 | course-learn, test-take, placement-test, mock-test, practice, writing, writing-task | ✅ |
-| 4 | dashboard-gv, dashboard-admin | |
+| 4 | dashboard-gv, dashboard-admin | ✅ |
 
 ## Chạy
 
@@ -43,7 +43,8 @@ Kiểm thử AI dùng `AI_PROVIDER=mock` (`run-suite.sh` tự đặt), không g�
 
 ## Giao diện
 
-- `app/templates/layouts/`: `base.html` (phần `<head>`), `site.html` (có thanh điều hướng, chân trang), `auth.html` (đăng nhập, đăng ký). Trang nằm ở `templates/pages/`, đăng ký trong `app/routers/pages.py`, URL giữ dạng `/pages/x.html`.
+- `app/templates/layouts/`: `base.html` (phần `<head>`), `site.html` (có thanh điều hướng, chân trang), `auth.html` (đăng nhập, đăng ký), `dashboard.html` (bảng điều khiển giảng viên và quản trị). Trang nằm ở `templates/pages/`, đăng ký trong `app/routers/pages.py`, URL giữ dạng `/pages/x.html`.
+- Bảng điều khiển: mỗi mục trong menu là một file `templates/dashboard/{gv,admin}/<mục>.html`, hộp thoại nằm ở `modals/`, JavaScript ở `static/js/dashboard-{gv,admin}/<mục>.js`. Thêm mục mới thì khai báo trong `nav`, `sections` và `scripts` của `pages/dashboard-*.html` và `SECTION_LOADERS` trong `main.js`. Bảng dữ liệu trong các mục vẫn tải qua API.
 - `render()` trong `app/templating.py` tự truyền `user`. Template tự escape; không dùng `|safe` với dữ liệu người dùng. Gõ sai tên biến sẽ báo lỗi ngay.
 - Nội dung chỉ đọc dựng ở máy chủ: route lấy dữ liệu bằng các hàm `*_data()` dùng chung với API, `app/views.py` đổi sang dạng hiển thị. JavaScript chỉ lo phần tương tác, cần dữ liệu thì đọc từ thẻ `<script type="application/json">` do template nhúng bằng `|tojson` (cùng định dạng với API); sau khi lưu thì gọi `refreshParts([id...])` (`static/js/refresh-parts.js`) để nạp lại đúng khối vừa đổi.
 - Trang mới cần dữ liệu mẫu trong `tools/page_samples.py`; pytest và `static-audit.js` dùng mẫu này để rà mọi trạng thái.
