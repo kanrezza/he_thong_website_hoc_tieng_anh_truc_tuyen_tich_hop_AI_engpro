@@ -1,0 +1,87 @@
+{# Bảng điều khiển giảng viên và quản trị: menu bên trái, thanh trên cùng, mỗi mục là một thẻ .section.
+   Trang con đặt `nav` [(tên nhóm, [(mục, biểu tượng, nhãn, id số đếm)])], `panel` (chữ và màu riêng), `scripts` và các block sections, modals. #}
+{% extends "layouts/base.html" %}
+{# Chưa có bản dịch tiếng Anh nên trang luôn hiện tiếng Việt #}
+{% block html_attrs %} data-i18n="off"{% endblock %}
+{% block head %}
+  <style>
+    .section { display: none; }
+    .section.active { display: block; }
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #c4c6cf; border-radius: 9999px; }
+  </style>
+{% endblock %}
+{% block body_class %}bg-surface-low text-on-surface flex h-screen overflow-hidden{% endblock %}
+{% block body %}
+{% set initial = (user.name or '?')[0]|upper %}
+<aside id="sidebar" class="{{ panel.width }} shrink-0 bg-primary flex flex-col h-full overflow-y-auto fixed inset-y-0 left-0 z-40 -translate-x-full transition-transform duration-200 lg:static lg:translate-x-0">
+  <div class="px-4 py-5 border-b border-white/10 flex items-center gap-2.5">
+    <div class="w-8 h-8 {{ panel.logo }} rounded-lg flex items-center justify-center">
+      <span class="material-symbols-outlined text-white text-lg">school</span>
+    </div>
+    <div>
+      <span class="text-white font-bold text-base">EngPro</span>
+      <span class="block text-blue-300 text-xs">{{ panel.label }}</span>
+    </div>
+  </div>
+
+  <nav class="flex-grow px-3 py-4 space-y-0.5">
+    {% for group, items in nav %}
+    <p class="text-blue-300/60 text-xs font-semibold uppercase tracking-widest px-3 {{ '' if loop.first else 'mt-5 ' }}mb-2">{{ group }}</p>
+    {% for key, icon, label, badge in items %}
+    <button type="button" id="nav-{{ key }}" onclick="showSection('{{ key }}')"{% if key == 'overview' %} aria-current="page"{% endif %}
+      class="w-full text-left whitespace-nowrap flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-blue-200/70 hover:bg-white/10 hover:text-white transition-all aria-[current=page]:bg-white/15 aria-[current=page]:text-white">
+      <span class="material-symbols-outlined text-xl">{{ icon }}</span> {{ label }}
+      {% if badge %}<span id="{{ badge }}" class="hidden ml-auto min-w-[20px] h-5 px-1.5 rounded-full bg-accent text-white text-[11px] font-bold leading-5 text-center"></span>{% endif %}
+    </button>
+    {% endfor %}
+    {% endfor %}
+  </nav>
+
+  <div class="px-3 py-4 border-t border-white/10">
+    <div class="flex items-center gap-3 px-3 py-2 mb-1">
+      <div class="w-8 h-8 rounded-full {{ panel.avatar }} flex items-center justify-center text-white font-bold text-sm shrink-0">{{ initial }}</div>
+      <div class="min-w-0">
+        <p class="text-white text-xs font-semibold truncate" id="sidebar-name">{{ user.name }}</p>
+        <p class="text-blue-300 text-xs truncate">{{ user.email }}</p>
+      </div>
+    </div>
+    <button onclick="doLogout()" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-red-300/80 hover:text-red-200 hover:bg-red-500/20 transition-all w-full">
+      <span class="material-symbols-outlined text-xl">logout</span> Đăng xuất
+    </button>
+  </div>
+</aside>
+
+{# Nền mờ khi mở menu trên điện thoại #}
+<div id="sidebar-overlay" class="hidden fixed inset-0 bg-black/40 z-30 lg:hidden" onclick="toggleSidebar(false)"></div>
+
+<div class="flex-grow flex flex-col overflow-hidden min-w-0">
+  <header class="bg-white border-b border-outline-variant/30 px-4 md:px-6 h-16 flex items-center justify-between gap-3 shrink-0">
+    <div class="flex items-center gap-2 min-w-0">
+      <button type="button" onclick="toggleSidebar(true)" class="relative lg:hidden p-2 -ml-2 rounded-lg hover:bg-surface-low" aria-label="Mở menu">
+        <span class="material-symbols-outlined text-on-surface-variant">menu</span>
+        {# Trên điện thoại menu bị ẩn: chấm cam báo còn việc chờ xử lý #}
+        <span id="menu-dot" class="hidden absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-accent ring-2 ring-white"></span>
+      </button>
+      <h1 class="text-base font-bold text-primary truncate" id="page-title">Tổng quan</h1>
+    </div>
+    <div class="flex items-center gap-3">
+      <div data-notifications></div>{# chuông thông báo: js/notifications.js #}
+      <div class="w-8 h-8 rounded-full {{ panel.topbar }} flex items-center justify-center text-white font-bold text-sm">{{ initial }}</div>
+    </div>
+  </header>
+
+  <main class="flex-grow overflow-y-auto p-4 md:p-6">
+{% block sections %}{% endblock %}
+  </main>
+</div>
+
+{% block modals %}{% endblock %}
+{% endblock %}
+{% block scripts %}
+{% block libraries %}{% endblock %}
+{% for src in scripts %}
+<script src="{{ asset(src) }}"></script>
+{% endfor %}
+{% endblock %}
