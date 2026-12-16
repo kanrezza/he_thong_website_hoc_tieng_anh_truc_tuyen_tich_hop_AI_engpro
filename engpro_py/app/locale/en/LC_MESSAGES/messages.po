@@ -1,0 +1,4175 @@
+# Bản dịch tiếng Anh của giao diện EngPro. Mở bằng Poedit hoặc trình soạn thảo bất kỳ.
+# msgid là chữ tiếng Việt trên trang. {0}, {1}... khớp con số; {*0} khớp chữ bất kỳ (tên khóa học, email...).
+# msgctxt "block": câu bị thẻ HTML chia thành nhiều đoạn, các đoạn nối bằng " | " và phải đủ số đoạn khi dịch.
+msgid ""
+msgstr ""
+"Project-Id-Version: EngPro 2.0\n"
+"POT-Creation-Date: 2026-12-16 22:29+0700\n"
+"Language: en\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+# Dùng chung: thanh điều hướng, menu tài khoản, chân trang
+msgid "Khóa học"
+msgstr "Courses"
+
+msgid "Bài test thử"
+msgstr "Mock tests"
+
+msgid "Luyện đề"
+msgstr "Practice"
+
+msgid "Luyện viết AI"
+msgstr "AI Writing"
+
+msgid "Đăng nhập"
+msgstr "Log in"
+
+msgid "Đăng ký"
+msgstr "Sign up"
+
+msgid "Đăng xuất"
+msgstr "Log out"
+
+msgid "Hỗ trợ"
+msgstr "Support"
+
+msgid "Trung tâm trợ giúp"
+msgstr "Help center"
+
+msgid "Liên hệ trung tâm"
+msgstr "Contact us"
+
+msgid "Liên hệ"
+msgstr "Contact"
+
+msgid "Học tập của tôi"
+msgstr "My learning"
+
+msgid "Kết quả học tập"
+msgstr "My results"
+
+msgid "Thanh toán"
+msgstr "Payments"
+
+msgid "Cài đặt tài khoản"
+msgstr "Account settings"
+
+msgid "Bảng điều khiển"
+msgstr "Dashboard"
+
+msgid "Tính năng"
+msgstr "Features"
+
+msgid "Test xếp loại"
+msgstr "Placement test"
+
+msgid "Kho luyện đề"
+msgstr "Practice library"
+
+msgid "Quên mật khẩu"
+msgstr "Forgot password"
+
+msgid "Hệ thống luyện thi chứng chỉ Anh ngữ quốc tế theo lộ trình band cá nhân hóa."
+msgstr "International English certificate prep with a personalized band-by-band roadmap."
+
+msgid "Đang tải..."
+msgstr "Loading..."
+
+msgid "Đang tải"
+msgstr "Loading"
+
+msgid "Đang gửi..."
+msgstr "Sending..."
+
+msgid "Đang lưu..."
+msgstr "Saving..."
+
+msgid "Đang kiểm tra..."
+msgstr "Checking..."
+
+msgid "Đã lưu"
+msgstr "Saved"
+
+msgid "Đóng"
+msgstr "Close"
+
+msgid "Hủy"
+msgstr "Cancel"
+
+msgid "Xác nhận"
+msgstr "Confirm"
+
+msgid "Quay lại"
+msgstr "Back"
+
+msgid "← Quay lại"
+msgstr "← Back"
+
+msgid "Tiếp tục"
+msgstr "Continue"
+
+msgid "Tiếp theo"
+msgstr "Next"
+
+msgid "Gửi"
+msgstr "Send"
+
+msgid "Xóa"
+msgstr "Delete"
+
+msgid "Lưu"
+msgstr "Save"
+
+msgid "Sửa"
+msgstr "Edit"
+
+msgid "Thử lại"
+msgstr "Try again"
+
+msgid "Sao chép"
+msgstr "Copy"
+
+msgid "Đã sao chép"
+msgstr "Copied"
+
+msgid "Đã sao chép!"
+msgstr "Copied!"
+
+msgid "Xem tất cả"
+msgstr "View all"
+
+msgid "Xem thêm"
+msgstr "Show more"
+
+msgid "Thu gọn"
+msgstr "Show less"
+
+msgid "Tất cả"
+msgstr "All"
+
+msgid "Khác"
+msgstr "Other"
+
+msgid "Có"
+msgstr "Yes"
+
+msgid "Không"
+msgstr "No"
+
+msgid "và"
+msgstr "and"
+
+msgid "bạn"
+msgstr "there"
+
+msgid "Miễn phí"
+msgstr "Free"
+
+msgid "đ"
+msgstr "VND"
+
+msgid "0đ"
+msgstr "0 VND"
+
+#, python-brace-format
+msgid "{0}đ"
+msgstr "{0} VND"
+
+msgid "Có lỗi xảy ra"
+msgstr "Something went wrong"
+
+msgid "Có lỗi xảy ra, vui lòng thử lại"
+msgstr "Something went wrong, please try again"
+
+msgid "Không thể kết nối server"
+msgstr "Cannot connect to the server"
+
+msgid "Không thể kết nối server."
+msgstr "Cannot connect to the server."
+
+msgid "Không thể kết nối đến server."
+msgstr "Cannot connect to the server."
+
+msgid "Không thể kết nối máy chủ."
+msgstr "Cannot connect to the server."
+
+msgid "Không kết nối được máy chủ"
+msgstr "Cannot connect to the server"
+
+msgid "Không thể kết nối đến máy chủ. Vui lòng kiểm tra mạng rồi thử lại."
+msgstr "Cannot connect to the server. Please check your connection and try again."
+
+msgid "Không thể kết nối đến máy chủ. Vui lòng thử lại."
+msgstr "Cannot connect to the server. Please try again."
+
+msgid "Lỗi kết nối"
+msgstr "Connection error"
+
+msgid "Lỗi hệ thống"
+msgstr "System error"
+
+msgid "Phản hồi không hợp lệ"
+msgstr "Invalid response"
+
+msgid "Thao tác thất bại"
+msgstr "Action failed"
+
+msgid "Không thực hiện được"
+msgstr "Could not complete the action"
+
+msgid "Không lưu được"
+msgstr "Could not save"
+
+msgid "Thất bại"
+msgstr "Failed"
+
+msgid "Không thể tải dữ liệu. Vui lòng thử lại."
+msgstr "Could not load data. Please try again."
+
+msgid "Lỗi không xác định"
+msgstr "Unknown error"
+
+msgid "Chưa đăng nhập"
+msgstr "Not logged in"
+
+msgid "Vui lòng đăng nhập"
+msgstr "Please log in"
+
+msgid "Không tìm thấy"
+msgstr "Not found"
+
+# Thời gian, ngày trong tuần
+msgid "Vừa xong"
+msgstr "Just now"
+
+msgid "vừa xong"
+msgstr "just now"
+
+msgid "1 phút trước"
+msgstr "1 min ago"
+
+#, python-brace-format
+msgid "{0} phút trước"
+msgstr "{0} min ago"
+
+msgid "1 giờ trước"
+msgstr "1 hour ago"
+
+#, python-brace-format
+msgid "{0} giờ trước"
+msgstr "{0} hours ago"
+
+msgid "1 ngày trước"
+msgstr "1 day ago"
+
+#, python-brace-format
+msgid "{0} ngày trước"
+msgstr "{0} days ago"
+
+#, python-brace-format
+msgid "{0} phút"
+msgstr "{0} min"
+
+#, python-brace-format
+msgid "{0} giờ {1} phút"
+msgstr "{0} h {1} min"
+
+#, python-brace-format
+msgid "{0} giờ"
+msgstr "{0} h"
+
+msgid "1 ngày"
+msgstr "1 day"
+
+#, python-brace-format
+msgid "{0} ngày"
+msgstr "{0} days"
+
+#, python-brace-format
+msgid "{0} tuần"
+msgstr "{0} weeks"
+
+msgid "1 tuần"
+msgstr "1 week"
+
+msgid "phút"
+msgstr "min"
+
+msgid "phút."
+msgstr "minutes."
+
+msgid "Thứ 2"
+msgstr "Monday"
+
+msgid "Thứ 3"
+msgstr "Tuesday"
+
+msgid "Thứ 4"
+msgstr "Wednesday"
+
+msgid "Thứ 5"
+msgstr "Thursday"
+
+msgid "Thứ 6"
+msgstr "Friday"
+
+msgid "Thứ 7"
+msgstr "Saturday"
+
+msgid "Chủ nhật"
+msgstr "Sunday"
+
+#, python-brace-format
+msgid "{*0}, {1}/{2} lúc {3}:{4}"
+msgstr "{0}, {1}/{2} at {3}:{4}"
+
+#, python-brace-format
+msgid "quá hạn {*0}"
+msgstr "overdue by {0}"
+
+#, python-brace-format
+msgid "còn {*0}"
+msgstr "{0} left"
+
+#, python-brace-format
+msgid "Tháng 1, {0}"
+msgstr "January {0}"
+
+#, python-brace-format
+msgid "Tháng 2, {0}"
+msgstr "February {0}"
+
+#, python-brace-format
+msgid "Tháng 3, {0}"
+msgstr "March {0}"
+
+#, python-brace-format
+msgid "Tháng 4, {0}"
+msgstr "April {0}"
+
+#, python-brace-format
+msgid "Tháng 5, {0}"
+msgstr "May {0}"
+
+#, python-brace-format
+msgid "Tháng 6, {0}"
+msgstr "June {0}"
+
+#, python-brace-format
+msgid "Tháng 7, {0}"
+msgstr "July {0}"
+
+#, python-brace-format
+msgid "Tháng 8, {0}"
+msgstr "August {0}"
+
+#, python-brace-format
+msgid "Tháng 9, {0}"
+msgstr "September {0}"
+
+#, python-brace-format
+msgid "Tháng 10, {0}"
+msgstr "October {0}"
+
+#, python-brace-format
+msgid "Tháng 11, {0}"
+msgstr "November {0}"
+
+#, python-brace-format
+msgid "Tháng 12, {0}"
+msgstr "December {0}"
+
+# Kỹ năng, trình độ, loại kỳ thi
+msgid "Nghe"
+msgstr "Listening"
+
+msgid "Đọc"
+msgstr "Reading"
+
+msgid "Viết"
+msgstr "Writing"
+
+msgid "Nói"
+msgstr "Speaking"
+
+msgid "Ngữ pháp"
+msgstr "Grammar"
+
+msgid "Từ vựng"
+msgstr "Vocabulary"
+
+msgid "Đọc hiểu"
+msgstr "Reading comprehension"
+
+msgid "Cơ bản"
+msgstr "Beginner"
+
+msgid "Trung cấp"
+msgstr "Intermediate"
+
+msgid "Nâng cao"
+msgstr "Advanced"
+
+msgid "Dễ"
+msgstr "Easy"
+
+msgid "Trung bình"
+msgstr "Medium"
+
+msgid "Khó"
+msgstr "Hard"
+
+msgid "Trình độ"
+msgstr "Level"
+
+msgid "Kỳ thi"
+msgstr "Exam"
+
+msgid "Kỹ năng"
+msgstr "Skill"
+
+msgid "Độ khó"
+msgstr "Difficulty"
+
+# Thông báo (chuông)
+msgid "Thông báo"
+msgstr "Notifications"
+
+msgid "Đánh dấu tất cả đã đọc"
+msgstr "Mark all as read"
+
+#, python-brace-format
+msgid "Thông báo, {0} chưa đọc"
+msgstr "Notifications, {0} unread"
+
+msgid "Chưa có thông báo nào."
+msgstr "No notifications yet."
+
+msgid "Chưa đọc"
+msgstr "Unread"
+
+# Trang chủ
+msgid "EngPro – Luyện Thi Chứng Chỉ Quốc Tế"
+msgstr "EngPro – International English Test Prep"
+
+msgid "Chứng chỉ Quốc tế"
+msgstr "International certificates"
+
+msgid "Bắt đầu học ngay"
+msgstr "Start learning"
+
+msgid "Làm bài test xếp loại"
+msgstr "Take the placement test"
+
+msgid "Khóa học đang mở"
+msgstr "Open courses"
+
+msgid "Đề thi thử và luyện đề"
+msgstr "Mock tests & practice sets"
+
+msgid "Học theo lộ trình"
+msgstr "Learn with a roadmap"
+
+msgid "Video bài giảng theo tuần, bài kiểm tra sau mỗi bài và hỏi đáp trực tiếp với giảng viên."
+msgstr "Weekly video lectures, a quiz after every lesson and direct Q&A with instructors."
+
+msgid "Chưa biết mình ở band nào?"
+msgstr "Not sure what band you are?"
+
+msgid "Làm bài test xếp loại miễn phí để biết trình độ hiện tại và chọn đúng khóa học."
+msgstr "Take the free placement test to find your current level and choose the right course."
+
+msgid "Làm bài test ngay →"
+msgstr "Take the test now →"
+
+msgid "Chọn Chứng Chỉ Mục Tiêu"
+msgstr "Choose Your Target Certificate"
+
+msgid "Mỗi khóa học được chia theo"
+msgstr "Every course is organized by"
+
+msgid "band điểm"
+msgstr "band score"
+
+msgid ". Bạn học từng band, lên từng cấp độ — chắc chắn và hiệu quả."
+msgstr ". You progress one band at a time, level by level — steadily and effectively."
+
+msgid "Luyện đủ 4 kỹ năng Nghe, Đọc, Viết, Nói. Lộ trình theo band điểm từ 4.5 đến 8.0+."
+msgstr "Train all four skills: Listening, Reading, Writing and Speaking. Roadmaps from band 4.5 to 8.0+."
+
+msgid "Xem khóa học"
+msgstr "View courses"
+
+msgid "Chinh phục TOEFL iBT với lộ trình theo dải điểm từ 60 đến 110+. Phù hợp du học Mỹ, Canada."
+msgstr "Master the TOEFL iBT with score-range roadmaps from 60 to 110+. Ideal for studying in the US or Canada."
+
+msgid "Nắm vững TOEIC Listening & Reading. Lộ trình từ 450 đến 900+, phù hợp môi trường công sở."
+msgstr "Master TOEIC Listening & Reading. Roadmaps from 450 to 900+, designed for the workplace."
+
+msgid "Hành Trình Học Tập Của Bạn"
+msgstr "Your Learning Journey"
+
+msgid "4 bước đơn giản để chinh phục điểm số mục tiêu"
+msgstr "4 simple steps to reach your target score"
+
+msgid "Xác định trình độ hiện tại để chọn band phù hợp nhất"
+msgstr "Find your current level to pick the most suitable band"
+
+msgid "Chọn band & đăng ký"
+msgstr "Choose a band & enroll"
+
+msgid "Đăng ký khóa học theo band điểm phù hợp với trình độ"
+msgstr "Enroll in a course that matches your band score"
+
+msgid "Xem video bài giảng"
+msgstr "Watch video lectures"
+
+msgid "Học qua video bài giảng chất lượng cao, xem lại bất cứ lúc nào"
+msgstr "Learn from high-quality video lectures and rewatch them anytime"
+
+msgid "Làm bài kiểm tra / BTVN"
+msgstr "Take quizzes & homework"
+
+msgid "Bài kiểm tra sau mỗi video giúp củng cố kiến thức và lên band"
+msgstr "A quiz after every video reinforces what you learned and lifts your band"
+
+msgid "Bài Test Thử"
+msgstr "Mock Tests"
+
+msgid "Làm bài thi có tính giờ theo cấu trúc"
+msgstr "Take timed tests following the format of"
+
+msgid "để làm quen áp lực phòng thi và biết mình đang ở mức nào."
+msgstr "to get used to exam pressure and see where you stand."
+
+msgid "Phần nghe có audio, phần đọc có bài đọc"
+msgstr "Listening with audio, Reading with full passages"
+
+msgid "Tự chấm điểm, xem lại đáp án từng câu"
+msgstr "Instant scoring and a review of every answer"
+
+msgid "Điểm quy đổi ước tính theo thang của kỳ thi"
+msgstr "Estimated score on the official exam scale"
+
+msgid "Vào thi thử ngay"
+msgstr "Start a mock test"
+
+msgid "Kho Luyện Đề"
+msgstr "Practice Library"
+
+msgid "Bộ đề luyện tập phân loại theo"
+msgstr "Practice sets organized by"
+
+msgid "kỳ thi"
+msgstr "exam"
+
+msgid "kỹ năng"
+msgstr "skill"
+
+msgid "độ khó"
+msgstr "difficulty"
+
+msgid ". Làm lại nhiều lần để theo dõi điểm tiến bộ."
+msgstr ". Retake them as often as you like to track your progress."
+
+msgid "Đề luyện theo từng kỹ năng"
+msgstr "Practice sets for each skill"
+
+msgid "Lưu lịch sử, điểm cao nhất và lần gần nhất"
+msgstr "History, best score and latest attempt saved"
+
+msgid "Làm dở thì quay lại làm tiếp được"
+msgstr "Pick up unfinished sets where you left off"
+
+msgid "Vào kho luyện đề"
+msgstr "Open the practice library"
+
+msgid "Học Viên Nói Gì"
+msgstr "What Our Students Say"
+
+msgid "Học viên đang học"
+msgstr "Current student"
+
+# Danh sách khóa học
+msgid "Khóa học – EngPro"
+msgstr "Courses – EngPro"
+
+msgid "Khám Phá Khóa Học"
+msgstr "Explore Courses"
+
+msgid "Chọn chứng chỉ và band điểm phù hợp. Học theo lộ trình bài bản — từng bước chinh phục mục tiêu."
+msgstr "Pick your certificate and band score. Follow a structured roadmap — one step at a time toward your goal."
+
+msgid "Chưa biết band? Làm test xếp loại"
+msgstr "Not sure of your band? Take the placement test"
+
+msgid "Đăng ký thành công!"
+msgstr "Enrollment successful!"
+
+msgid "Đang tải khóa học..."
+msgstr "Loading courses..."
+
+msgid "Chưa có khóa học nào"
+msgstr "No courses yet"
+
+msgid "Các khóa học IELTS, TOEFL và TOEIC sẽ xuất hiện tại đây sau khi được giảng viên thêm vào và được phê duyệt."
+msgstr "IELTS, TOEFL and TOEIC courses will appear here once instructors add them and they are approved."
+
+msgid "Chưa có đánh giá"
+msgstr "No reviews yet"
+
+msgid "1 học viên"
+msgstr "1 student"
+
+#, python-brace-format
+msgid "{0} học viên"
+msgstr "{0} students"
+
+msgid "1 bài giảng"
+msgstr "1 lecture"
+
+#, python-brace-format
+msgid "{0} bài giảng"
+msgstr "{0} lectures"
+
+#, python-brace-format
+msgid "{0} bài giảng · {*1}"
+msgstr "{0} lectures · {1}"
+
+msgid "Chi tiết"
+msgstr "Details"
+
+msgid "Không thể tải khóa học. Vui lòng thử lại."
+msgstr "Could not load courses. Please try again."
+
+# Chi tiết khóa học
+msgid "Chi tiết khóa học – EngPro"
+msgstr "Course details – EngPro"
+
+msgid "Không tìm thấy khóa học"
+msgstr "Course not found"
+
+msgid "Khóa học không tồn tại hoặc chưa được công khai."
+msgstr "This course does not exist or has not been published yet."
+
+msgid "Xem các khóa học khác"
+msgstr "Browse other courses"
+
+msgid "Bạn sẽ học được gì"
+msgstr "What you will learn"
+
+msgid "Nội dung khóa học"
+msgstr "Course content"
+
+msgid "Mở rộng tất cả"
+msgstr "Expand all"
+
+msgid "Thu gọn tất cả"
+msgstr "Collapse all"
+
+msgid "Mô tả khóa học"
+msgstr "Course description"
+
+msgid "Giảng viên"
+msgstr "Instructor"
+
+msgid "Đánh giá của học viên"
+msgstr "Student reviews"
+
+msgid "Đánh giá khóa học"
+msgstr "Rate this course"
+
+msgid "Đã bị admin ẩn"
+msgstr "Hidden by an admin"
+
+msgid "Nhận xét"
+msgstr "Comment"
+
+msgid "Gửi đánh giá"
+msgstr "Submit review"
+
+msgid "Xóa đánh giá"
+msgstr "Delete review"
+
+msgid "Xem thêm đánh giá"
+msgstr "Show more reviews"
+
+msgid "Học phí"
+msgstr "Tuition"
+
+msgid "Khóa học gồm"
+msgstr "This course includes"
+
+msgid "Số sao"
+msgstr "Rating"
+
+msgid "Chia sẻ trải nghiệm của bạn: bài giảng, tài liệu, bài kiểm tra có giúp bạn tiến bộ không?"
+msgstr "Share your experience: did the lectures, materials and quizzes help you improve?"
+
+msgid "bản nháp"
+msgstr "a draft"
+
+msgid "chờ admin duyệt"
+msgstr "awaiting admin approval"
+
+msgid "bị từ chối, đang chờ giảng viên sửa"
+msgstr "rejected and waiting for the instructor to revise it"
+
+msgid "tạm khóa"
+msgstr "suspended"
+
+msgid "Rất tệ"
+msgstr "Very poor"
+
+msgid "Chưa tốt"
+msgstr "Poor"
+
+msgid "Bình thường"
+msgstr "Average"
+
+msgid "Tốt"
+msgstr "Good"
+
+msgid "Tuyệt vời"
+msgstr "Excellent"
+
+msgid "Bản xem trước: khóa học đang ở trạng thái"
+msgstr "Preview: this course is currently"
+
+msgid ". Học viên chỉ thấy trang này sau khi admin duyệt."
+msgstr ". Students will only see this page after an admin approves it."
+
+#, python-brace-format
+msgid "Bản xem trước: khóa học đang ở trạng thái {*0}. Học viên chỉ thấy trang này sau khi admin duyệt."
+msgstr "Preview: this course is currently {0}. Students will only see this page after an admin approves it."
+
+msgid "(1 đánh giá)"
+msgstr "(1 review)"
+
+#, python-brace-format
+msgid "({0} đánh giá)"
+msgstr "({0} reviews)"
+
+msgid "1 đánh giá"
+msgstr "1 review"
+
+#, python-brace-format
+msgid "{0} đánh giá"
+msgstr "{0} reviews"
+
+msgid "Chưa mở đăng ký"
+msgstr "Enrollment not open"
+
+msgid "Quản lý khóa học"
+msgstr "Manage course"
+
+msgid "Tài khoản giảng viên và admin không đăng ký học được."
+msgstr "Instructor and admin accounts cannot enroll in courses."
+
+msgid "Bạn đã hoàn thành khóa học này."
+msgstr "You have completed this course."
+
+#, python-brace-format
+msgid "Bạn đang học khóa này · tiến độ {0}%"
+msgstr "You are enrolled · {0}% complete"
+
+msgid "Đăng ký của bạn đang chờ trung tâm xác nhận và kích hoạt."
+msgstr "Your enrollment is waiting for the center to confirm and activate it."
+
+msgid "Xem trạng thái thanh toán"
+msgstr "View payment status"
+
+msgid "Đăng ký trước của bạn chưa được duyệt. Bạn có thể đăng ký lại."
+msgstr "Your previous enrollment was not approved. You can enroll again."
+
+msgid "Đã gửi đăng ký. Trung tâm sẽ kích hoạt khóa học cho bạn sớm."
+msgstr "Enrollment sent. The center will activate the course for you soon."
+
+#, python-brace-format
+msgid "Lộ trình {0} tuần"
+msgstr "{0}-week roadmap"
+
+#, python-brace-format
+msgid "{0} tài liệu tải về"
+msgstr "{0} downloadable resources"
+
+msgid "1 bài kiểm tra"
+msgstr "1 quiz"
+
+#, python-brace-format
+msgid "{0} bài kiểm tra"
+msgstr "{0} quizzes"
+
+#, python-brace-format
+msgid "Hạn nộp bài {*0} lúc {1} hằng tuần"
+msgstr "Weekly deadline: {0} at {1}"
+
+msgid "Hỏi đáp với giảng viên dưới mỗi bài giảng"
+msgstr "Q&A with the instructor under every lecture"
+
+msgid "Giảng viên đang cập nhật nội dung."
+msgstr "The instructor is updating the content."
+
+#, python-brace-format
+msgid "Tuần {0}"
+msgstr "Week {0}"
+
+msgid "Bài giảng bổ sung"
+msgstr "Additional lectures"
+
+msgid "Danh sách bài giảng"
+msgstr "Lecture list"
+
+msgid "1 bài"
+msgstr "1 lecture"
+
+#, python-brace-format
+msgid "{0} bài"
+msgstr "{0} lectures"
+
+#, python-brace-format
+msgid "{0} bài · {*1}"
+msgstr "{0} lectures · {1}"
+
+msgid "1 tài liệu"
+msgstr "1 resource"
+
+#, python-brace-format
+msgid "{0} tài liệu"
+msgstr "{0} resources"
+
+msgid "Bài kiểm tra"
+msgstr "Quiz"
+
+#, python-brace-format
+msgid "Giảng viên luyện thi {*0}"
+msgstr "{0} instructor"
+
+msgid "Giảng viên EngPro"
+msgstr "EngPro instructor"
+
+#, python-brace-format
+msgid "{0} điểm đánh giá"
+msgstr "{0} rating"
+
+msgid "1 khóa học"
+msgstr "1 course"
+
+#, python-brace-format
+msgid "{0} khóa học"
+msgstr "{0} courses"
+
+msgid "Đánh giá của bạn"
+msgstr "Your review"
+
+msgid "Bạn thấy khóa học thế nào?"
+msgstr "How was this course?"
+
+msgid "Cập nhật đánh giá"
+msgstr "Update review"
+
+msgid "Chọn số sao"
+msgstr "Choose a rating"
+
+msgid "Chọn số sao trước khi gửi."
+msgstr "Please choose a rating before submitting."
+
+msgid "Cảm ơn bạn đã đánh giá khóa học!"
+msgstr "Thank you for reviewing this course!"
+
+msgid "Đã cập nhật đánh giá."
+msgstr "Review updated."
+
+msgid "Xóa đánh giá của bạn về khóa học này?"
+msgstr "Delete your review of this course?"
+
+msgid "Đã xóa đánh giá."
+msgstr "Review deleted."
+
+#, python-brace-format
+msgid "Đang xem đánh giá {0} sao ({1})"
+msgstr "Showing {0}-star reviews ({1})"
+
+msgid "· đã sửa"
+msgstr "· edited"
+
+msgid "Sửa phản hồi"
+msgstr "Edit reply"
+
+msgid "Phản hồi"
+msgstr "Reply"
+
+msgid "Phản hồi của giảng viên"
+msgstr "Instructor reply"
+
+msgid "Hiện lại"
+msgstr "Unhide"
+
+msgid "Ẩn đánh giá"
+msgstr "Hide review"
+
+msgid "Lưu phản hồi"
+msgstr "Save reply"
+
+msgid "Nội dung phản hồi"
+msgstr "Reply"
+
+msgid "Đã lưu phản hồi."
+msgstr "Reply saved."
+
+msgid "Đã ẩn đánh giá."
+msgstr "Review hidden."
+
+msgid "Đã hiện lại đánh giá."
+msgstr "Review is visible again."
+
+# Hộp đăng ký khóa học (js/enroll.js)
+msgid "Video bài giảng xem lại không giới hạn"
+msgstr "Unlimited video replays"
+
+msgid "Bài kiểm tra sau mỗi bài giảng"
+msgstr "A quiz after every lecture"
+
+msgid "Tài liệu học đính kèm"
+msgstr "Downloadable learning materials"
+
+msgid "Thanh toán qua VNPay"
+msgstr "Pay with VNPay"
+
+msgid "(thẻ ATM, QR, ví) · vào học ngay"
+msgstr "(ATM card, QR, e-wallet) · start right away"
+
+msgid "Chuyển khoản"
+msgstr "Bank transfer"
+
+msgid "Chuyển khoản học phí"
+msgstr "Pay tuition by bank transfer"
+
+msgid "Ngân hàng"
+msgstr "Bank"
+
+msgid "Số tài khoản"
+msgstr "Account number"
+
+msgid "Số tiền"
+msgstr "Amount"
+
+msgid "Nội dung CK"
+msgstr "Transfer note"
+
+msgid "Sau khi chuyển khoản, trung tâm sẽ xác nhận và kích hoạt khóa học trong vòng 24 giờ."
+msgstr "After you transfer, the center will confirm and activate your course within 24 hours."
+
+msgid "Tôi đã chuyển khoản"
+msgstr "I have transferred"
+
+msgid "Mã QR chuyển khoản"
+msgstr "Bank transfer QR code"
+
+msgid "Đăng ký miễn phí"
+msgstr "Enroll for free"
+
+msgid "Không tạo được giao dịch VNPay, vui lòng thử lại"
+msgstr "Could not create the VNPay transaction, please try again"
+
+msgid "Không tạo được giao dịch VNPay"
+msgstr "Could not create the VNPay transaction"
+
+# Đăng nhập, đăng ký, quên mật khẩu
+msgid "Đăng nhập – EngPro"
+msgstr "Log in – EngPro"
+
+msgid "Chào mừng trở lại"
+msgstr "Welcome back"
+
+msgid "Đăng nhập để tiếp tục học tập"
+msgstr "Log in to continue learning"
+
+msgid "Email hoặc mật khẩu không đúng."
+msgstr "Incorrect email or password."
+
+msgid "Email hoặc mật khẩu không đúng"
+msgstr "Incorrect email or password"
+
+msgid "Mật khẩu"
+msgstr "Password"
+
+msgid "Quên mật khẩu?"
+msgstr "Forgot password?"
+
+msgid "Mã xác thực"
+msgstr "Verification code"
+
+msgid "Mở ứng dụng Authenticator trên điện thoại và nhập mã 6 số của EngPro."
+msgstr "Open the Authenticator app on your phone and enter the 6-digit EngPro code."
+
+msgid "Dùng mã dự phòng"
+msgstr "Use a backup code"
+
+msgid "Chưa có tài khoản?"
+msgstr "Don't have an account?"
+
+msgid "Đăng ký ngay"
+msgstr "Sign up now"
+
+msgid "Nhập mật khẩu"
+msgstr "Enter your password"
+
+msgid "Đang đăng nhập..."
+msgstr "Logging in..."
+
+#, python-brace-format
+msgid "Bạn vừa dùng một mã dự phòng, còn lại {0} mã. Có thể tạo lại mã bằng cách tắt rồi bật xác thực 2 lớp trong Cài đặt tài khoản."
+msgstr "You just used a backup code; {0} codes remain. You can create new codes by turning two-step verification off and on again in Account settings."
+
+msgid "Xác thực 2 lớp"
+msgstr "Two-step verification"
+
+msgid "Tài khoản của bạn đã bật xác thực 2 lớp"
+msgstr "Your account has two-step verification turned on"
+
+msgid "Mã dự phòng"
+msgstr "Backup code"
+
+msgid "Nhập một trong các mã dự phòng bạn đã lưu khi bật xác thực 2 lớp. Mỗi mã chỉ dùng được một lần."
+msgstr "Enter one of the backup codes you saved when you turned on two-step verification. Each code works only once."
+
+msgid "Dùng mã 6 số"
+msgstr "Use the 6-digit code"
+
+msgid "Mã xác thực gồm 6 chữ số"
+msgstr "The verification code has 6 digits"
+
+msgid "Mã xác thực không đúng"
+msgstr "Incorrect verification code"
+
+msgid "Đăng ký – EngPro"
+msgstr "Sign up – EngPro"
+
+msgid "Thông tin"
+msgstr "Details"
+
+msgid "Vai trò"
+msgstr "Role"
+
+msgid "Hoàn tất"
+msgstr "Done"
+
+msgid "Tạo tài khoản"
+msgstr "Create an account"
+
+msgid "Điền thông tin để bắt đầu học tập"
+msgstr "Fill in your details to start learning"
+
+msgid "Họ và tên"
+msgstr "Full name"
+
+msgid "Xác nhận mật khẩu"
+msgstr "Confirm password"
+
+msgid "Đã có tài khoản?"
+msgstr "Already have an account?"
+
+msgid "Bạn là ai?"
+msgstr "Who are you?"
+
+msgid "Chọn vai trò để EngPro cá nhân hóa trải nghiệm"
+msgstr "Choose a role so EngPro can tailor your experience"
+
+msgid "Người học"
+msgstr "Learner"
+
+msgid "Học các khóa IELTS, TOEFL, TOEIC theo lộ trình band"
+msgstr "Take IELTS, TOEFL and TOEIC courses with band-based roadmaps"
+
+msgid "Tạo và quản lý khóa học, bài giảng, bài kiểm tra"
+msgstr "Create and manage courses, lectures and quizzes"
+
+msgid "Nộp CV / Hồ sơ giảng dạy"
+msgstr "Upload your CV / teaching profile"
+
+msgid "Nhấn để chọn file hoặc kéo thả vào đây"
+msgstr "Click to choose a file or drag it here"
+
+msgid "PDF, DOC, DOCX – tối đa 10 MB"
+msgstr "PDF, DOC, DOCX – up to 10 MB"
+
+msgid "Tài khoản giảng viên cần được"
+msgstr "Instructor accounts must be"
+
+msgid "Admin phê duyệt"
+msgstr "approved by an admin"
+
+msgid "trước khi kích hoạt đầy đủ tính năng."
+msgstr "before all features are unlocked."
+
+msgid "Đăng ký →"
+msgstr "Sign up →"
+
+msgid "Tài khoản đã được tạo cho"
+msgstr "Account created for"
+
+msgid "Thông tin tài khoản"
+msgstr "Account details"
+
+msgid "Vai trò:"
+msgstr "Role:"
+
+msgid "Đăng nhập ngay"
+msgstr "Log in now"
+
+msgid "Về trang chủ"
+msgstr "Back to home"
+
+msgid "Nguyễn Văn A"
+msgstr "John Smith"
+
+msgid "Từ 8 đến 72 ký tự"
+msgstr "8 to 72 characters"
+
+msgid "Nhập lại mật khẩu"
+msgstr "Re-enter your password"
+
+msgid "Yếu"
+msgstr "Weak"
+
+msgid "Khá"
+msgstr "Good"
+
+msgid "Mạnh"
+msgstr "Strong"
+
+#, python-brace-format
+msgid "Độ mạnh: {*0}"
+msgstr "Strength: {0}"
+
+msgid "File quá lớn, tối đa 10 MB."
+msgstr "The file is too large (max 10 MB)."
+
+msgid "Vui lòng nhập họ tên."
+msgstr "Please enter your full name."
+
+msgid "Vui lòng nhập họ tên"
+msgstr "Please enter your full name"
+
+msgid "Email không hợp lệ."
+msgstr "Invalid email address."
+
+msgid "Email không hợp lệ"
+msgstr "Invalid email address"
+
+msgid "Mật khẩu phải có ít nhất 8 ký tự."
+msgstr "Password must be at least 8 characters."
+
+msgid "Mật khẩu tối đa 72 ký tự."
+msgstr "Password can be at most 72 characters."
+
+msgid "Mật khẩu xác nhận không khớp."
+msgstr "The passwords do not match."
+
+msgid "Vui lòng nộp CV để đăng ký tài khoản giảng viên."
+msgstr "Please upload your CV to register as an instructor."
+
+msgid "Đang tạo..."
+msgstr "Creating..."
+
+msgid "Đăng ký thất bại. Vui lòng thử lại."
+msgstr "Sign-up failed. Please try again."
+
+msgid "Tài khoản giảng viên đang chờ Admin phê duyệt. Bạn sẽ nhận thông báo khi được kích hoạt."
+msgstr "Your instructor account is awaiting admin approval. You will be notified once it is activated."
+
+msgid "Quên mật khẩu – EngPro"
+msgstr "Forgot password – EngPro"
+
+msgid "Mã xác nhận"
+msgstr "Verification code"
+
+msgid "Mật khẩu mới"
+msgstr "New password"
+
+msgid "Nhập email đã đăng ký, chúng tôi sẽ gửi mã 6 số để bạn đặt lại mật khẩu."
+msgstr "Enter your registered email and we will send you a 6-digit code to reset your password."
+
+msgid "Gửi mã xác nhận"
+msgstr "Send verification code"
+
+msgid "Kiểm tra email"
+msgstr "Check your email"
+
+msgid "Nhập mã 6 số vừa gửi tới"
+msgstr "Enter the 6-digit code we sent to"
+
+msgid ". Mã có hiệu lực trong"
+msgstr ". The code is valid for"
+
+msgid "Đổi email"
+msgstr "Change email"
+
+msgid "Gửi lại mã"
+msgstr "Resend code"
+
+msgid "Không thấy email? Hãy xem mục Spam hoặc Quảng cáo."
+msgstr "Can't find the email? Check your Spam or Promotions folder."
+
+msgid "Đặt mật khẩu mới"
+msgstr "Set a new password"
+
+msgid "Mật khẩu mới dùng cho lần đăng nhập tiếp theo."
+msgstr "Use your new password next time you log in."
+
+msgid "Nhập lại mật khẩu mới"
+msgstr "Re-enter the new password"
+
+msgid "Hai ô mật khẩu giống nhau"
+msgstr "Both passwords match"
+
+msgid "Đặt lại mật khẩu"
+msgstr "Reset password"
+
+msgid "Đã đặt lại mật khẩu"
+msgstr "Password reset"
+
+msgid "Bạn có thể đăng nhập bằng mật khẩu mới. Nếu tài khoản bật xác thực 2 lớp, bạn vẫn cần nhập mã từ ứng dụng Authenticator."
+msgstr "You can now log in with your new password. If two-step verification is on, you will still need the code from your Authenticator app."
+
+msgid "Máy chủ chưa cấu hình gửi email nên mã được in ra cửa sổ đang chạy server. Xem hướng dẫn cấu hình SMTP trong file .env.example."
+msgstr "Email sending is not configured on the server, so the code was printed in the server window. See the SMTP setup guide in .env.example."
+
+msgid "Nhớ ra mật khẩu?"
+msgstr "Remembered your password?"
+
+msgid "Quay lại đăng nhập"
+msgstr "Back to log in"
+
+msgid "Các bước"
+msgstr "Steps"
+
+msgid "Hiện mật khẩu"
+msgstr "Show password"
+
+msgid "Ẩn mật khẩu"
+msgstr "Hide password"
+
+#, python-brace-format
+msgid "Gửi lại mã sau {0}s"
+msgstr "Resend code in {0}s"
+
+msgid "Đã gửi lại mã."
+msgstr "Code resent."
+
+msgid "Mã gồm 6 chữ số"
+msgstr "The code has 6 digits"
+
+# Trung tâm trợ giúp
+msgid "Trung tâm trợ giúp – EngPro"
+msgstr "Help center – EngPro"
+
+msgid "Câu trả lời cho những thắc mắc thường gặp khi học trên EngPro."
+msgstr "Answers to common questions about learning on EngPro."
+
+msgid "Tìm câu hỏi, ví dụ: quên mật khẩu"
+msgstr "Search questions, e.g. forgot password"
+
+msgid "Tài khoản và đăng nhập"
+msgstr "Account and login"
+
+msgid "Tôi quên mật khẩu thì làm sao?"
+msgstr "What if I forget my password?"
+
+msgid "Vì sao nên xác nhận email?"
+msgstr "Why should I verify my email?"
+
+msgid "Xác thực 2 lớp là gì và bật ở đâu?"
+msgstr "What is two-step verification and where do I turn it on?"
+
+msgid "Làm sao để đổi mật khẩu hoặc xóa tài khoản?"
+msgstr "How do I change my password or delete my account?"
+
+msgid "Khóa học và thanh toán"
+msgstr "Courses and payments"
+
+msgid "Đăng ký một khóa học như thế nào?"
+msgstr "How do I enroll in a course?"
+
+msgid "Chuyển khoản xong bao lâu thì được vào học?"
+msgstr "How soon can I start after paying by bank transfer?"
+
+msgid "Tôi xem các khóa đang học ở đâu?"
+msgstr "Where can I see the courses I am taking?"
+
+msgid "Học tập và bài kiểm tra"
+msgstr "Learning and quizzes"
+
+msgid "Vì sao tôi chưa làm được bài kiểm tra của bài giảng?"
+msgstr "Why can't I take a lecture's quiz yet?"
+
+msgid "Hạn nộp bài theo tuần được tính thế nào?"
+msgstr "How are weekly deadlines calculated?"
+
+msgid "Đang làm bài mà lỡ tải lại trang hoặc mất mạng thì sao?"
+msgstr "What if I reload the page or lose my connection during a test?"
+
+msgid "Tôi được làm lại bài bao nhiêu lần?"
+msgstr "How many times can I retake a test?"
+
+msgid "Xem lại đáp án các bài đã làm ở đâu?"
+msgstr "Where can I review answers to tests I have taken?"
+
+msgid "Bài test xếp loại dùng để làm gì?"
+msgstr "What is the placement test for?"
+
+msgid "Kết quả test xếp loại được lưu ở đâu?"
+msgstr "Where are placement test results saved?"
+
+msgid "Bài kiểm tra gắn với một video chỉ mở khi bạn đã xem ít nhất 80% video đó. Hệ thống tính các đoạn bạn thật sự đã xem nên tua nhanh sẽ không được tính."
+msgstr "A quiz attached to a video unlocks once you have watched at least 80% of that video. Only the parts you actually watched count, so skipping ahead does not."
+
+msgid "Nếu giảng viên đặt hạn, mỗi tuần của khóa có một hạn nộp tính từ ngày bạn được kích hoạt vào khóa. Quá hạn bạn vẫn nộp được nhưng bài được ghi nhận là nộp muộn."
+msgstr "If the instructor sets deadlines, each week of the course has one, counted from the day you were activated in the course. You can still submit after the deadline, but it will be marked late."
+
+msgid "Tùy bài: giảng viên hoặc trung tâm có thể giới hạn số lần làm và thời gian làm bài. Màn hình trước khi bắt đầu cho biết bạn còn bao nhiêu lượt và bài có giới hạn thời gian hay không."
+msgstr "It depends on the test: the instructor or center may limit attempts and time. The screen before you start shows how many attempts you have left and whether the test is timed."
+
+msgid "Không tìm thấy câu hỏi phù hợp."
+msgstr "No matching questions found."
+
+msgid "Chưa tìm được câu trả lời?"
+msgstr "Still can't find an answer?"
+
+msgid "Gửi tin nhắn cho trung tâm, chúng tôi sẽ trả lời qua email của bạn."
+msgstr "Send the center a message and we will reply by email."
+
+# Liên hệ
+msgid "Liên hệ – EngPro"
+msgstr "Contact – EngPro"
+
+msgid "Email nhận trả lời"
+msgstr "Reply-to email"
+
+msgid "Chủ đề"
+msgstr "Topic"
+
+msgid "Tài khoản, đăng nhập"
+msgstr "Account, login"
+
+msgid "Khóa học, bài học"
+msgstr "Courses, lessons"
+
+msgid "Lỗi kỹ thuật"
+msgstr "Technical issue"
+
+msgid "Nội dung"
+msgstr "Message"
+
+msgid "Gửi tin nhắn"
+msgstr "Send message"
+
+msgid "Xem nhanh câu trả lời"
+msgstr "Quick answers"
+
+msgid "Chuyển khoản xong bao lâu được vào học?"
+msgstr "How soon can I start after a bank transfer?"
+
+msgid "Vì sao chưa làm được bài kiểm tra?"
+msgstr "Why can't I take the quiz yet?"
+
+msgid "Mở Trung tâm trợ giúp →"
+msgstr "Open the Help center →"
+
+msgid "Khi nào có trả lời?"
+msgstr "When will I get a reply?"
+
+msgid "Tin nhắn được chuyển tới bộ phận hỗ trợ của trung tâm. Câu trả lời hiện ở mục Tin nhắn của tôi bên dưới và được gửi kèm qua email. Với các vấn đề về thanh toán, hãy chuẩn bị ảnh chụp giao dịch."
+msgstr "Your message goes to the center's support team. Replies appear under My messages below and are also sent by email. For payment issues, please have a screenshot of the transaction ready."
+
+msgid "Tin nhắn của tôi"
+msgstr "My messages"
+
+msgid "Trao đổi với trung tâm ngay trong từng cuộc trò chuyện. Vấn đề khác hẳn thì gửi yêu cầu mới."
+msgstr "Chat with the center in each conversation. For a different issue, send a new request."
+
+msgid "Gửi yêu cầu mới"
+msgstr "New request"
+
+msgid "Mô tả vấn đề của bạn. Với thanh toán, hãy ghi tên khóa học và thời gian chuyển khoản."
+msgstr "Describe your issue. For payments, include the course name and when you transferred."
+
+msgid "Đang chờ trả lời"
+msgstr "Awaiting reply"
+
+msgid "Đã trả lời"
+msgstr "Replied"
+
+msgid "Hỏi thêm"
+msgstr "Follow up"
+
+msgid "Nhập tin nhắn..."
+msgstr "Type a message..."
+
+msgid "Không gửi được"
+msgstr "Could not send"
+
+msgid "Nội dung cần ít nhất 10 ký tự"
+msgstr "The message needs at least 10 characters"
+
+msgid "Gửi thất bại"
+msgstr "Sending failed"
+
+msgid "Đã gửi tin nhắn. Câu trả lời sẽ hiện ở mục Tin nhắn của tôi bên dưới và gửi kèm qua email"
+msgstr "Message sent. The reply will appear under My messages below and also by email"
+
+msgid "Đã gửi tin nhắn. Trung tâm sẽ trả lời qua email"
+msgstr "Message sent. The center will reply by email"
+
+msgid "Trung tâm EngPro"
+msgstr "EngPro center"
+
+msgid "Bạn"
+msgstr "You"
+
+# Test thử, luyện đề
+msgid "Bài Test Thử – EngPro"
+msgstr "Mock tests – EngPro"
+
+msgid "Trung Tâm Thi Thử"
+msgstr "Mock Test Center"
+
+msgid "Làm bài thi có tính giờ theo cấu trúc IELTS, TOEFL, TOEIC. Nộp bài xong bạn xem ngay điểm, đáp án từng câu và điểm quy đổi ước tính theo thang của kỳ thi."
+msgstr "Take timed tests in the IELTS, TOEFL and TOEIC format. After submitting, you instantly see your score, every answer and an estimated score on the official scale."
+
+msgid "Lưu ý:"
+msgstr "Note:"
+
+msgid "đề thi thử thường giới hạn số lượt làm để điểm phản ánh đúng trình độ, nên hãy làm trong môi trường yên tĩnh và đủ thời gian. Muốn luyện một dạng bài nhiều lần, hãy vào"
+msgstr "mock tests usually limit attempts so your score reflects your real level, so take them somewhere quiet with enough time. To practice one question type many times, go to the"
+
+msgid "Đang tải bài test thử..."
+msgstr "Loading mock tests..."
+
+msgid "Bài được tính giờ trên máy chủ và tự lưu đáp án. Nếu lỡ tải lại trang, bạn làm tiếp được lượt đang dở."
+msgstr "The timer runs on the server and your answers are saved automatically. If you reload the page, you can continue your attempt."
+
+msgid "Bắt đầu"
+msgstr "Start"
+
+msgid "Lọc theo kỳ thi"
+msgstr "Filter by exam"
+
+msgid "Không giới hạn giờ"
+msgstr "No time limit"
+
+msgid "Phần nghe"
+msgstr "Listening"
+
+msgid "Phần đọc"
+msgstr "Reading"
+
+msgid "đạt"
+msgstr "passed"
+
+msgid "chưa đạt"
+msgstr "not passed"
+
+msgid "Làm tiếp"
+msgstr "Continue"
+
+msgid "Thi lại"
+msgstr "Retake"
+
+msgid "Bắt đầu thi thử"
+msgstr "Start mock test"
+
+msgid "câu"
+msgstr "questions"
+
+#, python-brace-format
+msgid "Đạt từ {0}%"
+msgstr "Pass mark {0}%"
+
+#, python-brace-format
+msgid "đạt từ {0}%"
+msgstr "pass mark {0}%"
+
+msgid "1 người đã làm"
+msgstr "1 person has taken this"
+
+#, python-brace-format
+msgid "{0} người đã làm"
+msgstr "{0} people have taken this"
+
+msgid "Chưa có bài test thử nào. Vui lòng quay lại sau."
+msgstr "No mock tests yet. Please check back later."
+
+#, python-brace-format
+msgid "Bắt đầu \"{*0}\"?"
+msgstr "Start \"{0}\"?"
+
+#, python-brace-format
+msgid "{0} câu hỏi · {*1}"
+msgstr "{0} questions · {1}"
+
+msgid "Không giới hạn số lượt làm"
+msgstr "Unlimited attempts"
+
+#, python-brace-format
+msgid "Bạn còn {0} lượt làm, tính cả lượt này"
+msgstr "You have {0} attempts left, including this one"
+
+msgid "Luyện Đề – EngPro"
+msgstr "Practice – EngPro"
+
+msgid "Bộ đề phân loại theo kỳ thi, kỹ năng và độ khó. Nộp bài xong xem ngay đáp án từng câu, làm lại để theo dõi điểm tiến bộ qua từng lần."
+msgstr "Practice sets organized by exam, skill and difficulty. See every answer right after submitting, and retake them to track your progress."
+
+msgid "Của tôi"
+msgstr "Mine"
+
+msgid "Chưa làm"
+msgstr "Not started"
+
+msgid "Đã làm"
+msgstr "Completed"
+
+msgid "Đang làm dở"
+msgstr "In progress"
+
+msgid "Tìm kiếm"
+msgstr "Search"
+
+msgid "Đặt lại"
+msgstr "Reset"
+
+msgid "Đang tải bộ đề..."
+msgstr "Loading practice sets..."
+
+msgid "Không tìm thấy bộ đề nào phù hợp"
+msgstr "No matching practice sets"
+
+msgid "Đặt lại bộ lọc"
+msgstr "Reset filters"
+
+msgid "Tên đề, chủ đề..."
+msgstr "Set name, topic..."
+
+msgid "Làm lại"
+msgstr "Retake"
+
+msgid "Làm bài"
+msgstr "Start"
+
+msgid "1 câu"
+msgstr "1 question"
+
+#, python-brace-format
+msgid "{0} câu"
+msgstr "{0} questions"
+
+#, python-brace-format
+msgid "Đã làm {0} lần · cao nhất"
+msgstr "Taken {0} times · best"
+
+msgid "· gần nhất"
+msgstr "· latest"
+
+msgid "1 người đã luyện đề này"
+msgstr "1 person has practiced this set"
+
+#, python-brace-format
+msgid "{0} người đã luyện đề này"
+msgstr "{0} people have practiced this set"
+
+#, python-brace-format
+msgid "Hiển thị {0} / {1} bộ đề"
+msgstr "Showing {0} / {1} sets"
+
+msgid "Chưa có bộ đề nào. Vui lòng quay lại sau."
+msgstr "No practice sets yet. Please check back later."
+
+msgid "Listening"
+msgstr "Listening"
+
+msgid "Full Test"
+msgstr "Full test"
+
+# Test xếp loại
+msgid "Test Xếp Loại – EngPro"
+msgstr "Placement test – EngPro"
+
+msgid "Bài Test Xếp Loại"
+msgstr "Placement Test"
+
+msgid "Làm bài kiểm tra ngắn để xác định trình độ hiện tại và nhận gợi ý band học phù hợp nhất với bạn."
+msgstr "Take a short test to find your current level and get the band that suits you best."
+
+msgid "Lần xếp loại gần nhất"
+msgstr "Latest placement"
+
+msgid "Xem lịch sử"
+msgstr "View history"
+
+msgid "Bạn muốn xếp loại cho kỳ thi nào?"
+msgstr "Which exam do you want to be placed for?"
+
+msgid "Thông tin bài test xếp loại"
+msgstr "About the placement test"
+
+msgid "20 câu hỏi"
+msgstr "20 questions"
+
+msgid "Trắc nghiệm 4 đáp án"
+msgstr "Multiple choice, 4 options"
+
+msgid "15–20 phút"
+msgstr "15–20 minutes"
+
+msgid "Không giới hạn thời gian"
+msgstr "No time limit"
+
+msgid "Đa kỹ năng"
+msgstr "Multiple skills"
+
+msgid "Ngữ pháp, từ vựng, đọc hiểu"
+msgstr "Grammar, vocabulary, reading"
+
+msgid "Kết quả tức thì"
+msgstr "Instant results"
+
+msgid "Band tham khảo và khóa học gợi ý"
+msgstr "Estimated band and course suggestions"
+
+msgid "Bắt đầu bài test xếp loại"
+msgstr "Start the placement test"
+
+msgid "Vui lòng chọn kỳ thi trước khi bắt đầu"
+msgstr "Please choose an exam before starting"
+
+#, python-brace-format
+msgid "{*0} · Câu {1} / {2}"
+msgstr "{0} · Question {1} / {2}"
+
+msgid "← Câu trước"
+msgstr "← Previous"
+
+msgid "Câu tiếp →"
+msgstr "Next →"
+
+msgid "Kết quả xếp loại"
+msgstr "Placement result"
+
+msgid "Số câu đúng"
+msgstr "Correct answers"
+
+msgid "Band tham khảo"
+msgstr "Estimated band"
+
+msgid "Phân tích theo kỹ năng"
+msgstr "Breakdown by skill"
+
+msgid "Làm lại bài test"
+msgstr "Retake the test"
+
+msgid "Khóa học gợi ý cho bạn"
+msgstr "Suggested courses"
+
+msgid "Đang tải câu hỏi..."
+msgstr "Loading questions..."
+
+msgid "Không tải được câu hỏi, vui lòng thử lại"
+msgstr "Could not load the questions, please try again"
+
+#, python-brace-format
+msgid "Đã trả lời {0}/{1}"
+msgstr "Answered {0}/{1}"
+
+msgid "Nộp bài ✓"
+msgstr "Submit ✓"
+
+#, python-brace-format
+msgid "Bạn còn {0} câu chưa trả lời, các câu này sẽ tính là sai. Nộp bài?"
+msgstr "You have {0} unanswered questions, which will be marked wrong. Submit?"
+
+msgid "Đang chấm..."
+msgstr "Grading..."
+
+msgid "Không nộp được bài, vui lòng thử lại"
+msgstr "Could not submit, please try again"
+
+#, python-brace-format, python-format
+msgid "{0}% câu đúng"
+msgstr "{0}% correct"
+
+msgid "Gợi ý khóa trình độ"
+msgstr "Suggested level"
+
+msgid "Kết quả đã được lưu vào Kết quả học tập."
+msgstr "Your result has been saved to My results."
+
+msgid "Bạn chưa đăng nhập nên kết quả chưa được lưu."
+msgstr "You are not logged in, so the result has not been saved."
+
+msgid "Đăng nhập để lưu kết quả"
+msgstr "Log in to save your result"
+
+msgid "Kết quả chỉ được lưu cho tài khoản học viên."
+msgstr "Results are saved for student accounts only."
+
+#, python-brace-format
+msgid "Ưu tiên các khóa {*0} trình độ {*1}"
+msgstr "Showing {0} courses at the {1} level first"
+
+#, python-brace-format
+msgid "Hiện chưa có khóa {*0} nào đang mở. Hãy quay lại sau nhé."
+msgstr "There are no open {0} courses yet. Please check back later."
+
+#, python-brace-format
+msgid "{*0} · {1} bài giảng · {*2}"
+msgstr "{0} · {1} lectures · {2}"
+
+#, python-brace-format
+msgid "{*0}: band {*1} ({2}/{3} câu) · {*4}"
+msgstr "{0}: band {1} ({2}/{3} correct) · {4}"
+
+msgid "Trình độ cơ bản — cần củng cố nền tảng"
+msgstr "Beginner — the foundations need strengthening"
+
+msgid "Trình độ trung cấp — bạn đã có nền tảng tốt"
+msgstr "Intermediate — you have a solid foundation"
+
+msgid "Trình độ khá — sẵn sàng chinh phục band cao"
+msgstr "Upper-intermediate — ready for a high band"
+
+msgid "Trình độ nâng cao — tiếp tục duy trì và hoàn thiện"
+msgstr "Advanced — keep it up and polish your skills"
+
+msgid "Cần phát triển thêm kỹ năng Academic English"
+msgstr "Academic English skills need more work"
+
+msgid "Trình độ trung khá — hướng tới 90 điểm"
+msgstr "Upper-intermediate — aim for 90"
+
+msgid "Trình độ tốt — chinh phục mốc 100+"
+msgstr "Good level — go for 100+"
+
+msgid "Xuất sắc — luyện thêm chiến lược thi để đạt tối đa"
+msgstr "Excellent — practice exam strategy to reach the top score"
+
+msgid "Cần xây dựng từ vựng văn phòng và ngữ pháp nền"
+msgstr "Build workplace vocabulary and core grammar"
+
+msgid "Trình độ trung cấp — chinh phục 750 điểm"
+msgstr "Intermediate — go for 750"
+
+msgid "Trình độ khá — sẵn sàng mục tiêu 900+"
+msgstr "Upper-intermediate — ready to aim for 900+"
+
+msgid "Xuất sắc — tinh chỉnh tốc độ và chiến lược"
+msgstr "Excellent — fine-tune speed and strategy"
+
+# Kết quả thanh toán VNPay
+msgid "Kết quả thanh toán – EngPro"
+msgstr "Payment result – EngPro"
+
+msgid "Đang kiểm tra giao dịch..."
+msgstr "Checking the transaction..."
+
+msgid "Không xác thực được giao dịch"
+msgstr "Could not verify the transaction"
+
+msgid "Dữ liệu trả về không đúng chữ ký của VNPay nên không được ghi nhận. Nếu tài khoản của bạn đã bị trừ tiền, hãy liên hệ trung tâm."
+msgstr "The returned data did not match VNPay's signature, so it was not recorded. If you have been charged, please contact the center."
+
+msgid "Xem lịch sử thanh toán"
+msgstr "View payment history"
+
+msgid "Đăng nhập để xem kết quả thanh toán."
+msgstr "Log in to see the payment result."
+
+msgid "Khóa học:"
+msgstr "Course:"
+
+msgid "Số tiền:"
+msgstr "Amount:"
+
+msgid "Mã đơn"
+msgstr "Order ID"
+
+msgid "Thanh toán thành công"
+msgstr "Payment successful"
+
+msgid "Khóa học đã được kích hoạt, bạn có thể vào học ngay."
+msgstr "Your course is active and you can start learning now."
+
+msgid "Vào học ngay"
+msgstr "Start learning"
+
+msgid "Thanh toán chưa thành công"
+msgstr "Payment unsuccessful"
+
+#, python-brace-format
+msgid "{*0} Bạn chưa bị trừ tiền cho giao dịch này."
+msgstr "{0} You have not been charged for this transaction."
+
+msgid "Thử thanh toán lại"
+msgstr "Try paying again"
+
+msgid "Về trang khóa học"
+msgstr "Back to the course"
+
+msgid "Đang chờ VNPay xác nhận"
+msgstr "Waiting for VNPay confirmation"
+
+msgid "Nếu bạn đã thanh toán, khóa học sẽ được kích hoạt ngay khi VNPay gửi xác nhận."
+msgstr "If you have paid, the course will be activated as soon as VNPay confirms."
+
+msgid "Kiểm tra lại"
+msgstr "Check again"
+
+msgid "Không tìm thấy giao dịch"
+msgstr "Transaction not found"
+
+# Học tập của tôi
+msgid "Học tập của tôi – EngPro"
+msgstr "My learning – EngPro"
+
+msgid "Xin chào"
+msgstr "Hello"
+
+msgid "Đang tải khóa học của bạn..."
+msgstr "Loading your courses..."
+
+msgid "Hạn nộp sắp tới"
+msgstr "Upcoming deadlines"
+
+msgid "Tháng"
+msgstr "Month"
+
+msgid "Ngày có học (xem video hoặc làm bài)"
+msgstr "Study day (watched a video or took a quiz)"
+
+msgid "Hạn nộp bài kiểm tra"
+msgstr "Quiz deadline"
+
+msgid "4 tuần gần đây"
+msgstr "Last 4 weeks"
+
+msgid "Ngày có học"
+msgstr "Study days"
+
+msgid "Phút xem video"
+msgstr "Minutes of video"
+
+msgid "Bài giảng hoàn thành"
+msgstr "Lectures completed"
+
+msgid "Lượt làm bài"
+msgstr "Attempts"
+
+msgid "Xem kết quả học tập"
+msgstr "View my results"
+
+msgid "Tháng trước"
+msgstr "Previous month"
+
+msgid "Tháng sau"
+msgstr "Next month"
+
+msgid "Đang học"
+msgstr "In progress"
+
+msgid "Đã hoàn thành"
+msgstr "Completed"
+
+msgid "Chờ kích hoạt"
+msgstr "Pending activation"
+
+msgid "buổi sáng"
+msgstr "morning"
+
+msgid "buổi trưa"
+msgstr "afternoon"
+
+msgid "buổi chiều"
+msgstr "afternoon"
+
+msgid "buổi tối"
+msgstr "evening"
+
+#, python-brace-format
+msgid "Chào {*0}, {*1}"
+msgstr "Good {0}, {1}"
+
+#, python-brace-format
+msgid "Bạn đang học {0} khóa và đã hoàn thành {1} khóa. Học đều mỗi ngày để lên band nhanh hơn."
+msgstr "You are taking {0} courses and have completed {1}. Study a little every day to raise your band faster."
+
+msgid "Bạn chưa đăng ký khóa học nào. Chọn một khóa học phù hợp với band điểm để bắt đầu."
+msgstr "You have not enrolled in any course yet. Pick one that fits your band score to get started."
+
+#, python-brace-format, python-format
+msgid "Khóa học · {0}% hoàn thành · {1}/{2} bài giảng"
+msgstr "Course · {0}% complete · {1}/{2} lectures"
+
+msgid "Giảng viên đang cập nhật bài giảng cho khóa học này."
+msgstr "The instructor is adding lectures to this course."
+
+#, python-brace-format
+msgid "Bài kiểm tra: {*0}"
+msgstr "Quiz: {0}"
+
+#, python-brace-format
+msgid "Bài {0}: {*1}"
+msgstr "Lecture {0}: {1}"
+
+msgid "Video bài giảng"
+msgstr "Video lecture"
+
+msgid "Bài giảng"
+msgstr "Lecture"
+
+msgid "Bạn đã học xong tất cả bài giảng"
+msgstr "You have finished all lectures"
+
+msgid "Xem kết quả"
+msgstr "View results"
+
+msgid "Ôn lại"
+msgstr "Review"
+
+msgid "Đang chờ xác nhận chuyển khoản"
+msgstr "Waiting for transfer confirmation"
+
+msgid "Đang chờ duyệt đăng ký"
+msgstr "Waiting for enrollment approval"
+
+msgid "Khóa học sẽ được kích hoạt sau khi trung tâm xác nhận đã nhận học phí."
+msgstr "The course will be activated once the center confirms your payment."
+
+msgid "Khóa học sẽ được kích hoạt sau khi trung tâm duyệt."
+msgstr "The course will be activated once the center approves it."
+
+msgid "Đăng ký bị từ chối"
+msgstr "Enrollment rejected"
+
+msgid "Nếu bạn đã chuyển khoản, hãy liên hệ trung tâm để được hỗ trợ."
+msgstr "If you have already transferred the money, please contact the center for help."
+
+msgid "Khóa học đang tạm dừng"
+msgstr "Course paused"
+
+msgid "Liên hệ trung tâm để tiếp tục học."
+msgstr "Contact the center to continue learning."
+
+#, python-brace-format
+msgid "Đăng ký ngày {*0} · Học phí {*1}"
+msgstr "Enrolled on {0} · Tuition {1}"
+
+msgid "Bạn không có khóa học nào đang học."
+msgstr "You are not taking any courses right now."
+
+msgid "Khám phá khóa học"
+msgstr "Explore courses"
+
+msgid "Bạn chưa hoàn thành khóa học nào. Cố lên nhé!"
+msgstr "You have not completed any courses yet. Keep going!"
+
+msgid "Không có đăng ký nào đang chờ kích hoạt."
+msgstr "No enrollments are waiting for activation."
+
+#, python-brace-format
+msgid "Tuần {0} · {*1}"
+msgstr "Week {0} · {1}"
+
+msgid "Có hạn nộp bài kiểm tra"
+msgstr "Quiz due"
+
+# Trang học khóa học
+msgid "Học khóa học – EngPro"
+msgstr "Course – EngPro"
+
+msgid "Hồ sơ"
+msgstr "Profile"
+
+msgid "0 bài giảng"
+msgstr "0 lectures"
+
+msgid "Tiến độ"
+msgstr "Progress"
+
+msgid "Chọn bài giảng để bắt đầu"
+msgstr "Choose a lecture to begin"
+
+msgid "Chọn một bài giảng từ danh sách bên trái để bắt đầu học."
+msgstr "Pick a lecture from the list on the left to start learning."
+
+msgid "Bài giảng này chưa có video."
+msgstr "This lecture has no video yet."
+
+msgid "Đã xem 0% video"
+msgstr "Watched 0% of the video"
+
+msgid "Tiêu đề bài giảng"
+msgstr "Lecture title"
+
+msgid "Thời lượng"
+msgstr "Duration"
+
+msgid "Bài trước"
+msgstr "Previous"
+
+msgid "Bài tiếp theo"
+msgstr "Next lecture"
+
+msgid "Hỏi đáp"
+msgstr "Q&A"
+
+msgid "Đặt câu hỏi về bài giảng này, giảng viên sẽ trả lời và bạn nhận thông báo qua chuông."
+msgstr "Ask a question about this lecture. The instructor will answer and you will be notified via the bell."
+
+msgid "Chưa có bài giảng nào"
+msgstr "No lectures yet"
+
+msgid "Giảng viên chưa thêm bài giảng. Vui lòng quay lại sau."
+msgstr "The instructor has not added any lectures. Please check back later."
+
+msgid "Trợ lý học tập AI"
+msgstr "AI study assistant"
+
+msgid "Bạn muốn hỏi gì về bài này?"
+msgstr "What would you like to ask about this lesson?"
+
+msgid "Gửi câu hỏi"
+msgstr "Send question"
+
+msgid "Trợ lý đọc tài liệu của bài học để trả lời, nhưng không xem được video và không đưa đáp án bài kiểm tra, cũng không viết hộ bài. Cần chắc chắn thì hỏi giảng viên ở mục Hỏi đáp."
+msgstr "The assistant reads the lesson materials to answer, but it cannot watch the video, will not give quiz answers and will not write your essays. For a definite answer, ask the instructor in the Q&A section."
+
+msgid "Chấm sao và nhận xét khóa học"
+msgstr "Rate and review this course"
+
+msgid "Ví dụ: dạng câu True/False/Not Given nên làm thế nào cho nhanh?"
+msgstr "Example: how can I answer True/False/Not Given questions faster?"
+
+msgid "bài giảng"
+msgstr "lectures"
+
+msgid "Chưa có bài giảng"
+msgstr "No lectures yet"
+
+msgid "Quá hạn"
+msgstr "Overdue"
+
+msgid "Sắp đến hạn"
+msgstr "Due soon"
+
+msgid "Có bài kiểm tra"
+msgstr "Has a quiz"
+
+msgid "Có tài liệu"
+msgstr "Has materials"
+
+#, python-brace-format
+msgid "Hoàn thành bài kiểm tra \"{*0}\" để mở khóa"
+msgstr "Complete the quiz \"{0}\" to unlock"
+
+msgid "Làm bài kiểm tra trước"
+msgstr "Take the previous quiz first"
+
+#, python-brace-format
+msgid "Cần hoàn thành bài kiểm tra \"{*0}\" để tiếp tục"
+msgstr "Complete the quiz \"{0}\" to continue"
+
+#, python-brace-format
+msgid "Đã đạt · hạn {*0}"
+msgstr "Passed · due {0}"
+
+#, python-brace-format
+msgid "Hạn nộp: {*0} · {*1}"
+msgstr "Due: {0} · {1}"
+
+msgid "Chưa có câu hỏi"
+msgstr "No questions yet"
+
+#, python-brace-format
+msgid "Xem đủ {0}% video"
+msgstr "Watch {0}% of the video"
+
+#, python-brace-format
+msgid "Xem ít nhất {0}% video để mở bài kiểm tra"
+msgstr "Watch at least {0}% of the video to unlock the quiz"
+
+#, python-brace-format
+msgid "{0} câu · {1} phút · Đạt {2}%"
+msgstr "{0} questions · {1} min · pass {2}%"
+
+#, python-brace-format
+msgid "Tài liệu bài học ({0})"
+msgstr "Lesson materials ({0})"
+
+msgid "Nhận xét của giảng viên"
+msgstr "Instructor's feedback"
+
+msgid "Không phát được video. Vui lòng tải lại trang hoặc báo giảng viên."
+msgstr "The video cannot be played. Please reload the page or tell your instructor."
+
+msgid "Bạn đã xem đủ video, giờ có thể làm bài kiểm tra!"
+msgstr "You have watched enough of the video — the quiz is now unlocked!"
+
+msgid "Bạn đã hoàn thành bài giảng này!"
+msgstr "You have completed this lecture!"
+
+#, python-brace-format
+msgid "Đã xem {0}% video"
+msgstr "Watched {0}% of the video"
+
+msgid "Đã xem đủ video"
+msgstr "Video watched"
+
+#, python-brace-format
+msgid "Xem tối thiểu {0}% để {*1}"
+msgstr "Watch at least {0}% to {1}"
+
+msgid "mở bài kiểm tra"
+msgstr "unlock the quiz"
+
+msgid "hoàn thành bài giảng"
+msgstr "complete the lecture"
+
+msgid "Bạn viết câu hỏi dài hơn một chút nhé."
+msgstr "Please write a slightly longer question."
+
+msgid "Trợ lý đang trả lời..."
+msgstr "The assistant is answering..."
+
+#, python-brace-format
+msgid "Còn {0} lượt hỏi hôm nay"
+msgstr "{0} questions left today"
+
+msgid "Trợ lý không viết bài thay bạn, dưới đây là cách tự làm."
+msgstr "The assistant will not write it for you — here is how to do it yourself."
+
+msgid "Câu này thuộc bài kiểm tra nên trợ lý không đưa đáp án, chỉ hướng dẫn cách làm. Nộp bài xong, vào Kết quả học tập bấm nút giải thích để biết vì sao sai."
+msgstr "This question is part of a quiz, so the assistant only explains the method, not the answer. After submitting, open My results and use the explain button to see why an answer was wrong."
+
+msgid "Chưa có câu hỏi nào cho bài giảng này. Bạn có thể là người hỏi đầu tiên."
+msgstr "No questions about this lecture yet. Be the first to ask."
+
+msgid "Đã dựa trên tài liệu của bài học"
+msgstr "Based on the lesson materials"
+
+msgid "Ví dụ"
+msgstr "Example"
+
+msgid "Ý chính"
+msgstr "Key points"
+
+msgid "Hỏi giảng viên"
+msgstr "Ask the instructor"
+
+# Hỏi đáp dưới bài giảng (js/lecture-qa.js)
+msgid "Chờ giảng viên trả lời"
+msgstr "Waiting for the instructor"
+
+msgid "Giảng viên đã trả lời"
+msgstr "Instructor replied"
+
+msgid "Đã hiểu"
+msgstr "Got it"
+
+msgid "Trả lời"
+msgstr "Reply"
+
+msgid "Bạn chưa hiểu phần nào trong bài?"
+msgstr "Which part of the lesson is unclear?"
+
+msgid "Ví dụ: Vì sao câu này dùng thì hiện tại hoàn thành mà không dùng quá khứ đơn?"
+msgstr "Example: why does this sentence use the present perfect instead of the past simple?"
+
+msgid "Xóa câu hỏi này cùng các trả lời?"
+msgstr "Delete this question and its replies?"
+
+msgid "Xóa trả lời này?"
+msgstr "Delete this reply?"
+
+msgid "Đang tải hỏi đáp..."
+msgstr "Loading Q&A..."
+
+# Làm bài
+msgid "Làm bài – EngPro"
+msgstr "Test – EngPro"
+
+msgid "Đang tải đề thi..."
+msgstr "Loading the test..."
+
+msgid "Không thể tải bài thi"
+msgstr "Could not load the test"
+
+msgid "Bắt đầu làm bài"
+msgstr "Start the test"
+
+msgid "Thoát"
+msgstr "Exit"
+
+msgid "Không giới hạn"
+msgstr "Unlimited"
+
+msgid "Bạn đang làm tiếp lượt trước: các đáp án đã chọn vẫn được giữ nguyên."
+msgstr "You are continuing your previous attempt: your chosen answers are kept."
+
+msgid "Câu"
+msgstr "Question"
+
+msgid "Đã trả lời:"
+msgstr "Answered:"
+
+msgid "Câu 1"
+msgstr "Question 1"
+
+#, python-brace-format
+msgid "Câu {0}"
+msgstr "Question {0}"
+
+msgid "Câu trước"
+msgstr "Previous"
+
+msgid "Câu sau"
+msgstr "Next"
+
+msgid "Nộp bài"
+msgstr "Submit"
+
+msgid "điểm"
+msgstr "points"
+
+msgid "Hết giờ làm bài: bài được nộp tự động theo các đáp án đã lưu trước khi hết giờ."
+msgstr "Time is up: your test was submitted automatically with the answers saved before time ran out."
+
+msgid "Câu đúng"
+msgstr "Correct"
+
+msgid "Câu sai"
+msgstr "Wrong"
+
+msgid "Điểm đạt"
+msgstr "Pass mark"
+
+msgid "Xem đáp án"
+msgstr "View answers"
+
+msgid "Học tiếp"
+msgstr "Keep learning"
+
+msgid "Xem lại đáp án"
+msgstr "Review answers"
+
+msgid "Nộp bài?"
+msgstr "Submit the test?"
+
+msgid "Vui lòng đăng nhập để làm bài."
+msgstr "Please log in to take the test."
+
+msgid "Chưa đăng ký khóa học"
+msgstr "Not enrolled in the course"
+
+msgid "Chưa xem đủ video bài giảng"
+msgstr "You have not watched enough of the lecture video"
+
+msgid "Bài thi chưa sẵn sàng"
+msgstr "The test is not ready yet"
+
+msgid "Bài thi không tồn tại."
+msgstr "This test does not exist."
+
+msgid "Thiếu tham số"
+msgstr "Missing parameter"
+
+msgid "URL không hợp lệ."
+msgstr "Invalid URL."
+
+msgid "Bài kiểm tra khóa học"
+msgstr "Course quiz"
+
+msgid "Test thử"
+msgstr "Mock test"
+
+msgid "Số câu"
+msgstr "Questions"
+
+msgid "1 phần nghe/đọc"
+msgstr "1 listening/reading section"
+
+#, python-brace-format
+msgid "{0} phần nghe/đọc"
+msgstr "{0} listening/reading sections"
+
+msgid "câu hỏi"
+msgstr "questions"
+
+msgid "Thời gian"
+msgstr "Time"
+
+msgid "Tự do"
+msgstr "Untimed"
+
+msgid "tính từ lúc bắt đầu"
+msgstr "from when you start"
+
+msgid "không giới hạn"
+msgstr "unlimited"
+
+msgid "Lượt làm"
+msgstr "Attempts"
+
+#, python-brace-format
+msgid "còn {0} lượt"
+msgstr "{0} attempts left"
+
+msgid "không giới hạn lượt"
+msgstr "unlimited attempts"
+
+msgid "Điểm cao nhất"
+msgstr "Best score"
+
+msgid "Không giới hạn thời gian, bạn có thể làm dần và quay lại sau."
+msgstr "No time limit — you can work through it and come back later."
+
+msgid "Đáp án được"
+msgstr "Answers are"
+
+msgid "lưu tự động"
+msgstr "saved automatically"
+
+msgid ". Lỡ tải lại trang hoặc mất mạng, mở lại bài để làm tiếp."
+msgstr ". If you reload or lose your connection, reopen the test to continue."
+
+msgid "Được làm tối đa"
+msgstr "You can take it up to"
+
+msgid "1 lần"
+msgstr "1 time"
+
+#, python-brace-format
+msgid "{0} lần"
+msgstr "{0} times"
+
+msgid "thứ tự câu hỏi"
+msgstr "question order"
+
+msgid "thứ tự đáp án"
+msgstr "answer order"
+
+msgid "Mỗi lượt làm có"
+msgstr "Each attempt has a different"
+
+msgid "khác nhau."
+msgstr "."
+
+#, python-brace-format
+msgid "Mỗi lượt làm có {*0} khác nhau."
+msgstr "Each attempt has a different {0}."
+
+msgid "Lần gần nhất:"
+msgstr "Latest attempt:"
+
+msgid "Xem lại bài làm"
+msgstr "Review attempt"
+
+msgid "Bạn đang làm dở bài này. Bấm Làm tiếp để tiếp tục với các đáp án đã lưu."
+msgstr "You have an unfinished attempt. Click Continue to resume with your saved answers."
+
+#, python-brace-format
+msgid "Bạn đang làm dở bài này, còn {*0}. Bấm Làm tiếp để tiếp tục với các đáp án đã lưu."
+msgstr "You have an unfinished attempt with {0} remaining. Click Continue to resume with your saved answers."
+
+msgid "Lượt làm trước vừa hết giờ. Bấm Nộp bài để nộp theo các đáp án đã lưu."
+msgstr "Your previous attempt ran out of time. Click Submit to submit your saved answers."
+
+msgid "Đã hết lượt làm bài"
+msgstr "No attempts left"
+
+#, python-brace-format
+msgid "Bắt đầu làm bài? Bạn có {0} phút và đồng hồ bắt đầu chạy ngay."
+msgstr "Start the test? You have {0} minutes and the timer starts right away."
+
+msgid "Vui lòng đăng nhập để xem bài làm."
+msgstr "Please log in to see your attempt."
+
+msgid "Không xem lại được bài làm"
+msgstr "Cannot review this attempt"
+
+msgid "Không tìm thấy lần làm bài này."
+msgstr "This attempt was not found."
+
+msgid "– Xem lại bài làm"
+msgstr "– Review"
+
+#, python-brace-format
+msgid "{0} / {1} câu đúng · làm lúc {*2}"
+msgstr "{0} / {1} correct · taken {2}"
+
+msgid "Về trang kết quả"
+msgstr "Back to results"
+
+#, python-brace-format
+msgid "Hạn nộp: {*0}"
+msgstr "Due: {0}"
+
+msgid ". Bạn vẫn nộp được, bài sẽ được ghi nhận là nộp muộn."
+msgstr ". You can still submit, but it will be marked late."
+
+msgid "Một vài đáp án chưa kịp lưu. Bạn có chắc muốn rời trang?"
+msgstr "Some answers have not been saved yet. Are you sure you want to leave?"
+
+msgid "Chưa lưu được, đang thử lại"
+msgstr "Not saved yet, retrying"
+
+msgid "Lượt làm bài này đã được nộp. Trang sẽ tải lại để hiện kết quả mới nhất."
+msgstr "This attempt has already been submitted. The page will reload to show the latest result."
+
+msgid "Điền từ"
+msgstr "Fill in the blank"
+
+msgid "True – Đúng"
+msgstr "True"
+
+msgid "False – Sai"
+msgstr "False"
+
+msgid "Not Given – Không có thông tin"
+msgstr "Not Given"
+
+msgid "Bài đọc"
+msgstr "Reading passage"
+
+msgid "Phần này chưa có file nghe."
+msgstr "This section has no audio file yet."
+
+msgid "Không phát được file nghe"
+msgstr "The audio cannot be played"
+
+msgid "Nghe không giới hạn"
+msgstr "Unlimited plays"
+
+#, python-brace-format
+msgid "Đang nghe lượt {0}/{1} · không tua được"
+msgstr "Playing {0}/{1} · seeking disabled"
+
+msgid "Đã hết lượt nghe"
+msgstr "No plays left"
+
+#, python-brace-format
+msgid "Còn {0} lượt nghe · không tua được"
+msgstr "{0} plays left · seeking disabled"
+
+msgid "Điền vào đây"
+msgstr "Type your answer"
+
+#, python-brace-format
+msgid "Bạn đã trả lời {0} / {1} câu hỏi."
+msgstr "You have answered {0} / {1} questions."
+
+#, python-brace-format
+msgid "Còn {0} câu chưa trả lời sẽ bị tính sai."
+msgstr "{0} unanswered questions will be marked wrong."
+
+msgid "Đang nộp..."
+msgstr "Submitting..."
+
+msgid "Hết giờ làm bài, đang nộp bài..."
+msgstr "Time is up, submitting..."
+
+msgid "Chưa nộp được bài, đang thử lại..."
+msgstr "Could not submit yet, retrying..."
+
+msgid "Nộp bài thất bại:"
+msgstr "Submission failed:"
+
+msgid ". Vui lòng thử lại."
+msgstr ". Please try again."
+
+msgid "Đạt yêu cầu"
+msgstr "Passed"
+
+msgid "Chưa đạt"
+msgstr "Not passed"
+
+msgid "Nộp muộn"
+msgstr "Late"
+
+msgid "Nộp đúng hạn"
+msgstr "On time"
+
+msgid "· hạn"
+msgstr "· due"
+
+#, python-brace-format
+msgid "{0} / {1} câu đúng"
+msgstr "{0} / {1} correct"
+
+#, python-brace-format
+msgid "(thang {*0}, chỉ để tham khảo)"
+msgstr "({0} scale, for reference only)"
+
+#, python-brace-format
+msgid "Đã làm {0}/{1} lượt · điểm cao nhất {2}%"
+msgstr "Attempts {0}/{1} · best score {2}%"
+
+#, python-brace-format
+msgid "Đã làm {0} lượt · điểm cao nhất {1}%"
+msgstr "{0} attempts · best score {1}%"
+
+msgid "Trợ lý AI đang phân tích..."
+msgstr "The AI assistant is analyzing..."
+
+msgid "Trợ lý AI giải thích"
+msgstr "AI explanation"
+
+msgid "Không kết nối được trợ lý AI"
+msgstr "Could not reach the AI assistant"
+
+msgid "Ẩn đáp án"
+msgstr "Hide answers"
+
+msgid "Câu hỏi lẻ"
+msgstr "Standalone questions"
+
+msgid "Xem lại bài đọc"
+msgstr "Review the passage"
+
+msgid "Đáp án được chấp nhận:"
+msgstr "Accepted answers:"
+
+msgid "Đúng"
+msgstr "Correct"
+
+msgid "Sai"
+msgstr "Wrong"
+
+msgid "Bạn chọn"
+msgstr "Your answer"
+
+msgid "Bỏ trống"
+msgstr "Blank"
+
+msgid "AI giải thích đáp án đúng"
+msgstr "AI: explain the correct answer"
+
+msgid "AI giải thích vì sao sai"
+msgstr "AI: explain my mistake"
+
+msgid "Đồng hồ vẫn tiếp tục chạy trong lúc bạn rời trang."
+msgstr "The timer keeps running while you are away."
+
+msgid "Thoát khỏi bài làm? Đáp án đã được lưu, bạn có thể mở lại bài để làm tiếp."
+msgstr "Leave the test? Your answers are saved and you can reopen it to continue."
+
+msgid "Từ vựng cần nhớ"
+msgstr "Vocabulary to remember"
+
+msgid "Mẹo"
+msgstr "Tip"
+
+# Kết quả học tập
+msgid "Kết quả học tập – EngPro"
+msgstr "My results – EngPro"
+
+msgid "Điểm các bài kiểm tra khóa học, bài test thử và luyện đề bạn đã làm."
+msgstr "Scores from your course quizzes, mock tests and practice sets."
+
+msgid "Số đề đã làm"
+msgstr "Tests taken"
+
+msgid "Điểm trung bình"
+msgstr "Average score"
+
+msgid "Tỉ lệ đạt"
+msgstr "Pass rate"
+
+msgid "Tỉ lệ đúng theo kỹ năng"
+msgstr "Accuracy by skill"
+
+msgid "Tính trên từng câu đã làm, câu bỏ trống tính là sai."
+msgstr "Counted per question answered; blank questions count as wrong."
+
+msgid "Tỉ lệ đúng theo dạng câu"
+msgstr "Accuracy by question type"
+
+msgid "Giúp bạn biết dạng bài nào cần luyện thêm."
+msgstr "Shows which question types need more practice."
+
+msgid "Band tham khảo theo từng lần làm bài test xếp loại."
+msgstr "Estimated band from each placement test attempt."
+
+msgid "Làm test xếp loại"
+msgstr "Take the placement test"
+
+msgid "Lịch sử làm bài"
+msgstr "Attempt history"
+
+msgid "câu trong phần nghe"
+msgstr "questions in listening sections"
+
+msgid "câu trong bài đọc"
+msgstr "questions in reading passages"
+
+msgid "ngữ pháp, từ vựng…"
+msgstr "grammar, vocabulary…"
+
+msgid "Trắc nghiệm"
+msgstr "Multiple choice"
+
+msgid "Kiểm tra khóa học"
+msgstr "Course quizzes"
+
+#, python-brace-format
+msgid "Kỹ năng nên ôn thêm: {*0} (đúng {1}%)."
+msgstr "Skill to review: {0} ({1}% correct)."
+
+msgid "Bạn chưa làm bài kiểm tra nào."
+msgstr "You have not taken any tests yet."
+
+msgid "Vào khóa học"
+msgstr "Go to courses"
+
+msgid "Chưa có lượt làm bài nào thuộc loại này."
+msgstr "No attempts of this type yet."
+
+msgid "Lần làm bài này có trước khi hệ thống lưu từng câu trả lời"
+msgstr "This attempt was made before answers were saved question by question"
+
+msgid "Trang này dành cho học viên."
+msgstr "This page is for students."
+
+msgid "Không tải được kết quả học tập."
+msgstr "Could not load your results."
+
+msgid "Bạn chưa làm bài test xếp loại nào. Làm thử 20 câu để biết band hiện tại và khóa học phù hợp."
+msgstr "You have not taken a placement test yet. Try the 20 questions to find your current band and suitable courses."
+
+#, python-brace-format
+msgid "Xem tất cả {0} lần làm"
+msgstr "View all {0} attempts"
+
+msgid "Không tải được kết quả test xếp loại."
+msgstr "Could not load placement results."
+
+msgid "Kết quả"
+msgstr "Result"
+
+msgid "Điểm"
+msgstr "Score"
+
+msgid "Ngày làm"
+msgstr "Date"
+
+msgid "Loại"
+msgstr "Type"
+
+msgid "Tên bài"
+msgstr "Test"
+
+# Trợ lý học tập AI (js/ai-insights.js)
+msgid "Cập nhật nhận xét"
+msgstr "Update feedback"
+
+msgid "Nhận xét quá trình học của tôi"
+msgstr "Review my progress"
+
+msgid "Đang phân tích..."
+msgstr "Analyzing..."
+
+#, python-brace-format
+msgid "Còn {0} lượt hôm nay"
+msgstr "{0} uses left today"
+
+msgid "Đã hết lượt hôm nay"
+msgstr "No uses left today"
+
+msgid "Điểm mạnh"
+msgstr "Strengths"
+
+msgid "Cần cải thiện"
+msgstr "Needs improvement"
+
+msgid "Chưa thấy điểm yếu rõ rệt."
+msgstr "No clear weaknesses yet."
+
+msgid "Nhận xét do AI (Google Gemini) tạo từ điểm số, tỉ lệ đúng và thời gian học của bạn, không kèm họ tên hay email. Nội dung chỉ để tham khảo."
+msgstr "This feedback is generated by AI (Google Gemini) from your scores, accuracy and study time, without your name or email. It is for reference only."
+
+msgid "Kế hoạch 7 ngày"
+msgstr "7-day plan"
+
+msgid "Gợi ý ôn tập"
+msgstr "Study suggestions"
+
+# Thanh toán
+msgid "Thanh toán – EngPro"
+msgstr "Payments – EngPro"
+
+msgid "Học phí được thanh toán bằng chuyển khoản ngân hàng. Khóa học được kích hoạt sau khi trung tâm xác nhận đã nhận tiền. Xem các khóa học bạn đang học tại"
+msgstr "Tuition is paid by bank transfer. Courses are activated once the center confirms receipt. See the courses you are taking in"
+
+msgid "Lịch sử thanh toán"
+msgstr "Payment history"
+
+msgid "Đã thanh toán"
+msgstr "Paid"
+
+msgid "Đang chờ xác nhận"
+msgstr "Awaiting confirmation"
+
+msgid "Chờ xác nhận"
+msgstr "Pending"
+
+msgid "Bị từ chối"
+msgstr "Rejected"
+
+msgid "Tạm dừng"
+msgstr "Paused"
+
+msgid "Chuyển đúng số tiền và nội dung để trung tâm xác nhận nhanh hơn (thường trong 24 giờ)."
+msgstr "Transfer the exact amount with the exact note so the center can confirm faster (usually within 24 hours)."
+
+msgid "QR chuyển khoản"
+msgstr "Transfer QR"
+
+msgid "Ẩn thông tin chuyển khoản"
+msgstr "Hide transfer details"
+
+msgid "Xem thông tin chuyển khoản"
+msgstr "Show transfer details"
+
+msgid "Bạn chưa có giao dịch thanh toán nào."
+msgstr "You have no payments yet."
+
+msgid "Khám phá các khóa học đang mở."
+msgstr "Explore open courses."
+
+msgid "Mã đăng ký"
+msgstr "Enrollment ID"
+
+msgid "Ngày đăng ký"
+msgstr "Enrolled on"
+
+msgid "Trạng thái"
+msgstr "Status"
+
+#, python-brace-format
+msgid "Thanh toán qua VNPay · mã giao dịch {*0}"
+msgstr "Paid via VNPay · transaction ID {0}"
+
+msgid "Lần thanh toán VNPay gần nhất chưa thành công."
+msgstr "The latest VNPay payment was not successful."
+
+msgid "Nếu bạn đã chuyển khoản cho đăng ký này, hãy liên hệ trung tâm để được hỗ trợ."
+msgstr "If you have already transferred money for this enrollment, please contact the center."
+
+# Cài đặt tài khoản
+msgid "Hồ sơ – EngPro"
+msgstr "Account settings – EngPro"
+
+msgid "Đổi ảnh"
+msgstr "Change photo"
+
+msgid "Học viên"
+msgstr "Student"
+
+msgid "Gỡ ảnh"
+msgstr "Remove photo"
+
+msgid "Đã đăng ký"
+msgstr "Enrolled"
+
+msgid "Hoàn thành"
+msgstr "Completed"
+
+msgid "Thông tin cá nhân"
+msgstr "Personal information"
+
+msgid "Tên hiển thị trên trang học và trong nhận xét của giảng viên."
+msgstr "Your name as shown on the learning pages and in instructor feedback."
+
+msgid "Đã xác nhận"
+msgstr "Verified"
+
+msgid "Chưa xác nhận"
+msgstr "Not verified"
+
+msgid "Số điện thoại"
+msgstr "Phone number"
+
+msgid "Lưu thay đổi"
+msgstr "Save changes"
+
+msgid "Âm thanh chúc mừng"
+msgstr "Celebration sounds"
+
+msgid "Phát âm thanh khi bạn xem xong bài giảng hoặc đạt bài kiểm tra."
+msgstr "Play a sound when you finish a lecture or pass a quiz."
+
+msgid "Email nhắc hạn nộp bài"
+msgstr "Deadline reminder emails"
+
+msgid "Gửi email khi bài kiểm tra của khóa đang học còn dưới 24 giờ là đến hạn mà bạn chưa đạt."
+msgstr "Email me when a quiz I have not passed is due in less than 24 hours."
+
+msgid "Ngôn ngữ"
+msgstr "Language"
+
+msgid "Ngôn ngữ giao diện"
+msgstr "Interface language"
+
+msgid "Ngôn ngữ hiển thị trên toàn bộ các trang của website."
+msgstr "The language used on every page of the website."
+
+msgid "Trợ lý AI trả lời bằng tiếng Anh"
+msgstr "AI assistant replies in English"
+
+msgid "Trợ lý AI giải thích câu sai, chấm bài viết, nhận xét quá trình học và trả lời trong bài giảng bằng tiếng Anh để bạn luyện đọc hiểu. Tắt để nhận câu trả lời bằng tiếng Việt."
+msgstr "The AI assistant explains mistakes, grades essays, reviews your progress and answers lecture questions in English so you can practice reading. Turn it off to get answers in Vietnamese."
+
+msgid "Gửi mã"
+msgstr "Send code"
+
+msgid "Mã 6 số sẽ được gửi tới email bạn dùng để đăng ký tài khoản."
+msgstr "A 6-digit code will be sent to the email you registered with."
+
+msgid "Không gửi được mã"
+msgstr "Could not send the code"
+
+msgid "Nhập mã xác nhận 6 số được gửi tới email của bạn"
+msgstr "Enter the 6-digit verification code sent to your email"
+
+msgid "Mã không đúng hoặc đã hết hạn. Hãy yêu cầu mã mới"
+msgstr "The code is incorrect or has expired. Please request a new one"
+
+#, python-brace-format
+msgid "Mã không đúng (còn {0} lần thử)"
+msgstr "Incorrect code ({0} attempts left)"
+
+msgid "Bạn đã nhập sai quá nhiều lần. Hãy yêu cầu mã mới"
+msgstr "Too many incorrect attempts. Please request a new code"
+
+#, python-brace-format
+msgid "Vui lòng chờ {0} giây rồi gửi lại"
+msgstr "Please wait {0} seconds before resending"
+
+msgid "Mật khẩu hiện tại không đúng"
+msgstr "Your current password is incorrect"
+
+msgid "Mật khẩu mới phải khác mật khẩu hiện tại"
+msgstr "The new password must be different from the current one"
+
+msgid "Không gửi được email lúc này, vui lòng thử lại sau"
+msgstr "Could not send the email right now, please try again later"
+
+msgid "Thiếu thông tin"
+msgstr "Missing information"
+
+msgid "Tiếng Việt"
+msgstr "Vietnamese"
+
+msgid "Đổi mật khẩu"
+msgstr "Change password"
+
+msgid "Đổi mật khẩu định kỳ để giữ tài khoản an toàn."
+msgstr "Change your password regularly to keep your account safe."
+
+msgid "Mật khẩu hiện tại"
+msgstr "Current password"
+
+msgid "Xác nhận mật khẩu mới"
+msgstr "Confirm new password"
+
+msgid "Mật khẩu mới cần"
+msgstr "Your new password must be"
+
+msgid "Khác mật khẩu hiện tại"
+msgstr "Different from your current password"
+
+msgid "Trùng với ô xác nhận"
+msgstr "Matches the confirmation"
+
+msgid "Thêm một lớp bảo vệ cho tài khoản. Mỗi lần đăng nhập, sau khi nhập mật khẩu bạn cần nhập mã 6 số từ ứng dụng Google Authenticator hoặc Microsoft Authenticator trên điện thoại."
+msgstr "Add an extra layer of protection. Each time you log in, after your password you will enter a 6-digit code from Google Authenticator or Microsoft Authenticator on your phone."
+
+msgid "Cài ứng dụng Google Authenticator hoặc Microsoft Authenticator."
+msgstr "Install Google Authenticator or Microsoft Authenticator."
+
+msgid "Trong ứng dụng, chọn thêm tài khoản rồi quét mã QR bên cạnh. Không quét được thì nhập khóa:"
+msgstr "In the app, add an account and scan the QR code. If you cannot scan it, enter this key:"
+
+msgid "Nhập mã 6 số đang hiện trong ứng dụng:"
+msgstr "Enter the 6-digit code shown in the app:"
+
+msgid "Xác nhận và bật"
+msgstr "Confirm and turn on"
+
+msgid "Lưu lại mã dự phòng"
+msgstr "Save your backup codes"
+
+msgid "Mất điện thoại thì dùng một trong các mã này thay cho mã 6 số. Mỗi mã chỉ dùng được một lần và sẽ không hiện lại."
+msgstr "If you lose your phone, use one of these codes instead of the 6-digit code. Each code works once and will not be shown again."
+
+msgid "Sao chép tất cả"
+msgstr "Copy all"
+
+msgid "Tôi đã lưu các mã"
+msgstr "I have saved the codes"
+
+msgid "Nhập mật khẩu để tắt xác thực 2 lớp."
+msgstr "Enter your password to turn off two-step verification."
+
+msgid "Tắt xác thực 2 lớp"
+msgstr "Turn off two-step verification"
+
+msgid "Thiết bị đang đăng nhập"
+msgstr "Signed-in devices"
+
+msgid "Lỡ đăng nhập trên máy lạ hoặc nghi bị lộ mật khẩu? Đăng xuất tài khoản khỏi mọi thiết bị khác, thiết bị này vẫn giữ đăng nhập. Đổi mật khẩu cũng tự đăng xuất các thiết bị khác."
+msgstr "Logged in on an unfamiliar device or think your password leaked? Log out of every other device; this one stays signed in. Changing your password also logs out other devices."
+
+msgid "Đăng xuất các thiết bị khác"
+msgstr "Log out other devices"
+
+msgid "Xóa tài khoản"
+msgstr "Delete account"
+
+msgid "Thông tin cá nhân của bạn sẽ bị xóa khỏi EngPro, lịch sử học tập và thanh toán được giữ ở dạng ẩn danh."
+msgstr "Your personal information will be removed from EngPro; learning and payment history is kept anonymously."
+
+msgid "Thao tác này không thể hoàn tác!"
+msgstr "This cannot be undone!"
+
+msgid "Bạn sẽ mất quyền truy cập mọi khóa học đã đăng ký và học phí đã thanh toán không được hoàn lại."
+msgstr "You will lose access to all enrolled courses and paid tuition will not be refunded."
+
+msgid "Tôi hiểu tài khoản sẽ bị xóa vĩnh viễn và không thể khôi phục"
+msgstr "I understand my account will be permanently deleted and cannot be restored"
+
+msgid "Xóa tài khoản vĩnh viễn"
+msgstr "Delete account permanently"
+
+msgid "Đổi ảnh đại diện"
+msgstr "Change profile photo"
+
+msgid "Ảnh đại diện"
+msgstr "Profile photo"
+
+msgid "Xem Học tập của tôi"
+msgstr "Go to My learning"
+
+msgid "Mã 6 số"
+msgstr "6-digit code"
+
+msgid "Chưa cập nhật"
+msgstr "Not set"
+
+msgid "Mã QR xác thực 2 lớp"
+msgstr "Two-step verification QR code"
+
+msgid "Nhập mật khẩu để xác nhận"
+msgstr "Enter your password to confirm"
+
+#, python-brace-format
+msgid "Gửi lại sau {0}s"
+msgstr "Resend in {0}s"
+
+#, python-brace-format
+msgid "Đã gửi mã tới {*0}, mã có hiệu lực {1} phút."
+msgstr "Code sent to {0}. It is valid for {1} minutes."
+
+msgid "Tên không được để trống"
+msgstr "Name cannot be empty"
+
+msgid "Cập nhật thành công"
+msgstr "Updated successfully"
+
+msgid "Không đọc được ảnh này"
+msgstr "Cannot read this image"
+
+msgid "Không xử lý được ảnh"
+msgstr "Cannot process the image"
+
+msgid "Chỉ chấp nhận ảnh JPG, PNG hoặc WebP"
+msgstr "Only JPG, PNG or WebP images are accepted"
+
+msgid "Ảnh quá lớn, tối đa 10 MB"
+msgstr "The image is too large (max 10 MB)"
+
+msgid "Đang tải ảnh lên..."
+msgstr "Uploading photo..."
+
+msgid "Tải ảnh thất bại"
+msgstr "Upload failed"
+
+msgid "Đã đổi ảnh đại diện"
+msgstr "Profile photo updated"
+
+msgid "Gỡ ảnh đại diện?"
+msgstr "Remove your profile photo?"
+
+msgid "Gỡ ảnh thất bại"
+msgstr "Could not remove the photo"
+
+msgid "Đã gỡ ảnh đại diện"
+msgstr "Profile photo removed"
+
+msgid "Đăng xuất tài khoản khỏi tất cả thiết bị khác?"
+msgstr "Log out of all other devices?"
+
+msgid "Đã đăng xuất khỏi các thiết bị khác."
+msgstr "Logged out of other devices."
+
+msgid "Đổi mật khẩu thành công"
+msgstr "Password changed"
+
+#, python-brace-format
+msgid "Đang bật · còn {0} mã dự phòng"
+msgstr "On · {0} backup codes left"
+
+msgid "Đang bật"
+msgstr "On"
+
+msgid "Đang tắt"
+msgstr "Off"
+
+msgid "Bật"
+msgstr "Turn on"
+
+msgid "Không bắt đầu được thiết lập"
+msgstr "Could not start the setup"
+
+msgid "Nhập đủ 6 chữ số"
+msgstr "Enter all 6 digits"
+
+msgid "Tài khoản của bạn đã được xóa."
+msgstr "Your account has been deleted."
+
+# Luyện viết
+msgid "Luyện Viết – EngPro"
+msgstr "Writing practice – EngPro"
+
+msgid "Chấm bằng trợ lý AI"
+msgstr "Graded by the AI assistant"
+
+msgid "Luyện Viết"
+msgstr "Writing Practice"
+
+msgid "Viết bài theo đề IELTS, TOEFL, TOEIC và nhận điểm theo từng tiêu chí chấm của kỳ thi, kèm nhận xét, câu sửa lỗi và đoạn văn mẫu viết lại. Điểm do AI chấm chỉ để tham khảo."
+msgstr "Write to IELTS, TOEFL and TOEIC prompts and get scored on each official criterion, with feedback, corrections and a rewritten model paragraph. AI scores are for reference only."
+
+msgid "Trung tâm chưa bật trợ lý AI nên tạm thời chưa chấm được bài viết. Bạn vẫn xem được đề và các bài đã chấm trước đây."
+msgstr "The center has not turned on the AI assistant, so essays cannot be graded for now. You can still browse prompts and past graded essays."
+
+msgid "Đề luyện viết"
+msgstr "Writing prompts"
+
+msgid "Tìm đề"
+msgstr "Find a prompt"
+
+msgid "Viết theo đề của tôi"
+msgstr "Write to my own prompt"
+
+msgid "Đang tải đề..."
+msgstr "Loading prompts..."
+
+msgid "Bài viết của tôi"
+msgstr "My essays"
+
+msgid "Các đề bạn tự tạo và bài đã viết theo những đề đó. Bài viết theo đề của trung tâm xem ngay trên thẻ đề ở trên."
+msgstr "Prompts you created and the essays you wrote for them. Essays for the center's prompts are shown on the prompt cards above."
+
+msgid "Đề"
+msgstr "Prompt"
+
+msgid "Số từ"
+msgstr "Words"
+
+msgid "Ngày nộp"
+msgstr "Submitted"
+
+msgid "Dán đề từ sách hoặc đề thi thử, chọn đúng dạng bài để AI chấm theo tiêu chí của dạng đó."
+msgstr "Paste a prompt from a book or mock test and choose the right task type so the AI grades it with the matching criteria."
+
+msgid "Dạng bài"
+msgstr "Task type"
+
+msgid "Tên đề để bạn dễ nhớ"
+msgstr "A title to help you remember it"
+
+msgid "Nội dung đề"
+msgstr "Prompt text"
+
+msgid "Với đề Task 1 có biểu đồ, hãy mô tả số liệu bằng chữ vì AI chấm dựa trên phần đề này."
+msgstr "For Task 1 prompts with a chart, describe the data in words, since the AI grades based on this text."
+
+msgid "Số từ tối thiểu"
+msgstr "Minimum words"
+
+msgid "Thời gian gợi ý (phút)"
+msgstr "Suggested time (minutes)"
+
+msgid "Tạo đề và viết ngay"
+msgstr "Create and start writing"
+
+msgid "Tìm theo tên hoặc nội dung đề"
+msgstr "Search by title or prompt text"
+
+msgid "VD: Đề Cam 18 Test 2"
+msgstr "e.g. Cambridge 18 Test 2"
+
+msgid "Dán nguyên đề bài vào đây, tối thiểu 20 ký tự."
+msgstr "Paste the full prompt here, at least 20 characters."
+
+#, python-brace-format
+msgid "Tối thiểu {0} từ"
+msgstr "At least {0} words"
+
+#, python-brace-format
+msgid "Đã viết {0} lần · cao nhất"
+msgstr "Written {0} times · best"
+
+msgid "Đã nộp, đang chờ chấm"
+msgstr "Submitted, waiting to be graded"
+
+#, python-brace-format
+msgid "Mặc định {*0}"
+msgstr "Default {0}"
+
+msgid "Không tạo được đề"
+msgstr "Could not create the prompt"
+
+msgid "Xóa đề này khỏi danh sách của bạn?"
+msgstr "Remove this prompt from your list?"
+
+msgid "Chưa viết"
+msgstr "Not written"
+
+msgid "Viết ngay"
+msgstr "Write now"
+
+msgid "Viết lại"
+msgstr "Write again"
+
+#, python-brace-format
+msgid "Xem thêm {0} bài"
+msgstr "Show {0} more"
+
+msgid "Không tải được đề, vui lòng thử lại."
+msgstr "Could not load prompts, please try again."
+
+msgid "Xem bài cũ"
+msgstr "View past essay"
+
+msgid "Đề của tôi"
+msgstr "My prompt"
+
+msgid "Luyện viết"
+msgstr "Writing practice"
+
+msgid "Trung tâm chưa bật trợ lý AI nên chưa chấm được bài. Bạn vẫn có thể viết nháp, bài được lưu tạm trên trình duyệt này."
+msgstr "The center has not turned on the AI assistant, so essays cannot be graded. You can still write a draft; it is saved in this browser."
+
+msgid "Bài viết của bạn"
+msgstr "Your essay"
+
+msgid "Bài viết được lưu nháp tự động trên trình duyệt này."
+msgstr "Your draft is saved automatically in this browser."
+
+msgid "Nộp bài và chấm bằng AI"
+msgstr "Submit for AI grading"
+
+msgid "Các lần viết đề này"
+msgstr "Your essays for this prompt"
+
+msgid "Trợ lý AI đang chấm bài"
+msgstr "The AI assistant is grading"
+
+msgid "Thường mất 15 đến 60 giây. Đừng đóng trang nhé."
+msgstr "This usually takes 15 to 60 seconds. Please keep this page open."
+
+msgid "Viết bài bằng tiếng Anh tại đây..."
+msgstr "Write your essay in English here..."
+
+msgid "Đang chấm bài"
+msgstr "Grading"
+
+#, python-brace-format
+msgid "{*0} – Luyện viết – EngPro"
+msgstr "{0} – Writing practice – EngPro"
+
+#, python-brace-format
+msgid "thời gian gợi ý {0} phút"
+msgstr "suggested time {0} min"
+
+#, python-brace-format
+msgid "chấm theo: {*0}"
+msgstr "graded on: {0}"
+
+msgid "Không tìm thấy đề"
+msgstr "Prompt not found"
+
+#, python-brace-format
+msgid "/ {0} từ"
+msgstr "/ {0} words"
+
+#, python-brace-format
+msgid "{*0} · {1} từ"
+msgstr "{0} · {1} words"
+
+#, python-brace-format
+msgid "{0} từ"
+msgstr "{0} words"
+
+#, python-brace-format
+msgid "Bài viết mới có {0} từ, dưới mức tối thiểu {1} từ của đề nên sẽ bị trừ điểm. Vẫn nộp bài?"
+msgstr "Your essay has only {0} words, below the {1}-word minimum, so it will lose points. Submit anyway?"
+
+msgid "Chỉ tài khoản học viên mới nộp bài chấm được."
+msgstr "Only student accounts can submit essays for grading."
+
+msgid "Thấp"
+msgstr "Low"
+
+msgid "Vừa"
+msgstr "Medium"
+
+msgid "Cao"
+msgstr "High"
+
+msgid "Kiểm tra tính trung thực"
+msgstr "Integrity check"
+
+#, python-brace-format
+msgid "Trùng lặp: {*0}"
+msgstr "Overlap: {0}"
+
+msgid "Không thấy đoạn trùng với đề bài hay bài viết khác trong hệ thống."
+msgstr "No overlap found with the prompt or other essays in the system."
+
+msgid "không khả dụng"
+msgstr "unavailable"
+
+#, python-brace-format
+msgid "Dấu hiệu dùng AI: {*0}"
+msgstr "Signs of AI use: {0}"
+
+msgid "Phần trùng lặp được đo bằng cách so từng cụm 8 từ với đề bài và các bài trong hệ thống. Dấu hiệu dùng AI chỉ để tham khảo, không có công cụ nào kết luận chắc chắn một bài do AI viết."
+msgstr "Overlap is measured by comparing every 8-word sequence with the prompt and other essays in the system. Signs of AI use are for reference only; no tool can say for certain that an essay was written by AI."
+
+#, python-brace-format
+msgid "Lỗi {0}"
+msgstr "Mistake {0}"
+
+#, python-brace-format
+msgid "{0} từ · nộp lúc {*1}"
+msgstr "{0} words · submitted {1}"
+
+msgid "Chưa có."
+msgstr "None yet."
+
+msgid "Điểm và nhận xét do AI (Google Gemini) chấm theo mô tả tiêu chí công khai của kỳ thi, chỉ để tham khảo, không thay thế điểm thi chính thức."
+msgstr "Scores and feedback are produced by AI (Google Gemini) using the exam's public criteria. They are for reference only and do not replace an official score."
+
+msgid "Viết lại đề này"
+msgstr "Write this prompt again"
+
+msgid "Đăng nhập bằng tài khoản học viên để xem bài viết."
+msgstr "Log in with a student account to see this essay."
+
+msgid "Không tìm thấy bài viết"
+msgstr "Essay not found"
+
+msgid "Nhận xét chung"
+msgstr "Overall feedback"
+
+msgid "Sửa lỗi"
+msgstr "Corrections"
+
+msgid "Đoạn văn mẫu"
+msgstr "Model paragraph"
+
+msgid "Điểm tổng"
+msgstr "Overall score"
+
+msgid "Chấm lại"
+msgstr "Grade again"
+
+msgid "Chấm lỗi"
+msgstr "Grading failed"
+
+msgid "Đã chấm"
+msgstr "Graded"
+
+msgid "Đang chờ chấm"
+msgstr "Waiting to be graded"
+
+# Bổ sung sau lần quét trang
+msgid "Đăng ký học"
+msgstr "Enroll"
+
+msgid "Dành cho người mới"
+msgstr "For beginners"
+
+msgid "Trình độ cơ bản"
+msgstr "Beginner level"
+
+msgid "Trình độ trung cấp"
+msgstr "Intermediate level"
+
+msgid "Trình độ nâng cao"
+msgstr "Advanced level"
+
+#, python-brace-format
+msgid "{*0} · Band {*1}"
+msgstr "{0} · Band {1}"
+
+#, python-brace-format
+msgid "{0} phút video"
+msgstr "{0} min of video"
+
+#, python-brace-format
+msgid "{0} tuần · {1} bài giảng · {*2}"
+msgstr "{0} weeks · {1} lectures · {2}"
+
+#, python-brace-format
+msgid "1 tuần · {1} bài giảng · {*2}"
+msgstr "1 week · {1} lectures · {2}"
+
+#, python-brace-format
+msgid "Bài kiểm tra · {0} câu"
+msgstr "Quiz · {0} questions"
+
+msgid "Gửi câu hỏi về tài khoản, khóa học hoặc thanh toán. Nếu bạn đã đăng nhập, câu trả lời hiện ngay trên trang này và có thông báo qua chuông; ngoài ra trung tâm còn gửi kèm qua email."
+msgstr "Send us questions about your account, courses or payments. If you are logged in, the reply appears right on this page with a bell notification, and the center also sends it by email."
+
+msgid "Không giới hạn lượt"
+msgstr "Unlimited attempts"
+
+#, python-brace-format
+msgid "{*0} · 1 người đã làm"
+msgstr "{0} · 1 person has taken this"
+
+#, python-brace-format
+msgid "{*0} · {1} người đã làm"
+msgstr "{0} · {1} people have taken this"
+
+#, python-brace-format
+msgid "Đã quá hạn: {*0}"
+msgstr "Overdue: {0}"
+
+#, python-brace-format
+msgid "Hạn là {*0}. Bạn vẫn nộp được, bài sẽ được ghi nhận là nộp muộn."
+msgstr "The deadline was {0}. You can still submit, but it will be marked late."
+
+#, python-brace-format
+msgid "{*0} · Giảng viên {*1}"
+msgstr "{0} · Instructor {1}"
+
+#, python-brace-format
+msgid "{*0} · {1} phút"
+msgstr "{0} · {1} min"
+
+#, python-brace-format
+msgid "Bài {0}: {*1} · {2} phút"
+msgstr "Lecture {0}: {1} · {2} min"
+
+#, python-brace-format
+msgid "{*0} · quá hạn {*1}"
+msgstr "{0} · overdue by {1}"
+
+#, python-brace-format
+msgid "{*0} · còn {*1}"
+msgstr "{0} · {1} left"
+
+msgid "Hỏi cách làm, ngữ pháp và từ vựng trong bài. Trợ lý đọc tài liệu của bài để trả lời và không đưa đáp án bài kiểm tra."
+msgstr "Ask about methods, grammar and vocabulary in this lesson. The assistant reads the lesson materials to answer and never gives quiz answers."
+
+msgid "Hỏi trợ lý"
+msgstr "Ask the assistant"
+
+msgid "Gắn mốc video"
+msgstr "Attach video time"
+
+msgid "(bạn)"
+msgstr "(you)"
+
+msgid "Đánh dấu đã hiểu"
+msgstr "Mark as understood"
+
+msgid "Xóa câu hỏi"
+msgstr "Delete question"
+
+msgid "Xóa trả lời"
+msgstr "Delete reply"
+
+#, python-brace-format
+msgid "· quá hạn {*0}. Bạn vẫn nộp được, bài sẽ được ghi nhận là nộp muộn."
+msgstr "· overdue by {0}. You can still submit, but it will be marked late."
+
+msgid "tính từ lúc bấm Bắt đầu. Đồng hồ vẫn chạy khi bạn rời trang; hết giờ, bài được nộp tự động."
+msgstr "from when you click Start. The timer keeps running when you leave; when time is up, the test is submitted automatically."
+
+msgid "Bạn điền:"
+msgstr "You wrote:"
+
+#, python-brace-format
+msgid "{*0} – Xem lại bài làm"
+msgstr "{0} – Review"
+
+msgid "Đọc kết quả các bài bạn đã làm, chỉ ra điểm mạnh, điểm cần cải thiện và gợi ý kế hoạch 7 ngày."
+msgstr "Reads the results of the tests you have taken, points out strengths and areas to improve, and suggests a 7-day plan."
+
+msgid "· câu trong phần nghe"
+msgstr "· questions in listening sections"
+
+msgid "· câu trong bài đọc"
+msgstr "· questions in reading passages"
+
+msgid "· ngữ pháp, từ vựng…"
+msgstr "· grammar, vocabulary…"
+
+msgid "Chưa có dữ liệu"
+msgstr "No data yet"
+
+#, python-brace-format
+msgid "{0}/{1} câu ·"
+msgstr "{0}/{1} questions ·"
+
+#, python-brace-format
+msgid "{0}/{1} câu"
+msgstr "{0}/{1} questions"
+
+#, python-brace-format
+msgid "{0}/{1} câu đúng"
+msgstr "{0}/{1} correct"
+
+msgid "Đạt"
+msgstr "Passed"
+
+msgid "Xem lại"
+msgstr "Review"
+
+msgid "Không có chi tiết"
+msgstr "No details"
+
+msgid "Mã đăng ký:"
+msgstr "Enrollment ID:"
+
+#, python-brace-format
+msgid "Gợi ý {0} phút"
+msgstr "Suggested {0} min"
+
+#, python-brace-format
+msgid "Tối thiểu {0} từ · thời gian gợi ý {1} phút · chấm theo: {*2}"
+msgstr "At least {0} words · suggested time {1} min · graded on: {2}"
+
+#, python-brace-format
+msgid "Tối thiểu {0} từ · chấm theo: {*1}"
+msgstr "At least {0} words · graded on: {1}"
+
+#, python-brace-format
+msgid "{0}% · Đạt"
+msgstr "{0}% · Passed"
+
+#, python-brace-format
+msgid "{0}% · Chưa đạt"
+msgstr "{0}% · Not passed"
+
+#, python-brace-format
+msgid "{0} sao: {*1}"
+msgstr "{0} stars: {1}"
+
+#, python-brace-format
+msgid "1 sao: {*1}"
+msgstr "1 star: {1}"
+
+msgid "Tiếp tục học"
+msgstr "Continue learning"
+
+msgid "Chưa có học viên nào đánh giá khóa học này."
+msgstr "No students have reviewed this course yet."
+
+# Thông báo trong chuông (máy chủ tạo bằng tiếng Việt)
+msgid "Bài viết chưa chấm được"
+msgstr "Your essay could not be graded"
+
+#, python-brace-format
+msgid "Chào mừng bạn đến với khóa {*0}!"
+msgstr "Welcome to {0}!"
+
+#, python-brace-format
+msgid "Chúc mừng bạn đã hoàn thành khóa {*0}!"
+msgstr "Congratulations on completing {0}!"
+
+#, python-brace-format
+msgid "Câu hỏi mới ở bài {*0}"
+msgstr "New question in {0}"
+
+#, python-brace-format
+msgid "Giảng viên đã phản hồi đánh giá của bạn về khóa \"{*0}\""
+msgstr "The instructor replied to your review of \"{0}\""
+
+msgid "Giảng viên đã trả lời câu hỏi của bạn"
+msgstr "The instructor answered your question"
+
+#, python-brace-format
+msgid "Giảng viên {*0} đã nhận xét bài \"{*1}\""
+msgstr "Instructor {0} left feedback on \"{1}\""
+
+#, python-brace-format
+msgid "Học viên hỏi thêm ở bài {*0}"
+msgstr "A student followed up in {0}"
+
+#, python-brace-format
+msgid "Khóa học \"{*0}\" cần chỉnh sửa trước khi duyệt"
+msgstr "Course \"{0}\" needs changes before approval"
+
+#, python-brace-format
+msgid "Khóa học \"{*0}\" đã được duyệt"
+msgstr "Course \"{0}\" has been approved"
+
+#, python-brace-format
+msgid "Khóa học chờ duyệt: {*0}"
+msgstr "Course awaiting review: {0}"
+
+msgid "Lượt trợ lý AI của hệ thống sắp hết"
+msgstr "The system's AI quota is almost used up"
+
+#, python-brace-format
+msgid "Sắp đến hạn: {*0}"
+msgstr "Due soon: {0}"
+
+#, python-brace-format
+msgid "Thanh toán thành công, chào mừng bạn đến với khóa {*0}!"
+msgstr "Payment successful — welcome to {0}!"
+
+#, python-brace-format
+msgid "Tin nhắn liên hệ mới từ {*0}"
+msgstr "New contact message from {0}"
+
+msgid "Trung tâm đã trả lời tin nhắn liên hệ của bạn"
+msgstr "The center replied to your message"
+
+#, python-brace-format
+msgid "Đã chấm xong bài viết \"{*0}\""
+msgstr "Your essay \"{0}\" has been graded"
+
+#, python-brace-format
+msgid "Đăng ký khóa {*0} chưa được duyệt"
+msgstr "Your enrollment in {0} was not approved"
+
+#, python-brace-format
+msgid "{*0} hỏi thêm trong tin nhắn liên hệ"
+msgstr "{0} followed up on a contact message"
+
+#, python-brace-format
+msgid "{*0} đang nhờ trợ lý AI làm bài hộ"
+msgstr "{0} is asking the AI assistant to do their work"
+
+#, python-brace-format
+msgid "{*0} đánh giá {1} sao khóa \"{*2}\""
+msgstr "{0} rated \"{2}\" {1} stars"
+
+#, python-brace-format
+msgid "{*0} đã học xong khóa \"{*1}\""
+msgstr "{0} finished the course \"{1}\""
+
+msgid "Giảng viên đã xác nhận bạn hoàn thành khóa học. Xem lại kết quả học tập của bạn."
+msgstr "Your instructor confirmed that you completed the course. Review your results."
+
+msgid "Khóa học đã được kích hoạt. Bắt đầu bài học đầu tiên ngay nhé."
+msgstr "Your course is active. Start the first lesson now!"
+
+#, python-brace-format
+msgid "Khóa {*0} · hạn {*1}."
+msgstr "{0} · due {1}."
+
+#, python-brace-format
+msgid "VNPay đã xác nhận học phí {0}đ. Khóa học đã được kích hoạt, bắt đầu bài học đầu tiên ngay nhé."
+msgstr "VNPay confirmed your {0} VND tuition. Your course is active — start the first lesson now!"
+
+#, python-brace-format
+msgid "Điểm ước tính {*0}/{1}. Bấm để xem nhận xét và phần sửa lỗi."
+msgstr "Estimated score {0}/{1}. Click to see the feedback and corrections."
+
+#, python-brace-format
+msgid "{*0} Mở bài viết rồi bấm nút chấm lại giúp mình nhé."
+msgstr "{0} Please open the essay and click Grade again."
+
+#, python-brace-format
+msgid "Đã ghi nhận thanh toán khóa {*0}"
+msgstr "Payment received for {0}"
+
+#, python-brace-format
+msgid "Đã gửi đăng ký khóa {*0}"
+msgstr "Enrollment request sent for {0}"
+
+msgid "Trung tâm sẽ xác nhận chuyển khoản và kích hoạt khóa học cho bạn trong vòng 24 giờ."
+msgstr "The center will confirm your transfer and activate the course within 24 hours."
+
+msgid "Trung tâm sẽ duyệt đăng ký và kích hoạt khóa học cho bạn sớm."
+msgstr "The center will review your enrollment and activate the course soon."
+
+#, python-brace-format
+msgid "Bài {*0}: {*1}"
+msgstr "Lecture {0}: {1}"
+
+#, python-brace-format
+msgid "Giảng viên {*0} gửi khóa học gồm {1} bài giảng, {2} tài liệu và {3} bài kiểm tra."
+msgstr "Instructor {0} submitted a course with {1} lectures, {2} resources and {3} quizzes."
+
+msgid "Học viên đã hoàn thành mọi bài giảng và bài kiểm tra. Kiểm tra kết quả rồi xác nhận hoàn thành cho học viên."
+msgstr "The student has finished every lecture and quiz. Check the results and confirm completion."
+
+msgid "Khóa học đã hiển thị trên trang Khóa học, học viên có thể đăng ký ngay."
+msgstr "The course is now listed on the Courses page and students can enroll."
+
+# Thông báo lỗi thường gặp từ máy chủ
+msgid "Tài khoản đã bị khóa"
+msgstr "This account has been locked"
+
+msgid "Vui lòng đăng nhập lại"
+msgstr "Please log in again"
+
+msgid "Bạn đăng nhập sai quá nhiều lần, vui lòng thử lại sau"
+msgstr "Too many failed login attempts, please try again later"
+
+msgid "Email đã tồn tại"
+msgstr "This email is already registered"
+
+msgid "Bạn đã đăng ký khóa học này"
+msgstr "You are already enrolled in this course"
+
+msgid "Trung tâm chưa bật trợ lý AI (chưa cấu hình GEMINI_API_KEY)."
+msgstr "The center has not turned on the AI assistant yet."
+
+msgid "Trợ lý AI đang quá tải hoặc đã hết lượt miễn phí trong ngày. Vui lòng thử lại sau ít phút."
+msgstr "The AI assistant is busy or has used up its free quota for today. Please try again in a few minutes."
+
+#, python-brace-format
+msgid "Trợ lý AI đang bận vì gói miễn phí giới hạn số lượt mỗi phút. Bạn thử lại sau khoảng {0} giây nhé."
+msgstr "The AI assistant is busy because the free plan limits requests per minute. Please try again in about {0} seconds."
+
+msgid "Trợ lý AI đang phục vụ nhiều người cùng lúc, bạn thử lại sau khoảng một phút nhé."
+msgstr "The AI assistant is serving many people right now. Please try again in about a minute."
+
+msgid "Máy chủ AI của Google đang quá tải, bạn thử lại sau ít phút nhé."
+msgstr "Google's AI servers are overloaded. Please try again in a few minutes."
+
+msgid "Trợ lý AI phản hồi quá lâu, vui lòng thử lại."
+msgstr "The AI assistant took too long to respond. Please try again."
+
+msgid "Chưa kết nối được tới trợ lý AI, vui lòng thử lại sau."
+msgstr "Could not reach the AI assistant, please try again later."
+
+msgid "Câu trả lời của AI bị cắt ngang, vui lòng thử lại."
+msgstr "The AI answer was cut off, please try again."
+
+msgid "Trợ lý AI không trả lời được yêu cầu này."
+msgstr "The AI assistant cannot answer this request."
+
+msgid "Trợ lý AI trả về dữ liệu không đúng định dạng, vui lòng thử lại."
+msgstr "The AI assistant returned an invalid response, please try again."
+
+msgctxt "block"
+msgid "Phương Pháp Chuẩn Bị | Bài Bản | Cho Thành | Công Toàn Cầu"
+msgstr "A Proven, Structured | Path | to Global | Success"
+
+msgctxt "block"
+msgid "Hệ thống đào tạo tiếng Anh chuyên nghiệp, giúp bạn tự tin chinh phục các kỳ thi | IELTS | , | TOEIC | và | TOEFL | với lộ trình cá nhân hóa theo từng band điểm."
+msgstr "A professional English training system that helps you confidently conquer the | IELTS | , | TOEIC | and | TOEFL | exams with a personalized roadmap for every band score."
+
+msgctxt "block"
+msgid "Bấm | Quên mật khẩu | ở trang đăng nhập, nhập email đã đăng ký rồi nhập mã 6 số được gửi tới hộp thư. Mã có hiệu lực 15 phút; không thấy email thì hãy xem mục Spam."
+msgstr "Click | Forgot password | on the login page, enter your registered email, then type the 6-digit code sent to your inbox. The code is valid for 15 minutes; if you cannot find the email, check your Spam folder."
+
+msgctxt "block"
+msgid "Email đã xác nhận bảo đảm bạn nhận được mã đặt lại mật khẩu và các thông báo quan trọng. Vào | Cài đặt tài khoản | , bấm | Gửi mã xác nhận | dưới ô email rồi nhập mã nhận được."
+msgstr "A verified email makes sure you receive password reset codes and important notices. Go to | Account settings | , click | Send verification code | under the email field and enter the code you receive."
+
+msgctxt "block"
+msgid "Sau khi bật, mỗi lần đăng nhập bạn nhập thêm mã 6 số từ ứng dụng Google Authenticator hoặc Microsoft Authenticator. Bật trong | Cài đặt tài khoản | và lưu lại 8 mã dự phòng để dùng khi mất điện thoại."
+msgstr "Once it is on, each login also asks for a 6-digit code from Google Authenticator or Microsoft Authenticator. Turn it on in | Account settings | and keep the 8 backup codes in case you lose your phone."
+
+msgctxt "block"
+msgid "Cả hai nằm trong | Cài đặt tài khoản | (bấm ảnh đại diện góc trên bên phải). Mật khẩu mới cần từ 8 đến 72 ký tự. Xóa tài khoản không thể hoàn tác và bạn sẽ mất quyền vào các khóa học đã đăng ký."
+msgstr "Both are in | Account settings | (click your profile photo in the top-right corner). A new password needs 8 to 72 characters. Deleting your account cannot be undone and you will lose access to your enrolled courses."
+
+msgctxt "block"
+msgid "Chọn khóa ở trang | Khóa học | , bấm đăng ký. Khóa có phí thì chuyển khoản theo mã QR hiển thị, nội dung chuyển khoản ghi đúng như hướng dẫn để trung tâm đối chiếu."
+msgstr "Choose a course on the | Courses | page and click enroll. For paid courses, transfer the tuition using the QR code shown and write the transfer note exactly as instructed so the center can match it."
+
+msgctxt "block"
+msgid "Trung tâm xác nhận chuyển khoản rồi kích hoạt khóa học, thông báo sẽ hiện ở biểu tượng chuông. Bạn theo dõi trạng thái ở trang | Thanh toán | ; quá lâu chưa được kích hoạt thì | liên hệ trung tâm | kèm ảnh chụp giao dịch."
+msgstr "The center confirms your transfer and activates the course; a notification appears under the bell icon. Track the status on the | Payments | page; if activation takes too long, | contact the center | with a screenshot of the transaction."
+
+msgctxt "block"
+msgid "Trang | Học tập của tôi | liệt kê khóa đang học, đã hoàn thành và đang chờ kích hoạt, kèm bài học tiếp theo của từng khóa."
+msgstr "The | My learning | page lists courses in progress, completed and awaiting activation, along with the next lesson in each."
+
+msgctxt "block"
+msgid "Đáp án được tự động lưu trong lúc làm. Mở lại bài, bạn bấm | Làm tiếp | để tiếp tục với đúng các câu đã chọn. Đồng hồ vẫn chạy trong lúc bạn rời trang; hết giờ, bài được chấm theo các đáp án đã lưu."
+msgstr "Your answers are saved automatically as you go. Reopen the test and click | Continue | to pick up with the answers you chose. The timer keeps running while you are away; when time is up, the test is graded with your saved answers."
+
+msgctxt "block"
+msgid "Trang | Kết quả học tập | có lịch sử làm bài, tỉ lệ đúng theo kỹ năng và nút xem lại từng lần làm bài."
+msgstr "The | My results | page has your attempt history, accuracy by skill and a button to review each attempt."
+
+msgctxt "block"
+msgid "Bài test xếp loại | gồm 20 câu cho IELTS, TOEFL hoặc TOEIC, cho biết band tham khảo và gợi ý khóa học hợp với trình độ của bạn. Bài không giới hạn thời gian và làm lại được."
+msgstr "The placement test | has 20 questions for IELTS, TOEFL or TOEIC, gives you an estimated band and suggests courses for your level. It is untimed and can be retaken."
+
+msgctxt "block"
+msgid "Khi đã đăng nhập, kết quả được lưu và hiện trong trang | Kết quả học tập | . Nếu làm bài lúc chưa đăng nhập, bấm | Đăng nhập để lưu kết quả | ở màn hình kết quả; sau khi đăng nhập, kết quả vừa làm sẽ được lưu lại."
+msgstr "When you are logged in, results are saved and shown on the | My results | page. If you took the test without logging in, click | Log in to save your result | on the result screen; your latest result is saved once you log in."
+
+
+# Bổ sung khi chuyển sang gettext (tools/i18n_missing.py)
+msgid "Mã đơn {*0}"
+msgstr "Order {0}"
+
+msgid "mã giao dịch VNPay {*0}"
+msgstr "VNPay transaction {0}"
+
+msgid "VNPay chưa xác nhận giao dịch. Bạn chưa bị trừ tiền cho giao dịch này."
+msgstr "VNPay has not confirmed the payment. You have not been charged for this transaction."
+
+msgid "VNPay chưa xác nhận giao dịch."
+msgstr "VNPay has not confirmed the payment."
+
+msgid "Chờ kích hoạt..."
+msgstr "Awaiting activation..."
+
+msgid "Đăng ký lại"
+msgstr "Enroll again"
+
+msgid "{0} giờ {1} phút video"
+msgstr "{0} h {1} min of video"
+
+msgid "{0} giờ video"
+msgstr "{0} h of video"
+
+msgid "đã sửa"
+msgstr "edited"
+
+msgid "Xem lại bài giảng"
+msgstr "Review lectures"
+
+msgid "Học ít nhất 1 bài giảng để đánh giá."
+msgstr "Complete at least 1 lecture to leave a review."
+
+msgid "Đã ẩn"
+msgstr "Hidden"
+
+msgid "Đang chờ giảng viên xác nhận hoàn thành khóa học."
+msgstr "Waiting for your teacher to confirm completion."
+
+msgid "Giảng viên đã xác nhận bạn hoàn thành khóa học."
+msgstr "Your teacher confirmed that you completed the course."
+
+msgid "Xem thanh toán"
+msgstr "View payment"
+
+msgid "Ngữ pháp {0}%"
+msgstr "Grammar {0}%"
+
+msgid "Từ vựng {0}%"
+msgstr "Vocabulary {0}%"
+
+msgid "Đọc hiểu {0}%"
+msgstr "Reading {0}%"
+
+msgid "{0} lượt"
+msgstr "{0} attempts"
+
+msgid "Bạn đang làm dở đề này"
+msgstr "You have an unfinished attempt"
+
+msgid "Đã làm {0} lượt"
+msgstr "{0} attempts used"
+
+msgid "cao nhất"
+msgstr "best"
+
+msgid "{0}% (đạt)"
+msgstr "{0}% (passed)"
+
+msgid "{0}% (chưa đạt)"
+msgstr "{0}% (not passed)"
+
+msgid "Bài test"
+msgstr "Test"
+
+msgid "Đã dùng hết {0} lượt"
+msgstr "All {0} attempts used"
+
+msgid "Đã dùng hết lượt"
+msgstr "No attempts left"
+
+msgid "Xem lại kết quả"
+msgstr "Review results"
+
+msgid "Không tìm thấy đề nào khớp với từ khóa. Thử từ khác hoặc bỏ bớt bộ lọc."
+msgstr "No prompts match your search. Try another word or remove some filters."
+
+msgid "Chưa chấm được"
+msgstr "Not graded"
+
+msgid "Đang chấm"
+msgstr "Grading"
+
+msgid "Chưa có đề luyện viết nào. Vui lòng quay lại sau."
+msgstr "No writing prompts yet. Please check back later."
+
+msgid "Luyện viết – EngPro"
+msgstr "AI Writing – EngPro"
+
+msgid "Band ước tính"
+msgstr "Estimated band"
+
+msgid "Sửa lỗi trong bài"
+msgstr "Corrections"
+
+msgid "Đoạn văn mẫu viết lại"
+msgstr "Rewritten sample paragraph"
+
+msgid "Tra cứu web thấy câu trùng:"
+msgstr "Matching sentences found on the web:"
+
+msgid "Trợ lý AI đang chấm bài của bạn"
+msgstr "The AI assistant is grading your essay"
+
+msgid "Thường mất 15 đến 60 giây. Bạn cứ đóng trang cũng được, chấm xong hệ thống báo qua chuông thông báo."
+msgstr "This usually takes 15 to 60 seconds. You can close this page; you will get a notification when it is done."
+
+msgid "Bài viết chưa được chấm"
+msgstr "Your essay has not been graded"
+
+msgid "Đang nộp bài..."
+msgstr "Submitting..."
+
+msgid "thứ tự câu hỏi và thứ tự đáp án"
+msgstr "question order and answer order"
+
+msgid "; mỗi lần bấm Bắt đầu tính là một lượt."
+msgstr "; each time you click Start counts as one attempt."
+
+msgid "tự nộp khi hết giờ"
+msgstr "submitted automatically when time ran out"
+
+# Thông báo của máy chủ và phần học, làm bài
+msgid "Bạn không trả lời câu này."
+msgstr "You did not answer this question."
+
+msgid "Vào học"
+msgstr "Start learning"
+
+msgid "Chờ duyệt"
+msgstr "Pending"
+
+msgid "Xem khóa"
+msgstr "View course"
+
+msgid "Vì sao đây là đáp án đúng"
+msgstr "Why this answer is correct"
+
+msgid "Vì sao lựa chọn của bạn chưa đúng"
+msgstr "Why your answer is incorrect"
+
+msgid "Mẹo cho lần sau"
+msgstr "Tip for next time"
+
+msgid "Thoát khỏi bài làm?"
+msgstr "Leave this test?"
+
+msgid "Đáp án đã được lưu, bạn có thể mở lại bài để làm tiếp."
+msgstr "Your answers are saved; you can reopen the test to continue."
+
+msgid "Nội dung do AI tạo nên có thể chưa chính xác. Đáp án đúng vẫn theo đề của giảng viên; nếu thấy chưa hợp lý, hãy hỏi giảng viên."
+msgstr "AI-generated content may be inaccurate. The answer key set by your teacher still applies; if something looks wrong, ask your teacher."
+
+msgid "Trung tâm chưa bật trợ lý AI nên phần này tạm khóa. Bạn vẫn hỏi giảng viên ở mục Hỏi đáp bên dưới được."
+msgstr "The AI assistant is not enabled, so this section is locked. You can still ask your teacher in the Q&A below."
+
+msgid "Chưa có câu hỏi nào."
+msgstr "No questions yet."
+
+msgid "Không tải được hỏi đáp"
+msgstr "Could not load Q&A"
+
+msgid "Vui lòng nhập email và mật khẩu"
+msgstr "Please enter your email and password"
+
+msgid "Bạn đã nhập sai quá nhiều lần. Vui lòng thử lại sau {0} phút hoặc dùng Quên mật khẩu."
+msgstr "Too many failed attempts. Please try again in {0} minutes or use Forgot password."
+
+msgid "Tài khoản của bạn đã bị khóa. Vui lòng liên hệ Admin."
+msgstr "Your account is locked. Please contact the administrator."
+
+msgid "Phiên đăng nhập đã hết hạn, vui lòng đăng nhập lại"
+msgstr "Your session has expired, please log in again"
+
+msgid "Bạn đã nhập sai quá nhiều lần, vui lòng đăng nhập lại"
+msgstr "Too many failed attempts, please log in again"
+
+msgid "Nhập sai mã xác thực quá nhiều lần. Vui lòng thử lại sau {0} phút."
+msgstr "Too many incorrect codes. Please try again in {0} minutes."
+
+msgid "Không thể đăng nhập, vui lòng thử lại"
+msgstr "Could not log in, please try again"
+
+msgid "Mã xác thực không đúng (còn {0} lần thử)"
+msgstr "Incorrect code ({0} tries left)"
+
+msgid "Bạn yêu cầu quá nhiều lần, vui lòng thử lại sau ít phút"
+msgstr "Too many requests, please try again in a few minutes"
+
+msgid "Bạn tạo quá nhiều tài khoản, vui lòng thử lại sau"
+msgstr "Too many accounts created, please try again later"
+
+msgid "Vai trò không hợp lệ"
+msgstr "Invalid role"
+
+msgid "Giảng viên cần nộp CV để đăng ký"
+msgstr "Teachers must upload a CV to sign up"
+
+msgid "Email này đã được đăng ký. Vui lòng đăng nhập hoặc dùng email khác."
+msgstr "This email is already registered. Please log in or use another email."
+
+msgid "Email của bạn đã được xác nhận"
+msgstr "Your email is already verified"
+
+msgid "Giá trị không hợp lệ"
+msgstr "Invalid value"
+
+msgid "Ngôn ngữ không hợp lệ"
+msgstr "Invalid language"
+
+msgid "Xác thực 2 lớp đang bật"
+msgstr "Two-factor authentication is on"
+
+msgid "Hãy bắt đầu thiết lập lại"
+msgstr "Please start the setup again"
+
+msgid "Mã không đúng. Kiểm tra lại mã trong ứng dụng Authenticator"
+msgstr "Incorrect code. Check the code in your Authenticator app"
+
+msgid "Ảnh vượt quá dung lượng cho phép ({0} MB)"
+msgstr "The image exceeds the size limit ({0} MB)"
+
+msgid "Vui lòng nhập họ tên (tối đa {0} ký tự)"
+msgstr "Please enter your full name (up to {0} characters)"
+
+msgid "Nội dung tối đa {0} ký tự"
+msgstr "The message can be up to {0} characters"
+
+msgid "Bạn đã gửi nhiều tin nhắn, vui lòng thử lại sau"
+msgstr "You have sent several messages, please try again later"
+
+msgid "Không tìm thấy tin nhắn"
+msgstr "Message not found"
+
+msgid "Nội dung còn trống"
+msgstr "The message is empty"
+
+msgid "Tối đa {0} ký tự"
+msgstr "Up to {0} characters"
+
+msgid "Bạn gửi quá nhanh, thử lại sau ít phút nhé"
+msgstr "You are sending too fast, try again in a few minutes"
+
+msgid "Chọn số sao từ 1 đến 5"
+msgstr "Choose a rating from 1 to 5"
+
+msgid "Nhận xét không hợp lệ"
+msgstr "Invalid review"
+
+msgid "Nhận xét tối đa {0} ký tự"
+msgstr "The review can be up to {0} characters"
+
+msgid "Không tìm thấy đánh giá"
+msgstr "Review not found"
+
+msgid "Phần này chưa có audio"
+msgstr "This section has no audio yet"
+
+msgid "Bạn không có quyền nghe audio này"
+msgstr "You do not have access to this audio"
+
+msgid "Khóa học không tồn tại hoặc chưa được duyệt"
+msgstr "The course does not exist or has not been approved"
+
+msgid "Chưa đăng ký khóa này"
+msgstr "You are not enrolled in this course"
+
+msgid "Bạn chưa đăng ký khóa học này"
+msgstr "You are not enrolled in this course"
+
+msgid "Đăng ký của bạn đang chờ Admin phê duyệt"
+msgstr "Your enrollment is awaiting approval"
+
+msgid "Đăng ký của bạn đã bị từ chối"
+msgstr "Your enrollment was rejected"
+
+msgid "Không tìm thấy bài giảng"
+msgstr "Lecture not found"
+
+msgid "Cần xem ít nhất {0}% video để hoàn thành bài giảng"
+msgstr "Watch at least {0}% of the video to complete the lecture"
+
+msgid "Chưa đăng ký"
+msgstr "Not enrolled"
+
+msgid "Bài giảng không có video"
+msgstr "This lecture has no video"
+
+msgid "Vui lòng đăng nhập để làm bài"
+msgstr "Please log in to take the test"
+
+msgid "Không tìm thấy lượt làm bài"
+msgstr "Attempt not found"
+
+msgid "Bài đã được nộp"
+msgstr "The test has been submitted"
+
+msgid "Đã hết giờ làm bài"
+msgstr "Time is up"
+
+msgid "Thiếu thời lượng video"
+msgstr "Missing video duration"
+
+msgid "Bạn đã dùng hết {0} lượt làm bài này"
+msgstr "You have used all {0} attempts for this test"
+
+msgid "Dữ liệu không hợp lệ"
+msgstr "Invalid data"
+
+msgid "Không tìm thấy bài thi"
+msgstr "Test not found"
+
+msgid "Không tìm thấy bài kiểm tra"
+msgstr "Test not found"
+
+msgid "Lượt làm bài này đã được nộp hoặc chưa bắt đầu. Hãy tải lại trang để xem kết quả"
+msgstr "This attempt has been submitted or has not started. Reload the page to see the result"
+
+msgid "Lượt làm bài này đã được nộp"
+msgstr "This attempt has been submitted"
+
+msgid "Kỳ thi không hợp lệ"
+msgstr "Invalid exam"
+
+msgid "Không tìm thấy lần làm bài này"
+msgstr "Attempt not found"
+
+msgid "Lần làm bài này được làm trước khi hệ thống lưu từng câu trả lời nên không xem lại được."
+msgstr "This attempt was made before individual answers were saved, so it cannot be reviewed."
+
+msgid "Trung tâm chưa bật thanh toán VNPay, vui lòng chuyển khoản theo hướng dẫn"
+msgstr "VNPay is not enabled, please pay by bank transfer as instructed"
+
+msgid "Khóa học không hợp lệ"
+msgstr "Invalid course"
+
+msgid "Bạn tạo quá nhiều giao dịch, vui lòng thử lại sau"
+msgstr "Too many payment attempts, please try again later"
+
+msgid "Khóa học không tồn tại hoặc chưa mở"
+msgstr "The course does not exist or is not open"
+
+msgid "Khóa học miễn phí không cần thanh toán"
+msgstr "This course is free, no payment needed"
+
+msgid "Bạn đã được kích hoạt khóa học này"
+msgstr "This course is already activated for you"
+
+msgid "Không tìm thấy câu trả lời này trong bài làm của bạn"
+msgstr "This answer was not found in your attempt"
+
+msgid "Bạn đã làm đúng câu này rồi"
+msgstr "You already answered this question correctly"
+
+msgid "Câu hỏi đã bị xóa"
+msgstr "The question has been deleted"
+
+msgid "Trợ lý AI chưa đưa ra được lời giải thích, vui lòng thử lại."
+msgstr "The AI assistant could not produce an explanation, please try again."
+
+msgid "Trợ lý chưa có dữ liệu để nhận xét. Hãy làm bài test xếp loại, một bài luyện đề hoặc vào học một khóa trước nhé."
+msgstr "There is not enough data yet. Take the placement test, try a practice test or start a course first."
+
+msgid "Trợ lý AI chưa đưa ra được nhận xét, vui lòng thử lại."
+msgstr "The AI assistant could not produce feedback, please try again."
+
+msgid "Câu hỏi cần ít nhất {0} ký tự"
+msgstr "The question needs at least {0} characters"
+
+msgid "Bạn cần đăng ký khóa học để dùng trợ lý AI của bài giảng"
+msgstr "Enroll in the course to use the lecture AI assistant"
+
+msgid "Bạn đang có {0} đề tự nhập, hãy xóa bớt đề cũ trước khi thêm đề mới."
+msgstr "You have {0} custom prompts, delete some before adding a new one."
+
+msgid "Bạn tạo đề quá nhanh, thử lại sau ít phút nhé."
+msgstr "You are adding prompts too fast, try again in a few minutes."
+
+msgid "Bạn đã viết bài theo đề này nên không xóa được, giữ lại để xem điểm cũ nhé."
+msgstr "You have written an essay for this prompt, so it cannot be deleted."
+
+msgid "Thiếu bài viết"
+msgstr "The essay is missing"
+
+msgid "Bài viết tối đa {0} ký tự"
+msgstr "The essay can be up to {0} characters"
+
+msgid "Bài viết cần ít nhất {0} từ để chấm"
+msgstr "The essay needs at least {0} words to be graded"
+
+msgid "Bài viết đã được chấm"
+msgstr "The essay has already been graded"
+
+msgid "Không có quyền truy cập"
+msgstr "Access denied"
+
+msgid "Không có quyền"
+msgstr "Access denied"
+
+msgid "Dữ liệu gửi lên không hợp lệ"
+msgstr "Invalid request data"
+
+msgid "Bạn cần đăng ký khóa học để xem hỏi đáp"
+msgstr "Enroll in the course to see the Q&A"
+
+msgid "Câu hỏi tối đa {0} ký tự"
+msgstr "The question can be up to {0} characters"
+
+msgid "Chỉ học viên đang học khóa này mới đặt câu hỏi được"
+msgstr "Only students enrolled in this course can ask questions"
+
+msgid "Bạn đặt câu hỏi quá nhanh, vui lòng thử lại sau"
+msgstr "You are asking too fast, please try again later"
+
+msgid "Không tìm thấy câu hỏi"
+msgstr "Question not found"
+
+msgid "Vui lòng nhập nội dung trả lời"
+msgstr "Please enter a reply"
+
+msgid "Chỉ giảng viên hoặc người hỏi mới trả lời được"
+msgstr "Only the teacher or the person who asked can reply"
+
+msgid "Bạn không còn học khóa này"
+msgstr "You are no longer enrolled in this course"
+
+msgid "Bạn gửi quá nhanh, vui lòng thử lại sau"
+msgstr "You are sending too fast, please try again later"
+
+msgid "Không tìm thấy trả lời"
+msgstr "Reply not found"
