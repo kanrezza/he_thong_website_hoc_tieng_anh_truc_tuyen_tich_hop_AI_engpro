@@ -2,7 +2,7 @@
 
 # EngPro
 
-**Hệ thống học tiếng Anh trực tuyến tích hợp AI hỗ trợ học tập**
+**Hệ thống học tiếng Anh trực tuyến có tích hợp AI hỗ trợ học tập**
 
 Nền tảng học và luyện thi IELTS · TOEFL · TOEIC cho học viên, giảng viên và quản trị viên
 
