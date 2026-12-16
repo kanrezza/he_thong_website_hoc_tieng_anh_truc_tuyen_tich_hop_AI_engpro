@@ -112,7 +112,7 @@ def test_samples_render_escaped(name):
         assert "Undefined" not in html
 
 
-@pytest.mark.parametrize("page", ["my-learning", "purchases", "results", "profile", "course-learn", "dashboard-gv"])
+@pytest.mark.parametrize("page", ["my-learning", "purchases", "results", "profile", "course-learn", "dashboard-gv", "dashboard-admin"])
 def test_private_pages_send_guest_to_login(client, page):
     res = client.get(f"/pages/{page}.html?a=1&b=2", follow_redirects=False)
     assert res.status_code == 302
@@ -127,15 +127,15 @@ def test_profile_redirects_staff_to_dashboard(client):
 
 
 @pytest.mark.parametrize("page, role, home", [
-    ("dashboard-gv", "user", "/index.html"), 
-    ("dashboard-gv", "admin", "/pages/dashboard-admin.html")])
+    ("dashboard-gv", "user", "/index.html"), ("dashboard-admin", "user", "/index.html"),
+    ("dashboard-gv", "admin", "/pages/dashboard-admin.html"), ("dashboard-admin", "gv", "/pages/dashboard-gv.html")])
 def test_dashboards_reject_other_roles(client, page, role, home):
     client.user = {**STUDENT, "role": role}
     res = client.get(f"/pages/{page}.html", follow_redirects=False)
     assert (res.status_code, res.headers["location"]) == (302, home)
 
 
-@pytest.mark.parametrize("role", ["gv"])
+@pytest.mark.parametrize("role", ["gv", "admin"])
 def test_dashboard_menu_matches_sections(client, monkeypatch, role):
     """Mỗi mục trong menu có đúng một thẻ nội dung, và chỉ mục Tổng quan mở sẵn."""
     async def stats(user_id):

@@ -239,3 +239,13 @@ async def dashboard_gv(request: Request):
         return RedirectResponse(HOME[user["role"]], 302)
     overview = views.gv_overview(await gv_stats_data(user["id"]), await gv_lecture_count(user["id"]))
     return await render(request, "pages/dashboard-gv.html", user=user, ov=overview)
+
+
+@router.api_route("/pages/dashboard-admin.html", methods=GET)
+async def dashboard_admin(request: Request):
+    user = await current_user(request)
+    if not user:
+        return _to_login(request)
+    if user["role"] != "admin":
+        return RedirectResponse(HOME[user["role"]], 302)
+    return await render(request, "pages/dashboard-admin.html", user=user)

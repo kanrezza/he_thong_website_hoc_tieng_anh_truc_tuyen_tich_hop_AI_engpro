@@ -128,8 +128,6 @@ async def health():
 
 
 # Chỉ public thư mục giao diện, giống server.js (video, tài liệu, CV đi qua route có kiểm tra quyền)
-# /pages: các trang chưa chuyển sang Jinja2; trang đã chuyển nằm trong routers/pages.py và được khớp trước
 app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
-app.mount("/pages", StaticFiles(directory=config.ROOT / "pages"), name="pages")
 app.mount("/js", StaticFiles(directory=config.ROOT / "js"), name="js")
 app.mount("/uploads/avatars", StaticFiles(directory=config.ROOT / "uploads" / "avatars"), name="avatars")

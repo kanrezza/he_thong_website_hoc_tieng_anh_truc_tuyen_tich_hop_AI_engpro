@@ -220,4 +220,5 @@ def variants(text="Mẫu") -> dict[str, list[dict]]:
             {"user": user, "page_title": text, "intro": None, "error": None,
              "page_data": {"source": "course", "ai_enabled": False, "result_id": 1, "result": {"test": {"title": text}}}}],
         "dashboard-gv": [{"user": teacher, "ov": views.gv_overview(d, 2)} for d in (gv_stats(text), {"total_students": 0, "total_courses": 0, "per_course": []})],
+        "dashboard-admin": [{"user": {**user, "role": "admin"}}],
     }

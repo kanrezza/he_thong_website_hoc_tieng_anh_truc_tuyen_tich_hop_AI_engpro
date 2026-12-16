@@ -1,0 +1,88 @@
+{% extends "layouts/dashboard.html" %}
+{% block title %}Admin Dashboard – EngPro{% endblock %}
+{% set panel = {'label': 'Admin Panel', 'width': 'w-64', 'logo': 'bg-white/20', 'avatar': 'bg-accent', 'topbar': 'bg-primary'} %}
+{% set nav = [
+  ('Tổng quan', [
+    ('overview', 'dashboard', 'Tổng quan & Thống kê', ''),
+  ]),
+  ('Quản lý', [
+    ('teachers', 'school', 'Giảng viên', ''),
+    ('students', 'people', 'Học viên', ''),
+    ('courses', 'menu_book', 'Khóa học', ''),
+    ('approve', 'verified', 'Duyệt khóa học', 'approve-badge'),
+    ('enrollments', 'how_to_reg', 'Duyệt đăng ký học', 'enrollments-badge'),
+    ('categories', 'category', 'Danh mục môn', ''),
+    ('contact', 'mail', 'Liên hệ', 'contact-badge'),
+  ]),
+  ('Bài kiểm tra', [
+    ('test-thu', 'quiz', 'Test thử', ''),
+    ('luyen-de', 'assignment', 'Luyện đề', ''),
+    ('writing', 'edit_note', 'Đề Writing', ''),
+  ]),
+  ('Trí tuệ nhân tạo', [
+    ('ai', 'auto_awesome', 'Trợ lý AI', ''),
+  ]),
+] %}
+{# dashboard.js chạy trước, main.js chạy cuối vì nó gọi hàm của các file khác ngay khi nạp #}
+{% set scripts = [
+  '/js/media.js', '/js/question-import.js', '/js/test-editor.js', '/js/test-stats.js', '/js/notifications.js',
+  '/static/js/dashboard.js',
+  '/static/js/dashboard-admin/common.js',
+  '/static/js/dashboard-admin/nav-badges.js',
+  '/static/js/dashboard-admin/overview.js',
+  '/static/js/dashboard-admin/teachers.js',
+  '/static/js/dashboard-admin/students.js',
+  '/static/js/dashboard-admin/courses.js',
+  '/static/js/dashboard-admin/approve.js',
+  '/static/js/dashboard-admin/enrollments.js',
+  '/static/js/dashboard-admin/categories.js',
+  '/static/js/dashboard-admin/contact.js',
+  '/static/js/dashboard-admin/tests.js',
+  '/static/js/dashboard-admin/writing.js',
+  '/static/js/dashboard-admin/ai.js',
+  '/static/js/dashboard-admin/main.js',
+] %}
+{% block sections %}
+{% include "dashboard/admin/overview.html" %}
+
+{% include "dashboard/admin/teachers.html" %}
+
+{% include "dashboard/admin/students.html" %}
+
+{% include "dashboard/admin/courses.html" %}
+
+{% include "dashboard/admin/approve.html" %}
+
+{% include "dashboard/admin/enrollments.html" %}
+
+{% include "dashboard/admin/categories.html" %}
+
+{% include "dashboard/admin/contact.html" %}
+
+{% with key='test-thu', type='test_thu', label='Test thử', title='Quản lý Test thử' %}{% include "dashboard/admin/tests.html" %}{% endwith %}
+
+{% with key='luyen-de', type='luyen_de', label='Luyện đề', title='Quản lý Luyện đề' %}{% include "dashboard/admin/tests.html" %}{% endwith %}
+
+{% include "dashboard/admin/ai.html" %}
+
+{% include "dashboard/admin/writing.html" %}
+{% endblock %}
+{% block modals %}
+{% include "dashboard/admin/modals/writing.html" %}
+
+{% include "dashboard/admin/modals/tests.html" %}
+
+{% include "dashboard/admin/modals/teachers.html" %}
+
+{% include "dashboard/admin/modals/approve.html" %}
+
+{% include "dashboard/admin/modals/categories.html" %}
+
+{% include "dashboard/admin/modals/students.html" %}
+
+{% include "dashboard/admin/modals/delete.html" %}
+{% endblock %}
+{% block libraries %}
+<script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+{% endblock %}
