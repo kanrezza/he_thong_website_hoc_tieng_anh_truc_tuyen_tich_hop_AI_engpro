@@ -1,0 +1,28 @@
+{# PHẢN HỒI #}
+<div id="section-feedback" data-title="Phản hồi" class="section">
+  <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+    <div>
+      <p class="text-sm text-on-surface-variant">Viết nhận xét cho học sinh đã đăng ký khóa học của bạn</p>
+    </div>
+    <button onclick="openModal('modal-feedback')"
+      class="flex items-center gap-2 px-4 py-2 bg-secondary text-white text-sm font-semibold rounded-xl hover:opacity-90 transition-opacity">
+      <span class="material-symbols-outlined text-base">add</span> Thêm nhận xét
+    </button>
+  </div>
+
+  {# Filter bar #}
+  <div class="flex flex-wrap gap-2 mb-4">
+    <input id="fb-search-name" type="text" placeholder="Tìm học sinh..."
+      oninput="filterGVFeedback()"
+      class="w-44 px-3 py-1.5 text-sm border border-outline-variant rounded-lg focus:outline-none focus:border-secondary" />
+    <select id="fb-filter-course" onchange="filterGVFeedback()"
+      class="w-48 px-3 py-1.5 text-sm border border-outline-variant rounded-lg focus:outline-none focus:border-secondary bg-white">
+      <option value="">Tất cả khóa học</option>
+    </select>
+  </div>
+
+  {# Danh sách nhận xét đã viết #}
+  <div id="feedback-list">
+    <p class="text-sm text-on-surface-variant text-center py-8">Đang tải...</p>
+  </div>
+</div>

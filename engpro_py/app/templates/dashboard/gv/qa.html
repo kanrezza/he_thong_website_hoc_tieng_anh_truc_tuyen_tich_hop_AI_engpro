@@ -1,0 +1,20 @@
+{# HỎI ĐÁP BÀI GIẢNG #}
+<div id="section-qa" data-title="Hỏi đáp bài giảng" class="section">
+  <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+    <p class="text-sm text-on-surface-variant">Câu hỏi của học viên dưới các bài giảng trong khóa bạn dạy.</p>
+    <div class="flex flex-wrap items-center gap-2">
+      <select id="qa-course-filter" class="px-3 py-2 text-sm border border-outline-variant rounded-xl bg-white focus:outline-none focus:border-secondary">
+        <option value="">Tất cả khóa học</option>
+          {% for c in ov.per_course %}<option value="{{ c.id }}">{{ c.title }}</option>
+          {% endfor %}
+      </select>
+      <div class="flex gap-1 p-1 bg-white border border-outline-variant/40 rounded-xl text-xs font-semibold" id="qa-status-filter">
+        <button data-status="open" class="px-3 py-1.5 rounded-lg">Chờ trả lời <span data-count="open"></span></button>
+        <button data-status="answered" class="px-3 py-1.5 rounded-lg">Đã trả lời <span data-count="answered"></span></button>
+        <button data-status="resolved" class="px-3 py-1.5 rounded-lg">Đã hiểu <span data-count="resolved"></span></button>
+        <button data-status="" class="px-3 py-1.5 rounded-lg">Tất cả</button>
+      </div>
+    </div>
+  </div>
+  <div id="gv-qa-list" class="max-w-4xl"></div>
+</div>
