@@ -28,7 +28,7 @@ Website học và luyện thi **IELTS, TOEFL, TOEIC** cho ba vai trò: học vi�
 
 Python 3.13 · FastAPI · Jinja2 · PostgreSQL 16 (psycopg 3) · Tailwind CSS · JavaScript thuần · Google Gemini · VNPay sandbox · Docker
 
-## Chạy nhanh
+## Chạy dự án
 
 Cần **Git** và **Docker** đang chạy. Dữ liệu mẫu (khóa học, video, tài liệu, đề thi) được nạp tự động ở lần đầu.
 
@@ -58,16 +58,8 @@ Xem nhanh toàn bộ nội dung: đăng nhập quản trị viên, vào **Quản
 
 423 ca tự động: 141 đơn vị, 18 giao diện (Playwright) và 264 API. Cách chạy ở [tài liệu phát triển](docs/PHAT_TRIEN.md#kiểm-thử).
 
-## Tài liệu
-
-- [Cài đặt và cấu hình](docs/CAI_DAT.md): chạy trực tiếp bằng uv, biến môi trường, xử lý sự cố
-- [Kiểm thử và phát triển](docs/PHAT_TRIEN.md): bộ test, cấu trúc thư mục, cập nhật dữ liệu, bảo mật, bản Node cũ
-- [Máy chủ Python](engpro_py/README.md): quy ước viết mã và giao diện
 
 ---
 
 <div align="center">
 
-Đồ án liên ngành · Nhóm 6
-
-</div>
