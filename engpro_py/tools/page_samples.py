@@ -162,6 +162,12 @@ def test_info(text="Bài kiểm tra", source="course", used=0, limit=0, open_lef
 test_info.__test__ = False  # tên bắt đầu bằng test_ nhưng không phải test
 
 
+def gv_stats(text="Khóa thử") -> dict:
+    return {"total_students": 3, "total_courses": 2, "per_course": [
+        {"id": 1, "title": text, "status": "active", "student_count": 3, "avg_progress": 33.3},
+        {"id": 2, "title": text, "status": "draft", "student_count": 1, "avg_progress": None}]}
+
+
 def variants(text="Mẫu") -> dict[str, list[dict]]:
     """{tên template: [ngữ cảnh...]}. Ngữ cảnh không có `user` thì dựng cho cả khách lẫn học viên."""
     payment = {"course_id": 1, "course_title": text, "amount": 1490000, "txn_ref": "T1", "transaction_no": "1", "message": None}
@@ -213,4 +219,5 @@ def variants(text="Mẫu") -> dict[str, list[dict]]:
             take("admin", used=2, limit=2), {"user": user, "page_title": text, "intro": None, "error": {"title": text, "message": text, "back": "courses.html"}},
             {"user": user, "page_title": text, "intro": None, "error": None,
              "page_data": {"source": "course", "ai_enabled": False, "result_id": 1, "result": {"test": {"title": text}}}}],
+        "dashboard-gv": [{"user": teacher, "ov": views.gv_overview(d, 2)} for d in (gv_stats(text), {"total_students": 0, "total_courses": 0, "per_course": []})],
     }

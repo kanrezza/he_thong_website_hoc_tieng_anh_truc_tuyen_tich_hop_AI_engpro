@@ -13,7 +13,7 @@ from ..http import HTTPError
 from ..templating import current_user, render
 from .account import profile_data
 from .admin import admin_tests_data
-from .gv import feedback_data
+from .gv import feedback_data, gv_lecture_count, gv_stats_data
 from .learning import enrollments_data, learn_data, test_info
 from .payments import find_payment
 from .public import course_data, courses_data, home_data, parse_stars, reviews_data
@@ -224,3 +224,18 @@ async def writing_task(request: Request, id: str = "", submission: str = ""):
     if not data:
         return await render(request, "pages/writing-task.html", status_code=404, **{**ctx, "error": "Không tìm thấy đề"})
     return await render(request, "pages/writing-task.html", **{**ctx, "p": data["prompt"], "history": data["history"]})
+
+
+# ── Bảng điều khiển ──────────────────────────────────────────
+HOME = {"user": "/index.html", "gv": "/pages/dashboard-gv.html", "admin": "/pages/dashboard-admin.html"}
+
+
+@router.api_route("/pages/dashboard-gv.html", methods=GET)
+async def dashboard_gv(request: Request):
+    user = await current_user(request)
+    if not user:
+        return _to_login(request)
+    if user["role"] != "gv":
+        return RedirectResponse(HOME[user["role"]], 302)
+    overview = views.gv_overview(await gv_stats_data(user["id"]), await gv_lecture_count(user["id"]))
+    return await render(request, "pages/dashboard-gv.html", user=user, ov=overview)

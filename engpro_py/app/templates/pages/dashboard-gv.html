@@ -1,0 +1,72 @@
+{% extends "layouts/dashboard.html" %}
+{% block title %}Dashboard Giảng Viên – EngPro{% endblock %}
+{% set panel = {'label': 'Giảng Viên', 'width': 'w-60', 'logo': 'bg-accent', 'avatar': 'bg-secondary', 'topbar': 'bg-secondary'} %}
+{% set nav = [
+  ('Tổng quan', [
+    ('overview', 'dashboard', 'Tổng quan & Thống kê', ''),
+  ]),
+  ('Nội dung', [
+    ('courses', 'menu_book', 'Khóa học của tôi', ''),
+    ('lectures', 'play_circle', 'Bài giảng', ''),
+    ('materials', 'folder_open', 'Tài liệu', ''),
+    ('tests', 'quiz', 'Bài kiểm tra', ''),
+  ]),
+  ('Học sinh', [
+    ('students', 'groups', 'Danh sách học sinh', ''),
+    ('results', 'grade', 'Kết quả', ''),
+    ('feedback', 'rate_review', 'Phản hồi', ''),
+    ('qa', 'forum', 'Hỏi đáp', 'qa-nav-badge'),
+  ]),
+] %}
+{# dashboard.js chạy trước, main.js chạy cuối vì nó gọi hàm của các file khác ngay khi nạp #}
+{% set scripts = [
+  '/js/media.js', '/js/deadline.js', '/js/question-import.js', '/js/test-editor.js', '/js/test-stats.js', '/js/lecture-qa.js', '/js/notifications.js',
+  '/static/js/dashboard.js',
+  '/static/js/dashboard-gv/common.js',
+  '/static/js/dashboard-gv/overview.js',
+  '/static/js/dashboard-gv/courses.js',
+  '/static/js/dashboard-gv/course-editor.js',
+  '/static/js/dashboard-gv/lectures.js',
+  '/static/js/dashboard-gv/materials.js',
+  '/static/js/dashboard-gv/tests.js',
+  '/static/js/dashboard-gv/students.js',
+  '/static/js/dashboard-gv/results.js',
+  '/static/js/dashboard-gv/feedback.js',
+  '/static/js/dashboard-gv/qa.js',
+  '/static/js/dashboard-gv/main.js',
+] %}
+{% block sections %}
+{% include "dashboard/gv/overview.html" %}
+
+{% include "dashboard/gv/courses.html" %}
+
+{% include "dashboard/gv/course-edit.html" %}
+
+{% include "dashboard/gv/lectures.html" %}
+
+{% include "dashboard/gv/materials.html" %}
+
+{% include "dashboard/gv/tests.html" %}
+
+{% include "dashboard/gv/students.html" %}
+
+{% include "dashboard/gv/qa.html" %}
+
+{% include "dashboard/gv/results.html" %}
+
+{% include "dashboard/gv/feedback.html" %}
+{% endblock %}
+{% block modals %}
+{% include "dashboard/gv/modals/lectures.html" %}
+
+{% include "dashboard/gv/modals/courses.html" %}
+
+{% include "dashboard/gv/modals/materials.html" %}
+
+{% include "dashboard/gv/modals/feedback.html" %}
+
+{% include "dashboard/gv/modals/tests.html" %}
+
+{# Thông báo góc màn hình #}
+<div id="toast" class="hidden fixed bottom-6 right-6 z-[100] flex items-center gap-3 px-5 py-3.5 rounded-2xl shadow-lg text-sm font-semibold text-white min-w-[240px]"></div>
+{% endblock %}

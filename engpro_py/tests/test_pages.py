@@ -1,8 +1,10 @@
 """Trang Jinja2: dựng được ở mọi trạng thái, escape dữ liệu người dùng, và thứ tự route/static đúng. Không cần CSDL."""
+import re
+
 import pytest
 from fastapi.testclient import TestClient
 
-from app import main, templating
+from app import main, templating, views
 from app.http import HTTPError
 from app.routers import pages
 from tools import page_samples
@@ -95,8 +97,7 @@ def test_payment_ref_is_encoded_in_login_link(client):
     assert "/pages/login.html?next=payment-result.html%3Fref%3D%22%3E%3Cscript%3Ex" in html
 
 
-def test_unconverted_pages_still_served(client):
-    assert "EngPro" in client.get("/pages/dashboard-gv.html").text
+def test_unknown_paths_return_404(client):
     assert client.get("/pages/khong-co.html").status_code == 404
     assert client.get("/static/../main.py").status_code == 404
 
@@ -111,7 +112,7 @@ def test_samples_render_escaped(name):
         assert "Undefined" not in html
 
 
-@pytest.mark.parametrize("page", ["my-learning", "purchases", "results", "profile", "course-learn"])
+@pytest.mark.parametrize("page", ["my-learning", "purchases", "results", "profile", "course-learn", "dashboard-gv"])
 def test_private_pages_send_guest_to_login(client, page):
     res = client.get(f"/pages/{page}.html?a=1&b=2", follow_redirects=False)
     assert res.status_code == 302
@@ -123,6 +124,42 @@ def test_profile_redirects_staff_to_dashboard(client):
         client.user = {**STUDENT, "role": role}
         res = client.get("/pages/profile.html", follow_redirects=False)
         assert (res.status_code, res.headers["location"]) == (302, f"/pages/dashboard-{role}.html")
+
+
+@pytest.mark.parametrize("page, role, home", [
+    ("dashboard-gv", "user", "/index.html"), 
+    ("dashboard-gv", "admin", "/pages/dashboard-admin.html")])
+def test_dashboards_reject_other_roles(client, page, role, home):
+    client.user = {**STUDENT, "role": role}
+    res = client.get(f"/pages/{page}.html", follow_redirects=False)
+    assert (res.status_code, res.headers["location"]) == (302, home)
+
+
+@pytest.mark.parametrize("role", ["gv"])
+def test_dashboard_menu_matches_sections(client, monkeypatch, role):
+    """Mỗi mục trong menu có đúng một thẻ nội dung, và chỉ mục Tổng quan mở sẵn."""
+    async def stats(user_id):
+        return page_samples.gv_stats(HOSTILE)
+
+    async def lectures(user_id):
+        return 4
+    monkeypatch.setattr(pages, "gv_stats_data", stats)
+    monkeypatch.setattr(pages, "gv_lecture_count", lectures)
+    client.user = {**STUDENT, "role": role}
+    html = client.get(f"/pages/dashboard-{role}.html").text
+    nav = re.findall(r'id="nav-([a-z-]+)" onclick="showSection', html)
+    sections = re.findall(r'id="section-([a-z-]+)" data-title="[^"]+"', html)
+    assert len(nav) >= 9 and len(set(sections)) == len(sections)
+    assert set(sections) - set(nav) == ({"course-edit"} if role == "gv" else set()) and set(nav) <= set(sections)
+    assert html.count('class="section active"') == 1 and html.count('aria-current="page"') == 1
+    assert HOSTILE not in html
+
+
+def test_gv_overview_numbers():
+    view = views.gv_overview(page_samples.gv_stats(), 4)
+    assert (view["students"], view["courses"], view["lectures"], view["progress"]) == (3, 2, 4, "17%")
+    assert [c["width"] for c in view["per_course"]] == [100, 33]
+    assert views.gv_overview({"total_students": 0, "total_courses": 0, "per_course": []}, 0)["progress"] == "—"
 
 
 def test_course_detail_route(client, monkeypatch):

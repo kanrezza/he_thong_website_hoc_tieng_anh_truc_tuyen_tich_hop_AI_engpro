@@ -307,3 +307,14 @@ def take_view(source: str, info: dict) -> dict:
         "shuffled": shuffled, "last": last, "open": open_, "left": None if left is None else f"{left // 60:02d}:{left % 60:02d}", "time_up": left == 0,
         "button": button, "can_start": attempts["can_start"], "deadline": deadline(test.get("due_at")),
     }
+
+
+# ── Bảng điều khiển giảng viên ───────────────────────────────
+def gv_overview(stats: dict, lecture_count: int) -> dict:
+    """Bốn thẻ số liệu và biểu đồ số học viên theo khóa ở mục Tổng quan."""
+    courses = stats["per_course"]
+    most = max([1, *(c["student_count"] for c in courses)])
+    average = js_round(sum(c["avg_progress"] or 0 for c in courses) / len(courses)) if courses else None
+    return {"students": stats["total_students"], "courses": stats["total_courses"], "lectures": lecture_count,
+            "progress": "—" if average is None else f"{average}%",
+            "per_course": [{**c, "width": js_round(c["student_count"] / most * 100)} for c in courses]}
