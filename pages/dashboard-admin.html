@@ -107,11 +107,15 @@
       class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium cursor-pointer text-blue-200/70 hover:bg-white/10 hover:text-white transition-all">
       <span class="material-symbols-outlined text-xl">assignment</span> Luyện đề
     </div>
+    <div id="nav-writing" onclick="showSection('writing')"
+      class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium cursor-pointer text-blue-200/70 hover:bg-white/10 hover:text-white transition-all">
+      <span class="material-symbols-outlined text-xl">edit_note</span> Đề Writing
+    </div>
 
     <p class="text-blue-300/60 text-xs font-semibold uppercase tracking-widest px-3 mt-5 mb-2">Trí tuệ nhân tạo</p>
     <div id="nav-ai" onclick="showSection('ai')"
       class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium cursor-pointer text-blue-200/70 hover:bg-white/10 hover:text-white transition-all">
-      <span class="material-symbols-outlined text-xl">auto_awesome</span> Trợ lý AI &amp; đề Writing
+      <span class="material-symbols-outlined text-xl">auto_awesome</span> Trợ lý AI
     </div>
   </nav>
 
@@ -591,12 +595,12 @@
       </div>
     </div>
 
-    <!-- ===== TRỢ LÝ AI & ĐỀ WRITING ===== -->
+    <!-- ===== TRỢ LÝ AI ===== -->
     <div id="section-ai" class="section">
       <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
         <div>
           <h2 class="font-bold text-primary">Trợ lý AI</h2>
-          <p class="text-xs text-on-surface-variant mt-0.5">Số lượt học viên và giảng viên dùng các tính năng AI trong 30 ngày gần nhất. Giới hạn tính theo từng người mỗi ngày, quản trị viên không bị giới hạn.</p>
+          <p class="text-xs text-on-surface-variant mt-0.5">Số lượt học viên và giảng viên đã dùng AI trong 30 ngày qua. Mỗi người có giới hạn lượt theo ngày, quản trị viên thì không.</p>
         </div>
         <div class="flex flex-col items-end gap-1">
           <span id="ai-state" class="px-3 py-1 rounded-full text-xs font-semibold bg-surface-low text-on-surface-variant">Đang tải...</span>
@@ -604,7 +608,7 @@
         </div>
       </div>
       <p id="ai-off-hint" class="hidden mb-4 text-sm bg-amber-50 border border-amber-200 text-amber-900 rounded-xl px-4 py-3">
-        Chưa bật AI. Tạo khóa miễn phí tại aistudio.google.com/apikey, thêm dòng <code class="font-mono">GEMINI_API_KEY=...</code> vào file .env rồi khởi động lại máy chủ.
+        Chưa bật AI. Lấy khóa tại aistudio.google.com/apikey, thêm <code class="font-mono">GEMINI_API_KEY=...</code> vào file .env rồi chạy lại máy chủ.
       </p>
       <div id="ai-feature-grid" class="grid sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-5 gap-4 mb-4"></div>
       <div id="ai-errors" class="hidden bg-white rounded-2xl border border-outline-variant/40 p-4 mb-8">
@@ -612,9 +616,13 @@
         <ul id="ai-errors-list" class="divide-y divide-outline-variant/20 text-sm"></ul>
       </div>
 
-      <div class="mt-8 mb-4">
+    </div>
+
+    <!-- ===== ĐỀ WRITING ===== -->
+    <div id="section-writing" class="section">
+      <div class="mb-4">
         <h2 class="font-bold text-primary">Bài viết cần xem lại</h2>
-        <p class="text-xs text-on-surface-variant mt-0.5">Bài có đoạn trùng với bài khác, với đề bài, hoặc có dấu hiệu dùng AI từ mức vừa trở lên. Đây là dấu hiệu tham khảo, không phải kết luận.</p>
+        <p class="text-xs text-on-surface-variant mt-0.5">Bài viết trùng với bài khác hoặc có dấu hiệu dùng AI từ mức vừa trở lên. Chỉ để tham khảo, không phải kết luận.</p>
       </div>
       <div class="bg-white rounded-2xl border border-outline-variant/40 overflow-x-auto">
         <table class="w-full text-sm min-w-[760px]">
@@ -636,7 +644,7 @@
 
       <div class="flex flex-wrap items-center justify-between gap-3 mb-4 mt-8">
         <div>
-          <h2 class="font-bold text-primary">Đề Writing</h2>
+          <h2 class="font-bold text-primary">Danh sách đề Writing</h2>
           <p id="wp-count" class="text-xs text-on-surface-variant mt-0.5">0 đề</p>
         </div>
         <button onclick="openWritingPromptModal()"
@@ -1004,7 +1012,8 @@
     contact:     'Tin nhắn liên hệ',
     'test-thu':  'Quản lý Test thử',
     'luyen-de':  'Quản lý Luyện đề',
-    ai:          'Trợ lý AI & đề Writing',
+    writing:     'Quản lý đề Writing',
+    ai:          'Trợ lý AI',
   };
 
   // ── Load thông tin người dùng hiện tại ──────────────────────
@@ -1369,7 +1378,8 @@
     if (id === 'test-thu')     loadAdminTests('test_thu');
     if (id === 'luyen-de')     loadAdminTests('luyen_de');
     if (id === 'contact')      loadContactMessages();
-    if (id === 'ai')           { loadAiUsage(); loadWritingFlags(); loadWritingPrompts(); }
+    if (id === 'ai')           loadAiUsage();
+    if (id === 'writing')      { loadWritingFlags(); loadWritingPrompts(); }
 
     document.querySelectorAll('[id^="nav-"]').forEach(el => {
       el.className = el.className
@@ -2444,7 +2454,7 @@
     EngProTestStats.open({ url: '/api/admin/admin-tests/' + id + '/stats', title });
   }
 
-  // ── Trợ lý AI & đề Writing ─────────────────────────────────
+  // ── Trợ lý AI và đề Writing ─────────────────────────────────
   const AI_ERROR_LABELS = {
     not_configured: 'Chưa cấu hình khóa API', invalid_key: 'Khóa API không hợp lệ', quota: 'Hết hạn mức của Gemini',
     blocked: 'AI từ chối trả lời', incomplete: 'Câu trả lời bị cắt', bad_output: 'Sai định dạng', unavailable: 'Không kết nối được',
