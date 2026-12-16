@@ -1,0 +1,142 @@
+{# TỔNG QUAN & THỐNG KÊ #}
+<div id="section-overview" data-title="Tổng quan &amp; Thống kê" class="section active">
+  {# Tháng này: 4 chỉ số chính, so với tháng trước #}
+  <div class="flex flex-wrap items-end justify-between gap-2 mb-3">
+    <div>
+      <h2 class="font-bold text-primary">Tháng này</h2>
+      <p id="an-month-label" class="text-xs text-on-surface-variant">So với tháng trước</p>
+    </div>
+  </div>
+  <div id="an-kpis" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 md:gap-4 mb-8" aria-live="polite">
+    <div class="bg-white rounded-2xl border border-outline-variant/40 p-5 text-sm text-on-surface-variant">Đang tải...</div>
+  </div>
+
+  {# Theo tháng: bộ lọc khoảng thời gian áp dụng cho cả hai biểu đồ và bảng số liệu #}
+  <div class="flex flex-wrap items-end justify-between gap-3 mb-3">
+    <div>
+      <h2 class="font-bold text-primary">Theo tháng</h2>
+      <p id="an-range-note" class="text-xs text-on-surface-variant"></p>
+    </div>
+    <div class="flex gap-1 p-1 bg-white border border-outline-variant/40 rounded-lg text-xs font-semibold" id="an-range" role="group" aria-label="Khoảng thời gian">
+      <button type="button" data-months="6" class="px-3 py-1.5 rounded-md">6 tháng</button>
+      <button type="button" data-months="12" class="px-3 py-1.5 rounded-md">12 tháng</button>
+      <button type="button" data-months="24" class="px-3 py-1.5 rounded-md">24 tháng</button>
+    </div>
+  </div>
+  <div class="grid lg:grid-cols-2 gap-4 md:gap-6 mb-3">
+    <section class="bg-white rounded-2xl border border-outline-variant/40 p-5">
+      <h3 class="text-sm font-bold text-primary">Doanh thu</h3>
+      <p class="text-xs text-on-surface-variant mt-0.5">Học phí của các lượt đăng ký đã kích hoạt, tính theo tháng đăng ký</p>
+      <div class="relative h-64 mt-4"><canvas id="an-revenue-chart" role="img" aria-label="Biểu đồ cột doanh thu theo tháng"></canvas></div>
+    </section>
+    <section class="bg-white rounded-2xl border border-outline-variant/40 p-5">
+      <h3 class="text-sm font-bold text-primary">Học viên mới và lượt vào học</h3>
+      <p class="text-xs text-on-surface-variant mt-0.5">Học viên mới là tài khoản tạo trong tháng; lượt vào học là đăng ký được kích hoạt trong tháng</p>
+      <div class="flex flex-wrap gap-x-4 gap-y-1 mt-3 text-xs text-on-surface" aria-hidden="true">
+        <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm" style="background:#0061a5"></span>Học viên mới</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm" style="background:#e07b28"></span>Lượt vào học</span>
+      </div>
+      <div class="relative h-56 mt-2"><canvas id="an-students-chart" role="img" aria-label="Biểu đồ cột học viên mới và lượt vào học theo tháng"></canvas></div>
+    </section>
+  </div>
+  <details class="mb-8 bg-white rounded-2xl border border-outline-variant/40">
+    <summary class="px-5 py-3 text-xs font-semibold text-secondary cursor-pointer select-none">Xem số liệu theo tháng dạng bảng</summary>
+    <div class="overflow-x-auto border-t border-outline-variant/30">
+      <table class="w-full text-sm min-w-[560px]">
+        <thead class="bg-surface-low text-xs text-on-surface-variant uppercase tracking-wide">
+          <tr>
+            <th class="px-5 py-2.5 text-left font-semibold">Tháng</th>
+            <th class="px-4 py-2.5 text-right font-semibold">Doanh thu</th>
+            <th class="px-4 py-2.5 text-right font-semibold">Số đơn</th>
+            <th class="px-4 py-2.5 text-right font-semibold">Học viên mới</th>
+            <th class="px-4 py-2.5 text-right font-semibold">Lượt vào học</th>
+          </tr>
+        </thead>
+        <tbody id="an-table" class="divide-y divide-outline-variant/20 tabular-nums"></tbody>
+      </table>
+    </div>
+  </details>
+  <p id="an-error" class="hidden -mt-4 mb-6 text-sm text-error"></p>
+
+  {# Hoàn thành khóa học: tiến độ và xác nhận hoàn thành tách riêng #}
+  <section class="bg-white rounded-2xl border border-outline-variant/40 mb-6">
+    <div class="px-5 py-4 border-b border-outline-variant/30">
+      <h3 class="text-sm font-bold text-primary">Tiến độ và hoàn thành theo khóa học</h3>
+      <p class="text-xs text-on-surface-variant mt-0.5">Tiến độ trung bình tính trên học viên đang học. Hoàn thành là số học viên đã được giảng viên xác nhận.</p>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm min-w-[720px]">
+        <thead class="bg-surface-low text-xs text-on-surface-variant uppercase tracking-wide">
+          <tr>
+            <th class="px-5 py-2.5 text-left font-semibold">Khóa học</th>
+            <th class="px-4 py-2.5 text-right font-semibold">Học viên</th>
+            <th class="px-4 py-2.5 text-left font-semibold w-56">Tiến độ trung bình</th>
+            <th class="px-4 py-2.5 text-right font-semibold">Đã hoàn thành</th>
+            <th class="px-4 py-2.5 text-left font-semibold">Chờ xác nhận</th>
+          </tr>
+        </thead>
+        <tbody id="an-completion" class="divide-y divide-outline-variant/20">
+          <tr><td colspan="5" class="px-5 py-8 text-center text-sm text-on-surface-variant">Đang tải...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  {# Doanh thu theo khóa học #}
+  <section class="bg-white rounded-2xl border border-outline-variant/40 mb-6">
+    <div class="flex flex-wrap items-center justify-between gap-3 px-5 py-4 border-b border-outline-variant/30">
+      <div>
+        <h3 class="text-sm font-bold text-primary">Doanh thu theo khóa học</h3>
+        <p id="rev-total-note" class="text-xs text-on-surface-variant mt-0.5"></p>
+      </div>
+      <button onclick="exportRevenueExcel()"
+        class="flex items-center gap-2 px-3 py-1.5 border border-outline-variant text-on-surface-variant text-xs font-semibold rounded-lg hover:border-secondary hover:text-secondary transition-colors">
+        <span class="material-symbols-outlined text-sm">download</span> Xuất file doanh thu
+      </button>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm min-w-[560px]">
+        <thead class="bg-surface-low text-xs text-on-surface-variant uppercase tracking-wide">
+          <tr>
+            <th class="text-left px-5 py-2.5 font-semibold">Khóa học</th>
+            <th class="text-right px-4 py-2.5 font-semibold">Học phí</th>
+            <th class="text-right px-4 py-2.5 font-semibold">Lượt đăng ký</th>
+            <th class="text-right px-5 py-2.5 font-semibold">Doanh thu</th>
+          </tr>
+        </thead>
+        <tbody id="rev-tbody" class="divide-y divide-outline-variant/20 tabular-nums">
+          <tr><td colspan="4" class="px-4 py-10 text-center text-sm text-on-surface-variant">Đang tải...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  {# Student progress table #}
+  <div class="bg-white rounded-2xl border border-outline-variant/40 overflow-x-auto">
+    <div class="px-5 py-4 border-b border-outline-variant/20 flex items-center justify-between gap-3 flex-wrap">
+      <h3 class="font-bold text-primary text-sm">Tiến độ học tập học viên</h3>
+      <div class="flex items-center gap-2">
+        <input type="text" placeholder="Tìm tên hoặc email..."
+          oninput="filterAdminProgress(this.value)"
+          class="text-xs border border-outline-variant rounded-xl pl-3 pr-3 py-2 w-48 focus:border-secondary outline-none" />
+        <span class="text-xs text-on-surface-variant" id="admin-progress-count"></span>
+      </div>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm min-w-[640px]">
+        <thead class="bg-surface-low">
+          <tr>
+            <th class="px-5 py-3 text-left text-xs font-semibold text-on-surface-variant uppercase tracking-wide">Học viên</th>
+            <th class="px-4 py-3 text-left text-xs font-semibold text-on-surface-variant uppercase tracking-wide">Trạng thái</th>
+            <th class="px-4 py-3 text-left text-xs font-semibold text-on-surface-variant uppercase tracking-wide">Khóa đang học</th>
+            <th class="px-4 py-3 text-left text-xs font-semibold text-on-surface-variant uppercase tracking-wide">Tiến độ TB</th>
+            <th class="px-4 py-3 text-left text-xs font-semibold text-on-surface-variant uppercase tracking-wide">Lần đăng ký gần nhất</th>
+          </tr>
+        </thead>
+        <tbody id="admin-progress-tbody" class="divide-y divide-outline-variant/20">
+          <tr><td colspan="5" class="px-5 py-12 text-center text-sm text-on-surface-variant">Đang tải...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,14 @@
+{# Xác nhận xóa #}
+<div id="modal-delete" class="hidden fixed inset-0 bg-black/40 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+  <div class="bg-white rounded-2xl shadow-2xl max-w-xs w-full p-6 text-center">
+    <div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-3">
+      <span class="material-symbols-outlined text-error text-2xl">delete_forever</span>
+    </div>
+    <h3 class="font-bold text-primary mb-1">Xác nhận xóa</h3>
+    <p class="text-xs text-on-surface-variant mb-5" id="delete-msg">Bạn có chắc muốn xóa không?</p>
+    <div class="flex gap-3">
+      <button onclick="closeModal('modal-delete')" class="flex-1 border border-outline-variant text-on-surface-variant font-semibold py-2.5 rounded-xl hover:bg-surface-low text-sm">Hủy</button>
+      <button id="btn-confirm-delete" onclick="closeModal('modal-delete')" class="flex-1 bg-error text-white font-semibold py-2.5 rounded-xl hover:opacity-90 text-sm">Xóa</button>
+    </div>
+  </div>
+</div>
